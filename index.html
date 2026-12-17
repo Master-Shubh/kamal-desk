@@ -6,15 +6,22 @@
     <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
     <meta name="googlebot" content="noindex, nofollow">
     <meta name="referrer" content="no-referrer">
-    <title>CM Kamal Yojana — वेंडर एवं आवेदक पोर्टल</title>
+    <title>मुख्यमंत्री कर्मशील आत्मनिर्भर महिला लाभ योजना (CM-KAMAL) — सहयोगी पोर्टल</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
+                    colors: {
+                        cmkNavy: '#1b365d',
+                        cmkNavyDark: '#122645',
+                        cmkSaffron: '#c75b12',
+                        cmkGold: '#f5b301',
+                        cmkCream: '#fffbea',
+                    },
                     fontFamily: {
                         sans: ['"Noto Sans Devanagari"', '"Inter"', 'sans-serif'],
                     }
@@ -23,15 +30,45 @@
         }
     </script>
     <style>
+        :root {
+            --cmk-navy: #1b365d;
+            --cmk-navy-dark: #122645;
+            --cmk-saffron: #c75b12;
+            --cmk-gold: #f5b301;
+            --cmk-green: #157347;
+        }
+        html {
+            font-size: 16px;
+        }
         body {
             font-family: 'Noto Sans Devanagari', 'Inter', sans-serif;
+            background-color: #f4f6fa;
             -webkit-tap-highlight-color: transparent;
         }
         ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: #f1f5f9; }
-        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
-        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
-        .step-card { transition: all 0.2s ease; }
+        ::-webkit-scrollbar-track { background: #e8edf5; }
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #1b365d; }
+        .step-card {
+            transition: all 0.2s ease;
+            border-color: #d6deeb;
+        }
+        .cmk-step-hdr {
+            background: linear-gradient(135deg, #1b365d 0%, #244678 100%);
+            border-bottom: 3px solid #c75b12;
+            color: #ffffff;
+        }
+        .cmk-step-badge {
+            background: rgba(245, 179, 1, 0.2);
+            color: #fde68a;
+            border: 1px solid rgba(245, 179, 1, 0.45);
+        }
+        .cmk-notice-box {
+            background: #fffbea;
+            border: 1px solid #f5d27a;
+            border-left: 5px solid #c75b12;
+            color: #1b365d;
+        }
         .copied-row {
             background-color: #ecfdf5 !important;
             border-color: #6ee7b7 !important;
@@ -48,112 +85,147 @@
         }
     </style>
 </head>
-<body id="cmk-intake-marker" class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+<body id="cmk-intake-marker" class="text-slate-800 min-h-screen flex flex-col overflow-x-hidden">
 
-    <!-- Top Navigation Header -->
-    <header class="bg-indigo-900 text-white shadow-md sticky top-0 z-30">
+    <!-- Upstream-Style Government Top Utility Bar -->
+    <div class="bg-[#122645] text-slate-100 text-[11px] sm:text-xs py-1.5 px-3 sm:px-6 border-b border-white/10">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <span class="font-medium tracking-wide">उत्तर प्रदेश | मुख्यमंत्री कर्मशील आत्मनिर्भर महिला लाभ योजना — सहयोगी आवेदन पोर्टल</span>
+            <div class="flex flex-wrap items-center gap-2">
+                <span id="extSyncBadge" class="hidden inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-white/10 text-sky-200 border border-white/20">
+                    <span id="extSyncDot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+                    <span id="extSyncText">Extension Sync Ready</span>
+                </span>
+                <span id="dbStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-white/10 text-white border border-white/20">
+                    <span id="dbStatusDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                    <span id="dbStatusText">कनेक्ट हो रहा है...</span>
+                </span>
+                <button type="button" id="btnCloudSetupOpen" onclick="openCloudSetupModal()"
+                    class="hidden px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#157347] hover:bg-emerald-600 text-white border border-emerald-400/40 transition">
+                    ☁️ Cloud Sync सेटअप
+                </button>
+                <div id="fontScaleControls" class="inline-flex items-center rounded border border-white/25 overflow-hidden bg-white/5">
+                    <button type="button" data-font="14" onclick="setUiFontScale(14)" title="छोटा अक्षर" class="px-2 py-0.5 hover:bg-white/15 font-semibold">A-</button>
+                    <button type="button" data-font="16" onclick="setUiFontScale(16)" title="सामान्य अक्षर" class="px-2 py-0.5 hover:bg-white/15 bg-white/20 font-semibold border-x border-white/20">A</button>
+                    <button type="button" data-font="18" onclick="setUiFontScale(18)" title="बड़ा अक्षर" class="px-2 py-0.5 hover:bg-white/15 font-semibold">A+</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Official Masthead Header (Ivory Surface + Scheme Crest + Navy/Saffron Typography) -->
+    <header class="bg-white shadow-sm sticky top-0 z-30 border-b-4 border-[#c75b12]">
         <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3">
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-emerald-500 flex items-center justify-center font-bold text-lg shadow-inner shrink-0">
-                        कमल
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div class="flex items-center gap-3.5">
+                    <!-- Custom Crisp SVG CM-KAMAL Crest (Zero External Asset Dependency) -->
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#fffbea] border-2 border-[#c75b12] flex items-center justify-center shadow-xs shrink-0">
+                        <svg viewBox="0 0 64 64" class="w-9 h-9 sm:w-10 sm:h-10" aria-hidden="true">
+                            <circle cx="32" cy="32" r="29" fill="none" stroke="#1b365d" stroke-width="2.5" stroke-dasharray="3 2"/>
+                            <path d="M32 14 C27 22, 26 30, 32 38 C38 30, 37 22, 32 14 Z" fill="#c75b12"/>
+                            <path d="M32 38 C23 34, 18 26, 20 18 C25 22, 29 29, 32 38 Z" fill="#e67e22"/>
+                            <path d="M32 38 C41 34, 46 26, 44 18 C39 22, 35 29, 32 38 Z" fill="#e67e22"/>
+                            <path d="M16 42 Q32 48 48 42" fill="none" stroke="#157347" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M21 47 Q32 51 43 47" fill="none" stroke="#1b365d" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
                     </div>
                     <div>
-                        <h1 class="text-base sm:text-lg font-bold leading-tight">UP CM Kamal Yojana — CSC Intake Desk</h1>
-                        <p id="headerSubtitleText" class="text-xs text-indigo-200">मुख्यमंत्री कर्मशील आत्मनिर्भर महिला लाभ योजना — वेंडर एवं आवेदक पंजीकरण पोर्टल</p>
+                        <h1 class="text-base sm:text-xl font-extrabold text-[#1b365d] leading-snug">मुख्यमंत्री कर्मशील आत्मनिर्भर महिला लाभ योजना (CM-KAMAL)</h1>
+                        <p id="headerSubtitleText" class="text-xs sm:text-sm font-bold text-[#c75b12]">सीएम कमल योजना — स्वावलंबन एवं उद्यमशीलता | आवेदन डेटा सहायता एवं ट्रैकिंग डेस्क</p>
                     </div>
                 </div>
+            </div>
+        </div>
 
-                <!-- Storage, Extension Sync & Cloud Setup Controls -->
-                <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
-                    <span id="extSyncBadge" class="hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-indigo-950/70 text-indigo-200 border border-indigo-700">
-                        <span id="extSyncDot" class="w-2 h-2 rounded-full bg-slate-400"></span>
-                        <span id="extSyncText">Extension Sync Ready</span>
-                    </span>
-                    <span id="dbStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-indigo-800 text-indigo-100 border border-indigo-700">
-                        <span id="dbStatusDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-                        <span id="dbStatusText">कनेक्ट हो रहा है...</span>
-                    </span>
-                    <button type="button" id="btnCloudSetupOpen" onclick="openCloudSetupModal()"
-                        class="hidden px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white border border-emerald-400/40 transition">
-                        ☁️ Cloud Sync सेटअप
+        <!-- Official Navy Menu & Session Ribbon -->
+        <div class="bg-[#1b365d] text-white">
+            <div class="max-w-7xl mx-auto px-3 sm:px-6">
+                <div class="py-1.5 text-[11px] sm:text-xs text-amber-100/95 flex items-start sm:items-center gap-2">
+                    <span class="px-2 py-0.5 rounded bg-[#c75b12] text-white font-bold shrink-0">महत्वपूर्ण</span>
+                    <span class="leading-snug sm:truncate">यह सहयोगी पोर्टल वेंडरों व आवेदिकाओं के डेटा को पहले से व्यवस्थित करने, जांचने तथा फाइलिंग स्टेटस (Pending / अधिकारी फाइनल) ट्रैक करने हेतु है।</span>
+                </div>
+
+                <!-- Main Tab Switcher (Operator Mode Only) -->
+                <div id="operatorTopTabs" class="hidden pb-2.5 grid grid-cols-2 gap-2">
+                    <button id="tabBtnForm" onclick="switchTab('form')"
+                        class="flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-sm font-bold transition-all bg-white text-[#1b365d] shadow">
+                        <span>📝</span>
+                        <span class="truncate">नया फॉर्म भरें (Admin Form)</span>
+                    </button>
+                    <button id="tabBtnDesk" onclick="switchTab('desk')"
+                        class="flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-sm font-bold transition-all text-white/90 hover:bg-white/10 border border-white/20">
+                        <span>📋</span>
+                        <span class="truncate">ऑपरेटर एंट्री डेस्क</span>
+                        <span id="pendingCountBadge" class="ml-1 px-2 py-0.5 text-xs rounded-full bg-[#c75b12] text-white font-bold">0</span>
                     </button>
                 </div>
-            </div>
 
-            <!-- Main Tab Switcher (Operator Mode Only) -->
-            <div id="operatorTopTabs" class="hidden mt-3 grid grid-cols-2 gap-2 bg-indigo-950/60 p-1 rounded-xl">
-                <button id="tabBtnForm" onclick="switchTab('form')"
-                    class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg text-sm font-semibold transition-all bg-white text-indigo-900 shadow">
-                    <span>📝</span>
-                    <span class="truncate">नया फॉर्म भरें (Admin Form)</span>
-                </button>
-                <button id="tabBtnDesk" onclick="switchTab('desk')"
-                    class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg text-sm font-semibold transition-all text-indigo-100 hover:bg-indigo-800/70">
-                    <span>📋</span>
-                    <span class="truncate">ऑपरेटर एंट्री डेस्क</span>
-                    <span id="pendingCountBadge" class="ml-1 px-2 py-0.5 text-xs rounded-full bg-emerald-500 text-white font-bold">0</span>
-                </button>
-            </div>
-
-            <!-- Active User / Operator Session Bar -->
-            <div id="sessionUserBar" class="hidden mt-3 flex flex-wrap items-center justify-between gap-2 bg-indigo-950/60 border border-indigo-700/60 px-3 py-2 rounded-xl text-xs">
-                <div class="flex flex-wrap items-center gap-2">
-                    <span id="sessionRoleBadge" class="px-2 py-0.5 rounded-full font-bold bg-emerald-500 text-white"></span>
-                    <span id="sessionUserLabel" class="font-semibold text-white"></span>
-                </div>
-                <div class="flex flex-wrap items-center gap-2">
-                    <button type="button" id="btnBackToVendorDash" onclick="openVendorDashboard()"
-                        class="hidden px-2.5 py-1 rounded-lg bg-indigo-700 hover:bg-indigo-600 text-white font-semibold">
-                        ← मेरा डैशबोर्ड
-                    </button>
-                    <button type="button" onclick="logoutSession()"
-                        class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-semibold">
-                        🚪 लॉगआउट
-                    </button>
+                <!-- Active User / Operator Session Bar -->
+                <div id="sessionUserBar" class="hidden pb-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span id="sessionRoleBadge" class="px-2.5 py-0.5 rounded-full font-bold bg-[#157347] text-white"></span>
+                        <span id="sessionUserLabel" class="font-bold text-white"></span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" id="btnBackToVendorDash" onclick="openVendorDashboard()"
+                            class="hidden px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white font-bold border border-white/25">
+                            ← मेरा डैशबोर्ड
+                        </button>
+                        <button type="button" onclick="logoutSession()"
+                            class="px-3 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold">
+                            🚪 लॉगआउट
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
     </header>
 
     <!-- Main Content Container -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5">
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-6">
 
         <!-- ========================================================= -->
-        <!-- HOME PAGE: VENDOR LOGIN, 4-FIELD SIGNUP & OPERATOR LOGIN  -->
+        <!-- HOME PAGE: VENDOR LOGIN, 4-FIELD SIGNUP & PURPOSE CARD    -->
         <!-- ========================================================= -->
-        <section id="sectionHomeAuth" class="max-w-4xl mx-auto">
+        <section id="sectionHomeAuth" class="max-w-5xl mx-auto space-y-5">
+            <div class="cmk-notice-box rounded-xl px-4 py-3 text-xs sm:text-sm font-semibold shadow-xs flex items-start gap-2.5">
+                <span class="text-base leading-none mt-0.5">ℹ️</span>
+                <div>
+                    <span class="font-bold">यह पोर्टल किस लिए है?</span> — <strong>CM-KAMAL (मुख्यमंत्री कर्मशील आत्मनिर्भर महिला लाभ योजना)</strong> के आवेदनों की सभी जानकारी (आधार, EPIC वोटर लिस्ट, पता, व्यवसाय व मोबाइल) त्रुटिरहित पहले से दर्ज करने तथा अधिकारी द्वारा फ़ाइनल स्टेटस व आवेदन संख्या देखने के लिए इस पोर्टल का उपयोग करें।
+                </div>
+            </div>
+
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-                <div class="lg:col-span-5 bg-gradient-to-br from-indigo-900 to-slate-900 text-white rounded-2xl p-6 shadow-md flex flex-col justify-between space-y-5">
+                <div class="lg:col-span-5 bg-gradient-to-br from-[#1b365d] via-[#1b365d] to-[#122645] text-white rounded-2xl p-6 shadow-md border-t-4 border-[#c75b12] flex flex-col justify-between space-y-5">
                     <div class="space-y-3">
-                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
-                            🚀 CM-KAMAL पार्टनर एवं वेंडर पोर्टल
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#f5b301]/20 text-[#fde68a] border border-[#f5b301]/40">
+                            🏛️ स्वावलंबन एवं उद्यमशीलता सहायता केंद्र
                         </span>
-                        <h2 class="text-xl sm:text-2xl font-bold leading-snug">अपने केंद्र व आवेदिकाओं के सभी फॉर्म एक जगह ट्रैक करें</h2>
-                        <p class="text-xs sm:text-sm text-indigo-100 leading-relaxed">
-                            1 बार अपना अकाउंट बनाएँ, लॉगिन करें और सीधा 5-चरण वाला आवेदन फॉर्म भरें। अधिकारी/ऑपरेटर द्वारा फ़ाइनल होते ही आपको लाइव स्टेटस और आवेदन संख्या यहीं दिख जाएगी।
+                        <h2 class="text-xl sm:text-2xl font-extrabold leading-snug">वेंडर एवं जन-सेवा आवेदन सहायता पोर्टल</h2>
+                        <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                            अपनी सरल Login ID से अकाउंट बनाएँ, लॉगिन करें और सरकारी पोर्टल जैसे सभी 5 चरणों में आवेदन डेटा सुरक्षित जमा करें।
                         </p>
                     </div>
-                    <div class="space-y-2.5 text-xs bg-white/10 rounded-xl p-3.5 border border-white/10">
-                        <p class="font-bold text-emerald-300">✅ मुख्य सुविधाएँ:</p>
-                        <p>• कुल भरे फ़ॉर्म, फ़ाइनल व बाकी (Pending) का लाइव हिसाब</p>
-                        <p>• सरकारी पोर्टल जैसा पूरा 5-Step आवेदन फ़ॉर्म</p>
-                        <p>• अधिकारी सत्यापन के बाद आवेदन संख्या तुरंत डैशबोर्ड पर देखें</p>
+                    <div class="space-y-2 text-xs bg-white/10 rounded-xl p-4 border border-white/15">
+                        <p class="font-bold text-[#fde68a] text-sm">📌 मुख्य लाभ व कार्यप्रणाली:</p>
+                        <p>• <strong>1. आसान खाता:</strong> WhatsApp, नाम, सरल Login ID व पासवर्ड से तुरंत पंजीकरण</p>
+                        <p>• <strong>2. पूरा 5-Step फ़ॉर्म:</strong> सरकारी पोर्टल जैसा ही सटीक डेटा मिलान (Verhoeff आधार जांच सहित)</p>
+                        <p>• <strong>3. लाइव ट्रैकिंग:</strong> कुल फ़ॉर्म, फ़ाइनल (रसीद नं.) व लंबित (Pending) की सीधी रिपोर्ट</p>
                     </div>
                 </div>
 
                 <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
-                    <div id="authTabsGrid" class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl text-xs sm:text-sm font-bold mb-5">
+                    <div id="authTabsGrid" class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl text-xs sm:text-sm font-bold mb-5 border border-slate-200">
                         <button type="button" id="authTabLogin" onclick="switchAuthMode('login')"
-                            class="py-2.5 px-2 rounded-lg bg-white text-indigo-900 shadow-xs transition">
+                            class="py-2.5 px-2 rounded-lg bg-[#1b365d] text-white shadow-xs transition">
                             🔐 लॉगिन करें
                         </button>
                         <button type="button" id="authTabSignup" onclick="switchAuthMode('signup')"
-                            class="py-2.5 px-2 rounded-lg text-slate-600 hover:text-slate-900 transition">
-                            🆕 नया अकाउंट
+                            class="py-2.5 px-2 rounded-lg text-slate-600 hover:text-[#1b365d] transition">
+                            🆕 नया अकाउंट बनाएँ
                         </button>
                         <button type="button" id="authTabOperator" onclick="switchAuthMode('operator')"
-                            class="hidden py-2.5 px-2 rounded-lg text-slate-600 hover:text-slate-900 transition">
+                            class="hidden py-2.5 px-2 rounded-lg text-slate-600 hover:text-[#1b365d] transition">
                             🛡️ ऑपरेटर डेस्क
                         </button>
                     </div>
@@ -164,23 +236,25 @@
                         <div>
                             <label for="loginUsername" class="block text-sm font-semibold text-slate-700 mb-1">सरल Login ID <span class="text-red-600">*</span></label>
                             <input type="text" id="loginUsername" autocomplete="username" placeholder="अपनी Login ID लिखें (उदा. ram01)"
-                                class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                class="w-full rounded-xl border border-slate-300 px-3.5 sm:px-4 py-3 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#1b365d]">
                         </div>
                         <div>
                             <label for="loginPassword" class="block text-sm font-semibold text-slate-700 mb-1">पासवर्ड (Password) <span class="text-red-600">*</span></label>
                             <input type="password" id="loginPassword" autocomplete="current-password" placeholder="अपना पासवर्ड दर्ज करें"
-                                class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                class="w-full rounded-xl border border-slate-300 px-3.5 sm:px-4 py-3 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#1b365d]">
                         </div>
                         <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-wrap items-center gap-2.5">
-                            <canvas id="loginCaptchaCanvas" width="110" height="36" class="rounded-lg border border-slate-300 bg-white shrink-0"></canvas>
-                            <button type="button" onclick="refreshAuthCaptcha('login')" title="नया कोड"
-                                class="px-2.5 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold">↻</button>
+                            <div class="flex items-center gap-2 shrink-0">
+                                <canvas id="loginCaptchaCanvas" width="110" height="36" class="rounded-lg border border-slate-300 bg-white shrink-0"></canvas>
+                                <button type="button" onclick="refreshAuthCaptcha('login')" title="नया कोड"
+                                    class="px-3 py-2 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold">↻</button>
+                            </div>
                             <input type="tel" id="loginCaptchaInput" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="जवाब लिखें"
-                                class="flex-1 min-w-[110px] rounded-lg border border-slate-300 px-3 py-2 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                class="w-full sm:w-auto sm:flex-1 min-w-[110px] rounded-lg border border-slate-300 px-3 py-2.5 text-base sm:text-sm font-bold focus:outline-none focus:ring-2 focus:ring-[#1b365d]">
                         </div>
                         <p id="loginAuthErr" class="hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2"></p>
                         <button type="submit"
-                            class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition">
+                            class="w-full py-3 rounded-xl bg-[#1b365d] hover:bg-[#122645] text-white font-bold text-sm shadow-sm transition">
                             लॉगिन करें एवं डैशबोर्ड खोलें →
                         </button>
                     </form>
@@ -191,33 +265,35 @@
                         <div>
                             <label for="regWhatsapp" class="block text-sm font-semibold text-slate-700 mb-1">1. WhatsApp नंबर (10 अंक) <span class="text-red-600">*</span></label>
                             <input type="tel" id="regWhatsapp" inputmode="numeric" maxlength="10" placeholder="10 अंकों का WhatsApp नंबर"
-                                class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                class="w-full rounded-xl border border-slate-300 px-3.5 sm:px-4 py-2.5 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#1b365d]">
                         </div>
                         <div>
                             <label for="regName" class="block text-sm font-semibold text-slate-700 mb-1">2. आपका पूरा नाम (Name) <span class="text-red-600">*</span></label>
                             <input type="text" id="regName" placeholder="अपना नाम लिखें"
-                                class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                class="w-full rounded-xl border border-slate-300 px-3.5 sm:px-4 py-2.5 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#1b365d]">
                         </div>
                         <div>
                             <label for="regUsername" class="block text-sm font-semibold text-slate-700 mb-1">3. सरल Login ID बनाएँ <span class="text-red-600">*</span></label>
                             <input type="text" id="regUsername" placeholder="आसान नाम/नंबर चुनें (उदा. ram01 या sita.csc)"
-                                class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                class="w-full rounded-xl border border-slate-300 px-3.5 sm:px-4 py-2.5 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#1b365d]">
                         </div>
                         <div>
                             <label for="regPassword" class="block text-sm font-semibold text-slate-700 mb-1">4. पासवर्ड बनाएँ (Password) <span class="text-red-600">*</span></label>
                             <input type="password" id="regPassword" placeholder="कम से कम 6 अक्षर/अंक का पासवर्ड"
-                                class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                class="w-full rounded-xl border border-slate-300 px-3.5 sm:px-4 py-2.5 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#1b365d]">
                         </div>
                         <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-wrap items-center gap-2.5">
-                            <canvas id="signupCaptchaCanvas" width="110" height="36" class="rounded-lg border border-slate-300 bg-white shrink-0"></canvas>
-                            <button type="button" onclick="refreshAuthCaptcha('signup')" title="नया कोड"
-                                class="px-2.5 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold">↻</button>
+                            <div class="flex items-center gap-2 shrink-0">
+                                <canvas id="signupCaptchaCanvas" width="110" height="36" class="rounded-lg border border-slate-300 bg-white shrink-0"></canvas>
+                                <button type="button" onclick="refreshAuthCaptcha('signup')" title="नया कोड"
+                                    class="px-3 py-2 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold">↻</button>
+                            </div>
                             <input type="tel" id="signupCaptchaInput" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="जवाब लिखें"
-                                class="flex-1 min-w-[110px] rounded-lg border border-slate-300 px-3 py-2 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                class="w-full sm:w-auto sm:flex-1 min-w-[110px] rounded-lg border border-slate-300 px-3 py-2.5 text-base sm:text-sm font-bold focus:outline-none focus:ring-2 focus:ring-[#1b365d]">
                         </div>
                         <p id="signupAuthErr" class="hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2"></p>
                         <button type="submit"
-                            class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition">
+                            class="w-full py-3 rounded-xl bg-[#157347] hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition">
                             अकाउंट बनाएँ और आगे बढ़ें ✓
                         </button>
                     </form>
@@ -253,13 +329,13 @@
         <!-- VENDOR DASHBOARD (STATS + NEW FORM CTA + MY FORMS LIST)   -->
         <!-- ========================================================= -->
         <section id="sectionVendorDash" class="hidden max-w-5xl mx-auto space-y-5">
-            <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div class="bg-white rounded-2xl border border-slate-200 border-t-4 border-t-[#1b365d] p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div>
-                    <h2 class="text-lg sm:text-xl font-bold text-slate-900">मेरा वेंडर डैशबोर्ड</h2>
-                    <p id="vdProfileMeta" class="text-xs sm:text-sm text-slate-600 mt-0.5"></p>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-[#1b365d]">मेरा वेंडर डैशबोर्ड (CM-KAMAL)</h2>
+                    <p id="vdProfileMeta" class="text-xs sm:text-sm text-slate-600 mt-0.5 break-words"></p>
                 </div>
                 <button type="button" onclick="openNewFormForVendor()"
-                    class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md shadow-emerald-600/20 transition flex items-center justify-center gap-2 shrink-0">
+                    class="w-full sm:w-auto px-5 py-3 rounded-xl bg-[#157347] hover:bg-emerald-700 text-white font-bold text-sm shadow-md shadow-emerald-900/15 transition flex items-center justify-center gap-2 shrink-0">
                     <span>📝</span>
                     <span>+ नया फॉर्म भरें (New Form)</span>
                 </button>
@@ -284,12 +360,12 @@
             <!-- Vendor's Own Submitted Forms -->
             <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
                 <div class="p-4 border-b border-slate-200 bg-slate-50 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                    <h3 class="font-bold text-slate-800 text-sm sm:text-base">मेरे भेजे गए आवेदन (My Forms)</h3>
-                    <div class="flex flex-wrap items-center gap-2">
+                    <h3 class="font-bold text-[#1b365d] text-sm sm:text-base">मेरे भेजे गए आवेदन (My Forms)</h3>
+                    <div class="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2 w-full sm:w-auto">
                         <input type="text" id="vdSearch" oninput="renderVendorDashboard()" placeholder="नाम / मोबाइल खोजें..."
-                            class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            class="w-full sm:w-44 rounded-lg border border-slate-300 px-3 py-2 sm:py-1.5 text-base sm:text-xs bg-white focus:outline-none focus:ring-2 focus:ring-[#1b365d]">
                         <select id="vdFilter" onchange="renderVendorDashboard()"
-                            class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-semibold bg-white">
+                            class="w-full sm:w-auto rounded-lg border border-slate-300 px-2.5 py-2 sm:py-1.5 text-sm sm:text-xs font-semibold bg-white">
                             <option value="all">सभी फ़ॉर्म</option>
                             <option value="pending">Pending (फाइलिंग बाकी)</option>
                             <option value="completed">अधिकारी फाइनल ✓</option>
@@ -329,10 +405,10 @@
             <form id="applicantForm" novalidate class="space-y-5">
 
                 <!-- STEP 1: Aadhaar Details -->
-                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden step-card">
-                    <div class="bg-indigo-50 border-b border-indigo-100 px-4 sm:px-5 py-3 flex items-center justify-between">
-                        <h2 class="font-bold text-indigo-900 text-sm sm:text-base">चरण 1 — आधार विवरण (Aadhaar Details)</h2>
-                        <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700">Step 1/5</span>
+                <div class="bg-white rounded-2xl shadow-sm border overflow-hidden step-card">
+                    <div class="cmk-step-hdr px-4 sm:px-5 py-3 flex items-center justify-between">
+                        <h2 class="font-bold text-sm sm:text-base">चरण 1 — आधार प्रमाणीकरण / Aadhaar Authentication</h2>
+                        <span class="cmk-step-badge text-xs font-bold px-2.5 py-0.5 rounded-full">Step 1/5</span>
                     </div>
                     <div class="p-4 sm:p-5 space-y-4">
                         <div>
@@ -367,10 +443,10 @@
                 </div>
 
                 <!-- STEP 2: Voter ID / EPIC (Including Booth & Serial No for Portal Parity) -->
-                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden step-card">
-                    <div class="bg-indigo-50 border-b border-indigo-100 px-4 sm:px-5 py-3 flex items-center justify-between">
-                        <h2 class="font-bold text-indigo-900 text-sm sm:text-base">चरण 2 — वोटर आईडी / EPIC सत्यापन (Voter ID)</h2>
-                        <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700">Step 2/5</span>
+                <div class="bg-white rounded-2xl shadow-sm border overflow-hidden step-card">
+                    <div class="cmk-step-hdr px-4 sm:px-5 py-3 flex items-center justify-between">
+                        <h2 class="font-bold text-sm sm:text-base">चरण 2 — वोटर आईडी (EPIC) सत्यापन — ECI</h2>
+                        <span class="cmk-step-badge text-xs font-bold px-2.5 py-0.5 rounded-full">Step 2/5</span>
                     </div>
                     <div class="p-4 sm:p-5 space-y-4">
                         <div>
@@ -444,10 +520,10 @@
                 </div>
 
                 <!-- STEP 3: Address & Other Details -->
-                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden step-card">
-                    <div class="bg-indigo-50 border-b border-indigo-100 px-4 sm:px-5 py-3 flex items-center justify-between">
-                        <h2 class="font-bold text-indigo-900 text-sm sm:text-base">चरण 3 — पता व अन्य विवरण (Address & Profile)</h2>
-                        <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700">Step 3/5</span>
+                <div class="bg-white rounded-2xl shadow-sm border overflow-hidden step-card">
+                    <div class="cmk-step-hdr px-4 sm:px-5 py-3 flex items-center justify-between">
+                        <h2 class="font-bold text-sm sm:text-base">चरण 3 — पता व अन्य विवरण (वर्ग एवं कार्य क्षेत्र)</h2>
+                        <span class="cmk-step-badge text-xs font-bold px-2.5 py-0.5 rounded-full">Step 3/5</span>
                     </div>
                     <div class="p-4 sm:p-5 space-y-4">
                         <div>
@@ -603,10 +679,10 @@
                 </div>
 
                 <!-- STEP 4: Self-Declaration (8 Mandatory Checkboxes) -->
-                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden step-card">
-                    <div class="bg-indigo-50 border-b border-indigo-100 px-4 sm:px-5 py-3 flex items-center justify-between">
-                        <h2 class="font-bold text-indigo-900 text-sm sm:text-base">चरण 4 — स्व-घोषणा (8 Mandatory Declarations)</h2>
-                        <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700">Step 4/5</span>
+                <div class="bg-white rounded-2xl shadow-sm border overflow-hidden step-card">
+                    <div class="cmk-step-hdr px-4 sm:px-5 py-3 flex items-center justify-between">
+                        <h2 class="font-bold text-sm sm:text-base">चरण 4 — स्व-घोषणा (8 Mandatory Declarations)</h2>
+                        <span class="cmk-step-badge text-xs font-bold px-2.5 py-0.5 rounded-full">Step 4/5</span>
                     </div>
                     <div class="p-4 sm:p-5 space-y-3">
                         <p class="text-xs text-slate-500 mb-2">आवेदन के लिए नीचे दी गई सभी 8 घोषणाओं पर टिक करना अनिवार्य है:</p>
@@ -618,10 +694,10 @@
                 </div>
 
                 <!-- STEP 5: Name & Mobile Number -->
-                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden step-card">
-                    <div class="bg-indigo-50 border-b border-indigo-100 px-4 sm:px-5 py-3 flex items-center justify-between">
-                        <h2 class="font-bold text-indigo-900 text-sm sm:text-base">चरण 5 — नाम एवं मोबाइल नंबर (Name & Contact)</h2>
-                        <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700">Step 5/5</span>
+                <div class="bg-white rounded-2xl shadow-sm border overflow-hidden step-card">
+                    <div class="cmk-step-hdr px-4 sm:px-5 py-3 flex items-center justify-between">
+                        <h2 class="font-bold text-sm sm:text-base">चरण 5 — आवेदक का नाम एवं मोबाइल नंबर सत्यापन</h2>
+                        <span class="cmk-step-badge text-xs font-bold px-2.5 py-0.5 rounded-full">Step 5/5</span>
                     </div>
                     <div class="p-4 sm:p-5 space-y-4">
                         <div>
@@ -670,9 +746,9 @@
                         फ़ॉर्म साफ़ करें (Clear)
                     </button>
                     <button type="submit" id="submitBtn"
-                        class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-base shadow-lg shadow-emerald-600/20 transition flex items-center justify-center gap-2">
+                        class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-[#157347] hover:bg-emerald-700 text-white font-bold text-base shadow-lg shadow-emerald-900/15 transition flex items-center justify-center gap-2">
                         <span>💾</span>
-                        <span id="submitBtnText">डेटा सेव करें (Save Application)</span>
+                        <span id="submitBtnText">आवेदन डेटा सेव करें (Save Application)</span>
                     </button>
                 </div>
             </form>
@@ -683,26 +759,26 @@
         <!-- ========================================================= -->
         <section id="sectionDesk" class="hidden">
             <!-- Extension & Backup Bar -->
-            <div class="mb-4 bg-white rounded-2xl border border-indigo-200 p-3.5 flex flex-wrap items-center justify-between gap-2.5 shadow-xs">
-                <div class="text-xs sm:text-sm text-slate-700">
-                    <strong class="text-indigo-900">⚡ CM-KAMAL Extension Link:</strong>
-                    GitHub Pages पर यह पेज खुलते ही आपका डेटा अपनेआप <strong>CM-KAMAL Pro Shield</strong> के <strong>"CSC डेस्क (Auto-Fill)"</strong> टैब में चला जाता है।
+            <div class="mb-4 bg-white rounded-2xl border border-slate-200 border-l-4 border-l-[#c75b12] p-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 shadow-xs">
+                <div class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                    <strong class="text-[#1b365d]">⚡ CM-KAMAL Extension Link:</strong>
+                    यह पेज खुलते ही आपका डेटा अपनेआप <strong>CM-KAMAL Pro Shield</strong> के साइड पैनल (<strong>"CSC डेस्क"</strong>) में सिंक हो जाता है।
                 </div>
-                <div class="flex flex-wrap items-center gap-2">
+                <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full lg:w-auto shrink-0">
                     <button type="button" onclick="pushQueueToExtension(true)"
-                        class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
+                        class="px-3 py-2 sm:py-1.5 rounded-lg bg-[#1b365d] hover:bg-[#122645] text-white text-xs font-bold transition text-center">
                         ⚡ Sync to Extension
                     </button>
                     <button type="button" onclick="copyShareUrlWithCloudConfig()"
-                        class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition">
-                        🔗 वेंडर पोर्टल लिंक कॉपी
+                        class="px-3 py-2 sm:py-1.5 rounded-lg bg-[#c75b12] hover:bg-amber-700 text-white text-xs font-bold transition text-center">
+                        🔗 वेंडर लिंक कॉपी
                     </button>
                     <button type="button" onclick="exportQueueJson()"
-                        class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition">
+                        class="px-3 py-2 sm:py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition text-center">
                         📤 Copy/Export JSON
                     </button>
                     <button type="button" onclick="openImportJsonModal()"
-                        class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition">
+                        class="px-3 py-2 sm:py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition text-center">
                         📥 Import JSON
                     </button>
                 </div>
@@ -711,29 +787,29 @@
             <!-- Vendor-wise Lead Summary Profiles -->
             <div class="mb-4 bg-white rounded-2xl border border-slate-200 p-3.5 shadow-xs">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                    <h2 class="text-xs sm:text-sm font-bold text-slate-800">👥 वेंडर प्रोफ़ाइल अनुसार लीड्स (Vendor Profiles)</h2>
+                    <h2 class="text-xs sm:text-sm font-bold text-[#1b365d]">👥 वेंडर प्रोफ़ाइल अनुसार लीड्स (Vendor Profiles)</h2>
                     <span id="deskVendorStatsMeta" class="text-xs text-slate-500 font-semibold"></span>
                 </div>
                 <div id="operatorVendorStrip" class="flex gap-2.5 overflow-x-auto pb-1"></div>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5 items-start">
                 <!-- LEFT / TOP QUEUE PANEL -->
-                <aside class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col max-h-[82vh]">
-                    <div class="p-4 border-b border-slate-200 bg-slate-50 space-y-3">
-                        <div class="flex items-center justify-between">
-                            <h2 class="font-bold text-slate-800 text-sm">आवेदकों की सूची (Applicant Queue)</h2>
+                <aside class="md:col-span-5 lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col max-h-[55vh] md:max-h-[82vh]">
+                    <div class="p-3.5 sm:p-4 border-b border-slate-200 bg-slate-50 space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <h2 class="font-bold text-[#1b365d] text-sm">आवेदकों की सूची</h2>
                             <button onclick="selectNextPending()"
-                                class="text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 transition">
+                                class="text-xs font-bold px-2.5 py-1.5 rounded-lg bg-[#1b365d] text-white hover:bg-[#122645] transition shrink-0">
                                 Next Pending →
                             </button>
                         </div>
 
                         <input type="text" id="deskSearch" oninput="renderQueue()" placeholder="नाम या मोबाइल नंबर से खोजें..."
-                            class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-base sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#1b365d]">
 
                         <div class="grid grid-cols-3 gap-1.5 bg-slate-200/70 p-1 rounded-xl text-xs font-semibold">
-                            <button onclick="setDeskFilter('pending')" id="filter-pending" class="py-1.5 rounded-lg bg-white text-indigo-900 shadow-sm">
+                            <button onclick="setDeskFilter('pending')" id="filter-pending" class="py-1.5 rounded-lg bg-white text-[#1b365d] shadow-sm">
                                 Pending (<span id="cntPending">0</span>)
                             </button>
                             <button onclick="setDeskFilter('completed')" id="filter-completed" class="py-1.5 rounded-lg text-slate-600 hover:text-slate-900">
@@ -749,37 +825,37 @@
                 </aside>
 
                 <!-- MAIN COPY-PASTE WORKSPACE -->
-                <div class="lg:col-span-8 space-y-4">
-                    <div class="bg-amber-50 border border-amber-300 rounded-2xl p-3.5 flex items-start gap-3">
+                <div class="md:col-span-7 lg:col-span-8 space-y-4">
+                    <div class="cmk-notice-box rounded-2xl p-3.5 flex items-start gap-3">
                         <span class="text-xl leading-none mt-0.5">⚠️</span>
-                        <div class="text-xs sm:text-sm text-amber-900 leading-relaxed">
+                        <div class="text-xs sm:text-sm leading-relaxed">
                             <span class="font-bold">सरकारी पोर्टल रिमाइंडर (cmkamal.up.gov.in):</span>
-                            पोर्टल पर पहले <strong>Step 1 (Aadhaar OTP)</strong> और <strong>Step 2 (EPIC)</strong> पूरा सत्यापित करें, उसके बाद ही Step 3 और Step 4 भरें। एक्सटेंशन के <strong>CSC डेस्क (Auto-Fill)</strong> टैब से भी आप हर फ़ील्ड या पूरा Step 1-Click से भर सकते हैं।
+                            पोर्टल पर पहले <strong>Step 1 (Aadhaar OTP)</strong> और <strong>Step 2 (EPIC)</strong> पूरा सत्यापित करें, उसके बाद ही Step 3 और Step 4 भरें। एक्सटेंशन के <strong>CSC डेस्क (Auto-Fill)</strong> साइड पैनल से भी आप हर फ़ील्ड या पूरा Step 1-Click से भर सकते हैं।
                         </div>
                     </div>
 
-                    <div id="deskEmptyState" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-10 text-center">
+                    <div id="deskEmptyState" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 sm:p-10 text-center">
                         <div class="text-4xl mb-3">📋</div>
-                        <h3 class="text-base font-bold text-slate-700">कोई आवेदक चयनित नहीं है</h3>
-                        <p class="text-sm text-slate-500 mt-1">बाईं सूची से किसी आवेदक को चुनें या पहले "आवेदक फॉर्म" टैब में नया डेटा सेव करें।</p>
+                        <h3 class="text-base font-bold text-[#1b365d]">कोई आवेदक चयनित नहीं है</h3>
+                        <p class="text-sm text-slate-500 mt-1">सूची से किसी आवेदक को चुनें या ऊपर "नया फॉर्म भरें" में नया डेटा सेव करें।</p>
                     </div>
 
                     <div id="deskWorkspace" class="hidden space-y-4">
                         <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
-                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                                <div>
+                            <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+                                <div class="min-w-0">
                                     <div class="flex items-center gap-2 flex-wrap">
-                                        <h2 id="wsName" class="text-lg sm:text-xl font-bold text-slate-900"></h2>
+                                        <h2 id="wsName" class="text-lg sm:text-xl font-bold text-[#1b365d] break-words"></h2>
                                         <span id="wsStatusBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold"></span>
                                     </div>
-                                    <p id="wsMeta" class="text-xs text-slate-500 mt-1"></p>
-                                    <p id="wsVendorMeta" class="text-xs font-semibold text-indigo-700 mt-0.5"></p>
+                                    <p id="wsMeta" class="text-xs text-slate-500 mt-1 break-words"></p>
+                                    <p id="wsVendorMeta" class="text-xs font-semibold text-[#c75b12] mt-0.5 break-words"></p>
                                 </div>
-                                <div class="flex flex-wrap items-center gap-2">
+                                <div class="flex flex-wrap items-center gap-2 w-full xl:w-auto">
                                     <input type="text" id="wsReceiptInput" placeholder="आवेदन नं. (CMKAMAL...)"
-                                        class="px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs font-mono w-44 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                        class="w-full sm:w-44 px-3 py-2 sm:py-1.5 rounded-xl border border-slate-300 text-base sm:text-xs font-mono focus:outline-none focus:ring-2 focus:ring-[#157347]">
                                     <button onclick="saveSelectedReceiptAndFinal()"
-                                        class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-xs">
+                                        class="px-3 py-2 rounded-xl bg-[#157347] hover:bg-emerald-700 text-white text-xs font-bold transition shadow-xs">
                                         ✅ फाइनल + रसीद सेव
                                     </button>
                                     <button onclick="toggleSelectedStatus()" id="wsToggleStatusBtn"
@@ -814,16 +890,28 @@
         </section>
     </main>
 
+    <!-- Official CM-KAMAL Footer -->
+    <footer class="bg-[#122645] text-slate-200 border-t-4 border-[#c75b12] mt-auto">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] sm:text-xs text-center sm:text-left">
+            <div>
+                <span class="font-bold text-white">मुख्यमंत्री कर्मशील आत्मनिर्भर महिला लाभ योजना (CM-KAMAL)</span> — सहयोगी आवेदन डेटा सहायता एवं ट्रैकिंग पोर्टल
+            </div>
+            <div class="text-slate-300">
+                मोबाइल, टैबलेट एवं डेस्कटॉप अनुकूल • सुरक्षित क्लाउड सिंक
+            </div>
+        </div>
+    </footer>
+
     <!-- Toast Notification -->
-    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-xl bg-slate-900 text-white text-sm font-medium shadow-xl flex items-center gap-2 max-w-[92vw]">
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-xl bg-[#1b365d] border border-[#f5b301]/50 text-white text-sm font-medium shadow-xl flex items-center gap-2 max-w-[92vw]">
         <span id="toastIcon">✅</span>
         <span id="toastMsg">Saved!</span>
     </div>
 
     <!-- Custom Confirmation Modal -->
     <div id="confirmModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-slate-200">
-            <h3 id="modalTitle" class="text-base font-bold text-slate-900">पुष्टि करें</h3>
+        <div class="bg-white rounded-2xl max-w-sm w-full max-h-[90vh] overflow-y-auto p-5 shadow-2xl border border-slate-200">
+            <h3 id="modalTitle" class="text-base font-bold text-[#1b365d]">पुष्टि करें</h3>
             <p id="modalBody" class="text-sm text-slate-600 mt-2 leading-relaxed"></p>
             <div class="mt-5 flex justify-end gap-2.5">
                 <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold">
@@ -838,13 +926,13 @@
 
     <!-- Cloud Sync (Firebase Config) Modal for GitHub Pages Multi-Device Use -->
     <div id="cloudSetupModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-2xl border border-slate-200 space-y-3">
-            <h3 class="text-base font-bold text-indigo-900">☁️ Multi-Device Cloud Sync (Firebase Firestore Setup)</h3>
+        <div class="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-5 shadow-2xl border border-slate-200 space-y-3">
+            <h3 class="text-base font-bold text-[#1b365d]">☁️ Multi-Device Cloud Sync (Firebase Firestore Setup)</h3>
             <p class="text-xs text-slate-600 leading-relaxed">
-                GitHub Pages पर जब आवेदक अपने फ़ोन से फ़ॉर्म भरे और वह तुरंत आपके CSC PC स्क्रीन पर दिखे — इसके लिए अपना Firebase Web App Config JSON नीचे पेस्ट करें। (न होने पर डेटा ब्राउज़र <code>localStorage</code> में सुरक्षित रहता है और एक्सटेंशन से ऑटो-सिंक होता है।)
+                GitHub Pages पर जब आवेदक अपने फ़ोन से फ़ॉर्म भरे और वह तुरंत आपके CSC PC स्क्रीन पर दिखे — इसके लिए अपना Firebase Web App Config JSON नीचे पेस्ट करें।
             </p>
             <textarea id="cloudConfigInput" rows="6" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}'
-                class="w-full rounded-xl border border-slate-300 p-3 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                class="w-full rounded-xl border border-slate-300 p-3 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-[#1b365d]"></textarea>
             <div class="flex flex-wrap justify-between gap-2 pt-2">
                 <button type="button" onclick="clearCloudConfig()" class="px-3 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 text-xs font-semibold">
                     Local Mode पर लौटें
@@ -853,7 +941,7 @@
                     <button type="button" onclick="closeCloudSetupModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">
                         बंद करें
                     </button>
-                    <button type="button" onclick="saveCloudConfig()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">
+                    <button type="button" onclick="saveCloudConfig()" class="px-4 py-2 rounded-xl bg-[#1b365d] hover:bg-[#122645] text-white text-xs font-bold">
                         सेव एवं कनेक्ट करें
                     </button>
                 </div>
@@ -863,13 +951,13 @@
 
     <!-- Import JSON Modal -->
     <div id="importJsonModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-2xl border border-slate-200 space-y-3">
-            <h3 class="text-base font-bold text-indigo-900">📥 आवेदक Queue JSON इम्पोर्ट करें</h3>
+        <div class="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-5 shadow-2xl border border-slate-200 space-y-3">
+            <h3 class="text-base font-bold text-[#1b365d]">📥 आवेदक Queue JSON इम्पोर्ट करें</h3>
             <textarea id="importJsonInput" rows="6" placeholder='[{"applicantName":"...","aadhaar":"..."}]'
-                class="w-full rounded-xl border border-slate-300 p-3 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                class="w-full rounded-xl border border-slate-300 p-3 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-[#1b365d]"></textarea>
             <div class="flex justify-end gap-2">
                 <button type="button" onclick="closeImportJsonModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold">रद्द करें</button>
-                <button type="button" onclick="submitImportJson()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">इम्पोर्ट करें</button>
+                <button type="button" onclick="submitImportJson()" class="px-4 py-2 rounded-xl bg-[#157347] text-white text-xs font-bold">इम्पोर्ट करें</button>
             </div>
         </div>
     </div>
@@ -1966,8 +2054,8 @@
                 const btn = document.getElementById('authTab' + m.charAt(0).toUpperCase() + m.slice(1));
                 if (btn) {
                     btn.className = m === mode
-                        ? 'py-2.5 px-2 rounded-lg bg-white text-indigo-900 shadow-xs transition'
-                        : 'py-2.5 px-2 rounded-lg text-slate-600 hover:text-slate-900 transition';
+                        ? 'py-2.5 px-2 rounded-lg bg-[#1b365d] text-white shadow-xs transition'
+                        : 'py-2.5 px-2 rounded-lg text-slate-600 hover:text-[#1b365d] transition';
                 }
             });
             document.getElementById('vendorLoginForm').classList.toggle('hidden', mode !== 'login');
@@ -1979,6 +2067,23 @@
             });
             renderAuthHint();
         };
+
+        window.setUiFontScale = (px) => {
+            const size = [14, 16, 18].includes(Number(px)) ? Number(px) : 16;
+            try {
+                document.documentElement.style.fontSize = size + 'px';
+                localStorage.setItem('cmk_ui_font_px_v1', String(size));
+                document.querySelectorAll('#fontScaleControls button[data-font]').forEach(btn => {
+                    const active = Number(btn.getAttribute('data-font')) === size;
+                    btn.classList.toggle('bg-white/20', active);
+                });
+            } catch (e) {}
+        };
+
+        try {
+            const savedFontPx = Number(localStorage.getItem('cmk_ui_font_px_v1') || 16);
+            if ([14, 16, 18].includes(savedFontPx)) window.setUiFontScale(savedFontPx);
+        } catch (eF) {}
 
         function renderAuthHint() {
             const hint = document.getElementById('operatorSetupHint');
@@ -2325,11 +2430,11 @@
             const btnForm = document.getElementById('tabBtnForm');
             const btnDesk = document.getElementById('tabBtnDesk');
             if (isForm) {
-                btnForm.className = 'flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg text-sm font-semibold transition-all bg-white text-indigo-900 shadow';
-                btnDesk.className = 'flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg text-sm font-semibold transition-all text-indigo-100 hover:bg-indigo-800/70';
+                btnForm.className = 'flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-sm font-bold transition-all bg-white text-[#1b365d] shadow';
+                btnDesk.className = 'flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-sm font-bold transition-all text-white/90 hover:bg-white/10 border border-white/20';
             } else {
-                btnDesk.className = 'flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg text-sm font-semibold transition-all bg-white text-indigo-900 shadow';
-                btnForm.className = 'flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg text-sm font-semibold transition-all text-indigo-100 hover:bg-indigo-800/70';
+                btnDesk.className = 'flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-sm font-bold transition-all bg-white text-[#1b365d] shadow';
+                btnForm.className = 'flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-sm font-bold transition-all text-white/90 hover:bg-white/10 border border-white/20';
                 renderQueue();
                 if (selectedApplicantId) {
                     renderWorkspace(applicants.find(x => x.id === selectedApplicantId) || null);
