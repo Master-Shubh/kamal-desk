@@ -737,6 +737,10 @@
                     यह पेज खुलते ही आपका डेटा अपनेआप <strong>CM-KAMAL Pro Shield</strong> के साइड पैनल (<strong>"CSC डेस्क"</strong>) में सिंक हो जाता है।
                 </div>
                 <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full lg:w-auto shrink-0">
+                    <button type="button" id="opDeskLiveBtn" onclick="toggleDeskLiveStatus()"
+                        class="col-span-2 sm:col-span-1 px-3.5 py-2 sm:py-1.5 rounded-lg bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold transition text-center">
+                        ⚫ OFFLINE: चालू करें (Go Live)
+                    </button>
                     <button type="button" onclick="pushQueueToExtension(true)"
                         class="px-3 py-2 sm:py-1.5 rounded-lg bg-[#1b365d] hover:bg-[#122645] text-white text-xs font-bold transition text-center">
                         ⚡ Sync to Extension
@@ -1196,7 +1200,17 @@
         let pendingVendorProfile = null;
         let applicants = [];
         let vendors = [];
-        let portalSettings = { allowVendorSignup: true, disabledMessage: '' };
+        let portalSettings = {
+            allowVendorSignup: true,
+            disabledMessage: '',
+            deskLiveStatus: false,
+            deskLiveUpdatedAt: 0,
+            activeFilingApplicantId: '',
+            pendingOrder: [],
+            avgMinutesPerForm: 5.5
+        };
+        let lastSyncedQueueMetaSig = '';
+        let queueMetaSyncTimer = null;
         let operatorMeta = null;
         let activeSession = null;
         let vendorScreenMode = 'dash'; // 'dash' | 'form'
@@ -1324,6 +1338,86 @@
             }));
         }
 
+        function getOrderedPendingList() {
+            return applicants
+                .filter(a => a && a.status !== 'completed')
+                .sort((a, b) => (Number(a.createdAt || 0) - Number(b.createdAt || 0)));
+        }
+
+        function renderDeskLiveButton() {
+            const btn = document.getElementById('opDeskLiveBtn');
+            if (!btn) return;
+            const isLive = portalSettings.deskLiveStatus === true;
+            btn.textContent = isLive ? '🟢 LIVE: फाइलिंग चालू है (रोकें)' : '⚫ OFFLINE: चालू करें (Go Live)';
+            btn.className = 'col-span-2 sm:col-span-1 px-3.5 py-2 sm:py-1.5 rounded-lg text-white text-xs font-bold transition text-center ' +
+                (isLive ? 'bg-emerald-600 hover:bg-emerald-700 shadow-xs' : 'bg-slate-700 hover:bg-slate-800');
+        }
+
+        function scheduleQueueMetaSync(force) {
+            if (queueMetaSyncTimer) clearTimeout(queueMetaSyncTimer);
+            queueMetaSyncTimer = setTimeout(() => syncQueueMetaToSettings(!!force), force ? 10 : 250);
+        }
+
+        async function syncQueueMetaToSettings(force) {
+            if (!isOperatorSession()) return;
+            const orderedPending = getOrderedPendingList();
+            const pendingOrder = orderedPending.map(a => a.id).filter(Boolean);
+            let activeId = String(portalSettings.activeFilingApplicantId || '');
+            if (!activeId || !pendingOrder.includes(activeId)) {
+                activeId = pendingOrder[0] || '';
+            }
+            const sig = JSON.stringify(pendingOrder) + '|' + activeId;
+            if (!force && sig === lastSyncedQueueMetaSig) return;
+            lastSyncedQueueMetaSig = sig;
+            portalSettings.pendingOrder = pendingOrder;
+            portalSettings.activeFilingApplicantId = activeId;
+            saveJsonLS(LS_SETTINGS_KEY, portalSettings);
+            if (!useFirestore || !currentUser || !db) return;
+            try {
+                await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'portalConfig'), {
+                    pendingOrder,
+                    activeFilingApplicantId: activeId,
+                    avgMinutesPerForm: 5.5,
+                    updatedAt: Date.now()
+                }, { merge: true });
+            } catch (e) {}
+        }
+
+        async function setDeskLiveStatus(nextLive, fromExtension) {
+            const val = !!nextLive;
+            const orderedPending = getOrderedPendingList();
+            const pendingOrder = orderedPending.map(a => a.id).filter(Boolean);
+            let activeId = String(portalSettings.activeFilingApplicantId || '');
+            if (!activeId || !pendingOrder.includes(activeId)) activeId = pendingOrder[0] || '';
+            portalSettings.deskLiveStatus = val;
+            portalSettings.deskLiveUpdatedAt = Date.now();
+            portalSettings.pendingOrder = pendingOrder;
+            portalSettings.activeFilingApplicantId = activeId;
+            lastSyncedQueueMetaSig = JSON.stringify(pendingOrder) + '|' + activeId;
+            saveJsonLS(LS_SETTINGS_KEY, portalSettings);
+            renderDeskLiveButton();
+            try {
+                if (useFirestore && currentUser && db) {
+                    await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'portalConfig'), {
+                        deskLiveStatus: val,
+                        deskLiveUpdatedAt: portalSettings.deskLiveUpdatedAt,
+                        pendingOrder,
+                        activeFilingApplicantId: activeId,
+                        avgMinutesPerForm: 5.5,
+                        updatedAt: Date.now()
+                    }, { merge: true });
+                }
+                if (!fromExtension) pushQueueToExtension(false);
+                showToast(val ? '🟢 LIVE चालू: सभी वेंडरों को टोकन व OTP समय दिख रहा है ✓' : '⚫ OFFLINE: वेंडरों को केवल टोकन नंबर दिखेगा।', val ? '🟢' : '⚫');
+            } catch (err) {
+                showToast('LIVE स्टेटस सेव करने में त्रुटि: ' + (err && err.message ? err.message : 'Error'), '❌');
+            }
+        }
+
+        window.toggleDeskLiveStatus = () => {
+            setDeskLiveStatus(!(portalSettings.deskLiveStatus === true), false);
+        };
+
         function pushQueueToExtension(showNotify) {
             if (!activeSession || activeSession.role !== 'operator') {
                 if (showNotify) showToast('एक्सटेंशन में सभी वेंडरों का डेटा भेजने के लिए ऑपरेटर डेस्क में लॉगिन करें।', 'ℹ️');
@@ -1335,7 +1429,9 @@
                     type: 'CMK_INTAKE_SYNC',
                     siteUrl: window.location.href.split('#')[0].split('?')[0],
                     applicants: applicants,
-                    vendors: publicVendorDirectory()
+                    vendors: publicVendorDirectory(),
+                    deskLiveStatus: !!portalSettings.deskLiveStatus,
+                    activeFilingApplicantId: portalSettings.activeFilingApplicantId || ''
                 }, window.location.origin && window.location.origin !== 'null' ? window.location.origin : '*');
                 if (showNotify) showToast('एक्सटेंशन के लिए सिंक सिग्नल भेजा गया (' + applicants.length + ' रिकॉर्ड)!', '⚡');
             } catch (e) {}
@@ -1359,6 +1455,16 @@
                     if (changedStatus || changedReceipt) {
                         applyStatusChange(item, ev.data.status || item.status, true, nextRec);
                     }
+                }
+            } else if (ev.data.type === 'CMK_DESK_LIVE_UPDATE') {
+                if (!!ev.data.live !== !!portalSettings.deskLiveStatus) {
+                    setDeskLiveStatus(!!ev.data.live, true);
+                }
+            } else if (ev.data.type === 'CMK_DESK_ACTIVE_UPDATE' && ev.data.applicantId !== undefined) {
+                const nextActive = String(ev.data.applicantId || '');
+                if (nextActive && nextActive !== portalSettings.activeFilingApplicantId) {
+                    portalSettings.activeFilingApplicantId = nextActive;
+                    scheduleQueueMetaSync(true);
                 }
             }
         });
@@ -1474,16 +1580,35 @@
             if (!currentUser || !db || !isOperatorSession()) return;
             const sRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'portalConfig');
             unsubSettings = onSnapshot(sRef, (snap) => {
+                const prevLive = !!portalSettings.deskLiveStatus;
                 if (snap.exists()) {
                     const d = snap.data() || {};
                     portalSettings = {
                         allowVendorSignup: d.allowVendorSignup !== false,
-                        disabledMessage: String(d.disabledMessage || '')
+                        disabledMessage: String(d.disabledMessage || ''),
+                        deskLiveStatus: d.deskLiveStatus === true,
+                        deskLiveUpdatedAt: Number(d.deskLiveUpdatedAt || 0),
+                        activeFilingApplicantId: String(d.activeFilingApplicantId || ''),
+                        pendingOrder: Array.isArray(d.pendingOrder) ? d.pendingOrder : [],
+                        avgMinutesPerForm: Number(d.avgMinutesPerForm || 5.5)
                     };
                 } else {
-                    portalSettings = { allowVendorSignup: true, disabledMessage: '' };
+                    portalSettings = {
+                        allowVendorSignup: true,
+                        disabledMessage: '',
+                        deskLiveStatus: false,
+                        deskLiveUpdatedAt: 0,
+                        activeFilingApplicantId: '',
+                        pendingOrder: [],
+                        avgMinutesPerForm: 5.5
+                    };
                 }
+                lastSyncedQueueMetaSig = JSON.stringify(portalSettings.pendingOrder) + '|' + portalSettings.activeFilingApplicantId;
+                renderDeskLiveButton();
                 renderUsersControlPanel();
+                if (prevLive !== portalSettings.deskLiveStatus) {
+                    pushQueueToExtension(false);
+                }
             }, (error) => {
                 console.error('Settings listener error:', error);
             });
@@ -1507,9 +1632,10 @@
             const targetQuery = isOpMode ? colRef : query(colRef, where('ownerUid', '==', currentUser.uid));
             unsubApplicants = onSnapshot(targetQuery, (snapshot) => {
                 applicants = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-                applicants.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                applicants.sort((a, b) => (Number(a.createdAt || 0) - Number(b.createdAt || 0)));
                 renderAppView();
                 if (isOpMode) {
+                    scheduleQueueMetaSync(false);
                     pushQueueToExtension(false);
                     if (selectedApplicantId) {
                         const stillExists = applicants.find(a => a.id === selectedApplicantId);
@@ -1983,16 +2109,20 @@
                 return;
             }
 
+            const tokenIndexMap = new Map();
+            getOrderedPendingList().forEach((item, idx) => tokenIndexMap.set(item.id, idx + 1));
+
             listEl.innerHTML = filtered.map(a => {
                 const isSelected = a.id === selectedApplicantId;
                 const isDone = a.status === 'completed';
+                const tokNo = !isDone && tokenIndexMap.has(a.id) ? tokenIndexMap.get(a.id) : null;
                 const timeStr = a.createdAt ? new Date(a.createdAt).toLocaleString('hi-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
                 const vLabel = a.vendorName || (a.vendorUsername && a.vendorUsername !== '__direct__' ? '@' + a.vendorUsername : 'सीधा ऑपरेटर');
                 return `
                     <button type="button" onclick="selectApplicant('${escapeAttr(a.id)}')"
                         class="w-full text-left p-3.5 transition flex items-start justify-between gap-2 ${isSelected ? 'bg-indigo-50 border-l-4 border-indigo-600' : 'hover:bg-slate-50'}">
                         <div class="min-w-0">
-                            <p class="font-bold text-sm text-slate-900 truncate">${escapeHtml(a.applicantName)}</p>
+                            <p class="font-bold text-sm text-slate-900 truncate">${tokNo ? `<span class="text-indigo-700 font-mono">#${tokNo}</span> · ` : ''}${escapeHtml(a.applicantName)}</p>
                             <p class="text-xs text-slate-600 mt-0.5">📱 ${escapeHtml(a.mobile)} · ${escapeHtml((a.district || '').split('(')[0].trim())}</p>
                             <p class="text-[11px] text-indigo-700 font-medium mt-0.5">👤 ${escapeHtml(vLabel)}${a.receiptNo ? ' · 🧾 ' + escapeHtml(a.receiptNo) : ''}</p>
                             <p class="text-[11px] text-slate-400 mt-0.5">${timeStr}</p>
@@ -2467,6 +2597,7 @@
             if (vBadge) vBadge.textContent = vendors.length;
 
             if (tabMode === 'desk') {
+                renderDeskLiveButton();
                 renderQueue();
                 if (selectedApplicantId) {
                     renderWorkspace(applicants.find(x => x.id === selectedApplicantId) || null);
@@ -2825,6 +2956,10 @@
 
         window.selectApplicant = (id) => {
             selectedApplicantId = id;
+            if (id) {
+                portalSettings.activeFilingApplicantId = String(id);
+                scheduleQueueMetaSync(false);
+            }
             const found = applicants.find(a => a.id === id);
             renderQueue();
             renderWorkspace(found || null);
