@@ -366,6 +366,54 @@
                         <span class="cmk-step-badge text-xs font-bold px-2.5 py-0.5 rounded-full">Step 1/5</span>
                     </div>
                     <div class="p-4 sm:p-5 space-y-4">
+                        <!-- Mandatory Step 1 Eligibility Screening -->
+                        <div class="rounded-xl border-2 border-amber-300 bg-amber-50/70 p-3.5 sm:p-4 space-y-3.5">
+                            <p class="text-xs sm:text-sm font-extrabold text-[#1b365d]">⚠️ आवेदन से पहले आवश्यक पात्रता जांच (दोनों उत्तर अनिवार्य):</p>
+
+                            <div>
+                                <p class="text-xs sm:text-sm font-bold text-slate-800 mb-2">
+                                    1. क्या आपके परिवार (राशन कार्ड में साथ दर्ज किसी भी अन्य महिला सदस्य) का इस योजना का फ़ॉर्म पहले ही भरा जा चुका है? <span class="text-red-600">*</span>
+                                </p>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                    <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white border border-slate-300 hover:bg-emerald-50/60 cursor-pointer">
+                                        <input type="radio" name="familyApplied" value="no" class="w-4 h-4 text-emerald-600">
+                                        <span class="text-xs sm:text-sm font-bold text-slate-800">नहीं (No) — किसी का नहीं भरा</span>
+                                    </label>
+                                    <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white border border-slate-300 hover:bg-rose-50/60 cursor-pointer">
+                                        <input type="radio" name="familyApplied" value="yes" class="w-4 h-4 text-rose-600">
+                                        <span class="text-xs sm:text-sm font-bold text-slate-800">हाँ (Yes) — पहले भरा जा चुका है</span>
+                                    </label>
+                                </div>
+                                <p id="err-familyApplied" class="hidden mt-1 text-xs font-medium text-red-600">कृपया राशन कार्ड परिवार प्रश्न का उत्तर चुनें।</p>
+                            </div>
+
+                            <div>
+                                <p class="text-xs sm:text-sm font-bold text-slate-800 mb-2">
+                                    2. क्या आवेदिका की आयु 18 वर्ष से अधिक और 60 वर्ष से कम/बराबर (18 से 60 वर्ष) है? <span class="text-red-600">*</span>
+                                </p>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                    <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white border border-slate-300 hover:bg-emerald-50/60 cursor-pointer">
+                                        <input type="radio" name="ageEligible" value="yes" class="w-4 h-4 text-emerald-600">
+                                        <span class="text-xs sm:text-sm font-bold text-slate-800">हाँ (Yes) — उम्र 18 से 60 के बीच</span>
+                                    </label>
+                                    <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white border border-slate-300 hover:bg-rose-50/60 cursor-pointer">
+                                        <input type="radio" name="ageEligible" value="no" class="w-4 h-4 text-rose-600">
+                                        <span class="text-xs sm:text-sm font-bold text-slate-800">नहीं (No) — 18 से कम या 60 से ज़्यादा</span>
+                                    </label>
+                                </div>
+                                <p id="err-ageEligible" class="hidden mt-1 text-xs font-medium text-red-600">कृपया आयु (18 से 60 वर्ष) प्रश्न का उत्तर चुनें।</p>
+                            </div>
+
+                            <div id="eligibilityGateAlert" class="hidden rounded-xl border-2 border-red-500 bg-red-50 p-3 text-xs sm:text-sm font-extrabold text-red-800 leading-relaxed"></div>
+                            <div id="eligibilityPendingPrompt" class="rounded-lg bg-white/90 border border-amber-200 px-3 py-2 text-xs font-semibold text-amber-900">
+                                ℹ️ आगे का फ़ॉर्म खोलने के लिए पहले ऊपर दोनों प्रश्नों का सही उत्तर चुनें।
+                            </div>
+                            <div id="eligibilityOkBadge" class="hidden rounded-lg bg-emerald-100 border border-emerald-300 px-3 py-2 text-xs font-bold text-emerald-800">
+                                ✓ पात्रता मान्य: अब आप नीचे आधार व पूरा फ़ॉर्म भर सकते हैं।
+                            </div>
+                        </div>
+
+                        <fieldset id="eligibleStep1Fields" disabled class="space-y-4 opacity-45 pointer-events-none transition">
                         <div>
                             <label for="aadhaar" class="block text-sm font-semibold text-slate-700 mb-1">
                                 आवेदिका का आधार नंबर (12 अंक) / Applicant Aadhaar <span class="text-red-600">*</span>
@@ -394,8 +442,11 @@
                             </label>
                             <p id="err-uidaiConsent" class="hidden mt-1.5 text-xs font-medium text-red-600">कृपया UIDAI सहमति बॉक्स पर टिक करें।</p>
                         </div>
+                        </fieldset>
                     </div>
                 </div>
+
+                <fieldset id="eligibleRestFieldset" disabled class="space-y-5 opacity-45 pointer-events-none transition">
 
                 <!-- STEP 2: Voter ID / EPIC (Including Booth & Serial No for Portal Parity) -->
                 <div class="bg-white rounded-2xl shadow-sm border overflow-hidden step-card">
@@ -633,19 +684,9 @@
                     </div>
                 </div>
 
-                <!-- STEP 4: Self-Declaration (8 Mandatory Checkboxes) -->
-                <div class="bg-white rounded-2xl shadow-sm border overflow-hidden step-card">
-                    <div class="cmk-step-hdr px-4 sm:px-5 py-3 flex items-center justify-between">
-                        <h2 class="font-bold text-sm sm:text-base">चरण 4 — स्व-घोषणा (8 Mandatory Declarations)</h2>
-                        <span class="cmk-step-badge text-xs font-bold px-2.5 py-0.5 rounded-full">Step 4/5</span>
-                    </div>
-                    <div class="p-4 sm:p-5 space-y-3">
-                        <p class="text-xs text-slate-500 mb-2">आवेदन के लिए नीचे दी गई सभी 8 घोषणाओं पर टिक करना अनिवार्य है:</p>
-                        <div id="declarationsContainer" class="space-y-2.5"></div>
-                        <p id="err-declarations" class="hidden mt-2 text-xs font-semibold text-red-600 bg-red-50 p-2.5 rounded-lg border border-red-200">
-                            कृपया सभी 8 स्व-घोषणा बॉक्स पर टिक करें। (All 8 declaration checkboxes are mandatory.)
-                        </p>
-                    </div>
+                <!-- STEP 4 INFO NOTE: Auto-handled by Extension -->
+                <div class="bg-emerald-50 border border-emerald-200 rounded-2xl px-4 py-3 text-xs sm:text-sm font-semibold text-emerald-900">
+                    ✓ <strong>चरण 4 — स्व-घोषणा चेकबॉक्स:</strong> यह चरण सरकारी पोर्टल पर एक्सटेंशन द्वारा स्वतः (Auto-Tick) कर दिया जाता है — यहाँ चेकबॉक्स टिक करने की आवश्यकता नहीं है।
                 </div>
 
                 <!-- STEP 5: Name & Mobile Number -->
@@ -693,6 +734,7 @@
                         </div>
                     </div>
                 </div>
+                </fieldset>
 
                 <!-- Submit Action Bar -->
                 <div class="flex flex-col sm:flex-row items-center justify-end gap-3 pt-2 pb-8">
@@ -786,17 +828,6 @@
             "कागज़, पैकेजिंग एवं पर्यावरण-अनुकूल उत्पाद",
             "खुदरा एवं ग्रामीण वितरण",
             "अन्य"
-        ];
-
-        const DECLARATIONS = [
-            "1. मैं उत्तर प्रदेश की स्थायी निवासी एवं मतदाता सूची में पंजीकृत हूँ। (UP Resident & Voter)",
-            "2. मैं या मेरे परिवार का कोई भी सदस्य आयकर दाता (Income Tax Payer) नहीं है।",
-            "3. मेरे परिवार में कोई भी सदस्य सरकारी/संविदा सेवा में कार्यरत नहीं है। (No Govt Job in Family)",
-            "4. मैं ग्राम पंचायत सदस्य को छोड़कर किसी भी निर्वाचित जनप्रतिनिधि पद पर नहीं हूँ।",
-            "5. मेरे परिवार से केवल मैं ही इस योजना के अंतर्गत आवेदन कर रही हूँ।",
-            "6. आधार और वोटर आईडी में नाम के मामूली अंतर के सत्यापन हेतु मेरी सहमति है।",
-            "7. मेरे द्वारा फॉर्म में भरी गई सभी जानकारियाँ पूर्णतः सत्य एवं सही हैं।",
-            "8. मुझे जानकारी है कि योजना की राशि आधार-सीडेड (NPCI DBT) बैंक खाते में ही प्राप्त होगी।"
         ];
 
         const LS_APPLICANTS_KEY = 'cmk_local_applicants_v1';
@@ -1226,22 +1257,10 @@
                 secSelect.appendChild(opt);
             });
 
-            const decContainer = document.getElementById('declarationsContainer');
-            DECLARATIONS.forEach((text, idx) => {
-                const label = document.createElement('label');
-                label.className = 'flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-indigo-50/30 cursor-pointer';
-                const cb = document.createElement('input');
-                cb.type = 'checkbox';
-                cb.name = 'declaration';
-                cb.value = String(idx + 1);
-                cb.className = 'mt-0.5 w-5 h-5 rounded text-indigo-600 focus:ring-indigo-500 border-slate-300 shrink-0';
-                const sp = document.createElement('span');
-                sp.className = 'text-xs sm:text-sm text-slate-700 leading-relaxed';
-                sp.textContent = text;
-                label.appendChild(cb);
-                label.appendChild(sp);
-                decContainer.appendChild(label);
+            document.querySelectorAll('input[name="familyApplied"], input[name="ageEligible"]').forEach(r => {
+                r.addEventListener('change', () => updateEligibilityGate());
             });
+            updateEligibilityGate();
 
             document.querySelectorAll('input[name="epicOption"]').forEach(radio => {
                 radio.addEventListener('change', () => {
@@ -1293,10 +1312,56 @@
             document.getElementById('uidaiConsent').addEventListener('change', () => validateField('uidaiConsent'));
             document.querySelectorAll('input[name="maritalStatus"]').forEach(r => r.addEventListener('change', () => hideError('maritalStatus')));
             document.querySelectorAll('input[name="category"]').forEach(r => r.addEventListener('change', () => hideError('category')));
-            document.querySelectorAll('input[name="declaration"]').forEach(c => c.addEventListener('change', () => {
-                const allChecked = Array.from(document.querySelectorAll('input[name="declaration"]')).every(x => x.checked);
-                if (allChecked) hideError('declarations');
-            }));
+        }
+
+        function updateEligibilityGate() {
+            const fam = document.querySelector('input[name="familyApplied"]:checked')?.value || '';
+            const age = document.querySelector('input[name="ageEligible"]:checked')?.value || '';
+            if (fam) hideError('familyApplied');
+            if (age) hideError('ageEligible');
+
+            const alertEl = document.getElementById('eligibilityGateAlert');
+            const pendEl = document.getElementById('eligibilityPendingPrompt');
+            const okEl = document.getElementById('eligibilityOkBadge');
+            const fs1 = document.getElementById('eligibleStep1Fields');
+            const fsRest = document.getElementById('eligibleRestFieldset');
+            const submitBtn = document.getElementById('submitBtn');
+
+            const reasons = [];
+            if (fam === 'yes') {
+                reasons.push('आपके परिवार (राशन कार्ड में साथ दर्ज सदस्य) का इस योजना का फॉर्म पहले ही भरा जा चुका है — एक परिवार से केवल एक ही महिला का आवेदन मान्य है।');
+            }
+            if (age === 'no') {
+                reasons.push('आवेदिका की उम्र 18 वर्ष से अधिक और 60 वर्ष से कम (18–60 वर्ष के बीच) होना अनिवार्य है।');
+            }
+
+            const blocked = reasons.length > 0;
+            const eligible = fam === 'no' && age === 'yes';
+
+            if (alertEl) {
+                if (blocked) {
+                    alertEl.textContent = '⛔ आपका फॉर्म नहीं हो सकता — कृपया फॉर्म न भरें, नहीं तो चार्ज (शुल्क) देना होगा! कारण: ' + reasons.join(' ');
+                    alertEl.classList.remove('hidden');
+                    showToast('⛔ पात्र नहीं: आपका फॉर्म नहीं हो सकता — कृपया आवेदन न भरें!', '🚫');
+                } else {
+                    alertEl.classList.add('hidden');
+                }
+            }
+            if (pendEl) pendEl.classList.toggle('hidden', blocked || eligible);
+            if (okEl) okEl.classList.toggle('hidden', !eligible);
+
+            [fs1, fsRest].forEach(fs => {
+                if (!fs) return;
+                fs.disabled = !eligible;
+                fs.classList.toggle('opacity-45', !eligible);
+                fs.classList.toggle('pointer-events-none', !eligible);
+            });
+            if (submitBtn) {
+                submitBtn.disabled = blocked;
+                submitBtn.classList.toggle('opacity-50', blocked);
+                submitBtn.classList.toggle('cursor-not-allowed', blocked);
+            }
+            return eligible;
         }
 
         function showError(id, msg) {
@@ -1376,13 +1441,19 @@
 
         function validateAll() {
             let valid = true;
+            const fam = document.querySelector('input[name="familyApplied"]:checked')?.value || '';
+            const age = document.querySelector('input[name="ageEligible"]:checked')?.value || '';
+            if (!fam) { showError('familyApplied'); valid = false; } else hideError('familyApplied');
+            if (!age) { showError('ageEligible'); valid = false; } else hideError('ageEligible');
+            if (fam === 'yes' || age === 'no') {
+                updateEligibilityGate();
+                return false;
+            }
             const fields = ['aadhaar', 'uidaiConsent', 'epicNumber', 'epicBoothNo', 'epicVoterSerialNo', 'district', 'tehsil', 'block', 'gramPanchayat', 'nagarNikay', 'ward', 'sector', 'occupation', 'applicantName', 'mobile', 'confirmMobile', 'optionalMobile'];
             fields.forEach(f => { if (!validateField(f)) valid = false; });
             if (!document.querySelector('input[name="epicOption"]:checked')) { showError('epicOption'); valid = false; } else hideError('epicOption');
             if (!document.querySelector('input[name="maritalStatus"]:checked')) { showError('maritalStatus'); valid = false; } else hideError('maritalStatus');
             if (!document.querySelector('input[name="category"]:checked')) { showError('category'); valid = false; } else hideError('category');
-            const allDec = Array.from(document.querySelectorAll('input[name="declaration"]')).every(c => c.checked);
-            if (!allDec) { showError('declarations'); valid = false; } else hideError('declarations');
             return valid;
         }
 
@@ -1398,6 +1469,8 @@
             const areaType = document.querySelector('input[name="areaType"]:checked').value;
             const epicOption = document.querySelector('input[name="epicOption"]:checked').value;
             const record = {
+                familyRationApplied: 'no',
+                ageBetween18And60: 'yes',
                 aadhaar: document.getElementById('aadhaar').value.trim(),
                 uidaiConsent: true,
                 epicOption,
@@ -1488,6 +1561,7 @@
             document.getElementById('ok-aadhaar').classList.add('hidden');
             document.querySelectorAll('[id^="err-"]').forEach(el => el.classList.add('hidden'));
             document.querySelectorAll('.border-red-500').forEach(el => el.classList.remove('border-red-500'));
+            updateEligibilityGate();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
@@ -1815,6 +1889,12 @@
             document.getElementById('editModeBanner').classList.remove('hidden');
             document.getElementById('submitBtnText').textContent = 'अपडेट सेव करें (Update Record)';
 
+            const famRadio = document.querySelector(`input[name="familyApplied"][value="${a.familyRationApplied || 'no'}"]`);
+            if (famRadio) famRadio.checked = true;
+            const ageRadio = document.querySelector(`input[name="ageEligible"][value="${a.ageBetween18And60 || 'yes'}"]`);
+            if (ageRadio) ageRadio.checked = true;
+            updateEligibilityGate();
+
             document.getElementById('aadhaar').value = a.aadhaar || '';
             document.getElementById('uidaiConsent').checked = true;
             const epicRadio = document.querySelector(`input[name="epicOption"][value="${a.epicOption}"]`);
@@ -1842,7 +1922,6 @@
 
             document.getElementById('sector').value = a.sector || '';
             document.getElementById('occupation').value = a.occupation || '';
-            document.querySelectorAll('input[name="declaration"]').forEach(c => { c.checked = true; });
             document.getElementById('applicantName').value = a.applicantName || '';
             document.getElementById('mobile').value = a.mobile || '';
             document.getElementById('confirmMobile').value = a.mobile || '';
