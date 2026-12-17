@@ -205,6 +205,9 @@
                             🆕 नया अकाउंट बनाएँ
                         </button>
                     </div>
+                    <div id="signupClosedBanner" class="hidden mb-4 p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-xs sm:text-sm text-amber-900 font-semibold leading-relaxed">
+                        🚫 नया वेंडर रजिस्ट्रेशन अभी अस्थायी रूप से बंद है — केवल पहले से बने अकाउंट से लॉगिन करें।
+                    </div>
 
                     <!-- Vendor Login Panel -->
                     <form id="vendorLoginForm" class="space-y-4">
@@ -800,6 +803,7 @@
         const LS_FB_CFG_KEY = 'cmk_firebase_cfg_v1';
         const LS_VENDORS_KEY = 'cmk_vendors_v1';
         const LS_SESSION_KEY = 'cmk_portal_session_v1';
+        const LS_SETTINGS_KEY = 'cmk_portal_settings_v1';
         const LS_AUTH_RL_KEY = 'cmk_auth_rl_v1';
         const PAGE_BOOT_TS = Date.now();
         const authCaptchaAnswers = { login: 0, signup: 0 };
@@ -868,9 +872,13 @@
         let currentUser = null;
         let useFirestore = false;
         let unsubApplicants = null;
+        let unsubSettings = null;
+        let unsubVendorSelf = null;
         let pendingVendorProfile = null;
         let applicants = [];
         let vendors = [];
+        let portalSettings = { allowVendorSignup: true, disabledMessage: '' };
+        let vendorAccountDisabled = false;
         let activeSession = null;
         let vendorScreenMode = 'dash'; // 'dash' | 'form'
         let editingApplicantId = null;
@@ -879,6 +887,33 @@
 
         function detachFirestoreListeners() {
             if (typeof unsubApplicants === 'function') { try { unsubApplicants(); } catch (e) {} unsubApplicants = null; }
+            if (typeof unsubVendorSelf === 'function') { try { unsubVendorSelf(); } catch (e) {} unsubVendorSelf = null; }
+        }
+
+        function applyPortalSignupPolicy() {
+            const allowSignup = !portalSettings || portalSettings.allowVendorSignup !== false;
+            const tabSignup = document.getElementById('authTabSignup');
+            const tabsGrid = document.getElementById('authTabsGrid');
+            const closedBanner = document.getElementById('signupClosedBanner');
+            const signupForm = document.getElementById('vendorSignupForm');
+            if (tabSignup) tabSignup.classList.toggle('hidden', !allowSignup);
+            if (tabsGrid) {
+                tabsGrid.className = allowSignup
+                    ? 'grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl text-xs sm:text-sm font-bold mb-5 border border-slate-200'
+                    : 'grid grid-cols-1 gap-1.5 bg-slate-100 p-1 rounded-xl text-xs sm:text-sm font-bold mb-3 border border-slate-200';
+            }
+            if (closedBanner) {
+                closedBanner.classList.toggle('hidden', allowSignup);
+                if (!allowSignup) {
+                    const customMsg = String(portalSettings.disabledMessage || '').trim();
+                    closedBanner.textContent = customMsg
+                        ? ('🚫 ' + customMsg)
+                        : '🚫 नया अकाउंट बनाना अभी अस्थायी रूप से बंद है — केवल पहले से बने अकाउंट से लॉगिन करें।';
+                }
+            }
+            if (!allowSignup && signupForm && !signupForm.classList.contains('hidden')) {
+                window.switchAuthMode('login');
+            }
         }
 
         function installPublicHardening() {
@@ -1009,9 +1044,45 @@
             return DEFAULT_FIREBASE_CONFIG;
         }
 
+        function subscribeToPortalSettings() {
+            if (!db) return;
+            if (typeof unsubSettings === 'function') { try { unsubSettings(); } catch (e) {} unsubSettings = null; }
+            const cfgRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'portalConfig');
+            unsubSettings = onSnapshot(cfgRef, (snap) => {
+                if (snap.exists()) {
+                    const d = snap.data() || {};
+                    portalSettings = {
+                        allowVendorSignup: d.allowVendorSignup !== false,
+                        disabledMessage: String(d.disabledMessage || '')
+                    };
+                } else {
+                    portalSettings = { allowVendorSignup: true, disabledMessage: '' };
+                }
+                applyPortalSignupPolicy();
+            }, () => {
+                applyPortalSignupPolicy();
+            });
+        }
+
+        async function enforceDisabledVendorLock(msg) {
+            vendorAccountDisabled = true;
+            detachFirestoreListeners();
+            activeSession = null;
+            applicants = [];
+            saveJsonLS(LS_SESSION_KEY, null);
+            if (useFirestore && auth) {
+                try { await signOut(auth); } catch (e) {}
+            }
+            window.switchAuthMode('login');
+            renderAppView();
+            showAuthError('loginAuthErr', msg || '🚫 आपका वेंडर अकाउंट अभी निष्क्रिय (Disable) कर दिया गया है — कृपया CSC केंद्र से संपर्क करें।');
+        }
+
         async function initFirebase() {
             installPublicHardening();
             applyPublicProtectionState();
+            portalSettings = loadJsonLS(LS_SETTINGS_KEY, { allowVendorSignup: true, disabledMessage: '' }) || { allowVendorSignup: true, disabledMessage: '' };
+            applyPortalSignupPolicy();
 
             try {
                 const firebaseConfig = resolveFirebaseConfig();
@@ -1023,10 +1094,12 @@
                 auth = getAuth(app);
                 useFirestore = true;
                 setDbStatus('connected', 'सुरक्षित पोर्टल ✓');
+                subscribeToPortalSettings();
 
                 onAuthStateChanged(auth, async (user) => {
                     detachFirestoreListeners();
                     currentUser = user || null;
+                    vendorAccountDisabled = false;
                     if (!user) {
                         activeSession = null;
                         applicants = [];
@@ -1041,10 +1114,15 @@
                         let vName = (pendingVendorProfile && pendingVendorProfile.uid === user.uid) ? pendingVendorProfile.name : fallbackUname;
                         let vWa = (pendingVendorProfile && pendingVendorProfile.uid === user.uid) ? pendingVendorProfile.whatsapp : '';
                         let vUname = (pendingVendorProfile && pendingVendorProfile.uid === user.uid) ? pendingVendorProfile.username : fallbackUname;
+                        const vDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'vendors', user.uid);
                         try {
-                            const snap = await getDoc(doc(db, 'artifacts', appId, 'public', 'data', 'vendors', user.uid));
+                            const snap = await getDoc(vDocRef);
                             if (snap.exists()) {
                                 const vd = snap.data() || {};
+                                if (vd.disabled === true) {
+                                    await enforceDisabledVendorLock();
+                                    return;
+                                }
                                 vName = vd.name || vName;
                                 vWa = vd.whatsapp || vWa;
                                 vUname = vd.username || vUname;
@@ -1052,6 +1130,21 @@
                         } catch (eReadV) {}
                         activeSession = { role: 'vendor', uid: user.uid, username: vUname, name: vName, whatsapp: vWa };
                         saveJsonLS(LS_SESSION_KEY, activeSession);
+                        unsubVendorSelf = onSnapshot(vDocRef, (snap) => {
+                            if (snap.exists()) {
+                                const vd = snap.data() || {};
+                                if (vd.disabled === true) {
+                                    enforceDisabledVendorLock();
+                                    return;
+                                }
+                                if (activeSession && activeSession.role === 'vendor') {
+                                    activeSession.name = vd.name || activeSession.name;
+                                    activeSession.whatsapp = vd.whatsapp || activeSession.whatsapp;
+                                    saveJsonLS(LS_SESSION_KEY, activeSession);
+                                    renderAppView();
+                                }
+                            }
+                        });
                         subscribeToApplicants();
                         renderAppView();
                         return;
@@ -1069,6 +1162,13 @@
                 activeSession = loadJsonLS(LS_SESSION_KEY, null);
                 if (activeSession && activeSession.role !== 'vendor') {
                     activeSession = null;
+                }
+                if (activeSession && activeSession.role === 'vendor') {
+                    const matchedV = vendors.find(x => x && x.username === activeSession.username);
+                    if (matchedV && matchedV.disabled === true) {
+                        activeSession = null;
+                        saveJsonLS(LS_SESSION_KEY, null);
+                    }
                 }
                 setDbStatus('offline', 'Local Mode ✓');
                 renderAppView();
@@ -1324,7 +1424,7 @@
                 updatedAt: Date.now()
             };
 
-            if (!activeSession || activeSession.role !== 'vendor') return;
+            if (!activeSession || activeSession.role !== 'vendor' || vendorAccountDisabled) return;
 
             if (!editingApplicantId) {
                 record.vendorUsername = activeSession.username;
@@ -1392,7 +1492,11 @@
         }
 
         window.switchAuthMode = (mode) => {
-            const mVal = mode === 'signup' ? 'signup' : 'login';
+            const allowSignup = !portalSettings || portalSettings.allowVendorSignup !== false;
+            const mVal = (mode === 'signup' && allowSignup) ? 'signup' : 'login';
+            if (mode === 'signup' && !allowSignup) {
+                showToast('नया अकाउंट बनाना अभी बंद है।', '🔒');
+            }
             ['login', 'signup'].forEach(m => {
                 const btn = document.getElementById('authTab' + m.charAt(0).toUpperCase() + m.slice(1));
                 if (btn) {
@@ -1439,6 +1543,7 @@
             if (code === 'auth/weak-password') return 'पासवर्ड कम से कम 6 अक्षर/अंक का होना चाहिए।';
             if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') return 'Username ID या पासवर्ड गलत है, दोबारा जांचें।';
             if (code === 'auth/too-many-requests') return 'बहुत ज़्यादा प्रयास हुए हैं — कृपया 1 मिनट बाद प्रयास करें।';
+            if (code === 'permission-denied' || /permission/i.test(String(err && err.message || ''))) return 'नया वेंडर अकाउंट बनाना अभी ऑपरेटर द्वारा बंद किया गया है।';
             return 'लॉगिन/रजिस्ट्रेशन में समस्या हुई, कृपया इंटरनेट जांचकर पुनः प्रयास करें।';
         }
 
@@ -1454,6 +1559,10 @@
 
         document.getElementById('vendorSignupForm').addEventListener('submit', async (e) => {
             e.preventDefault();
+            if (portalSettings && portalSettings.allowVendorSignup === false) {
+                applyPortalSignupPolicy();
+                return showAuthError('signupAuthErr', portalSettings.disabledMessage || 'नया वेंडर रजिस्ट्रेशन अभी बंद है।');
+            }
             if (detectBotSignals('signup')) return showAuthError('signupAuthErr', 'स्वचालित बॉट/AI अनुरोध सुरक्षा कारणों से रोक दिया गया।');
             const capAns = Number(String(document.getElementById('signupCaptchaInput')?.value || '').trim());
             if (!authCaptchaAnswers.signup || capAns !== authCaptchaAnswers.signup) {
@@ -1475,14 +1584,24 @@
                     const email = username + VENDOR_EMAIL_DOMAIN;
                     const cred = await createUserWithEmailAndPassword(auth, email, password);
                     pendingVendorProfile = { uid: cred.user.uid, username, name, whatsapp };
-                    const vDoc = { uid: cred.user.uid, username, name, whatsapp, createdAt: Date.now() };
-                    await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'vendors', cred.user.uid), vDoc);
+                    const vDoc = { uid: cred.user.uid, username, name, whatsapp, disabled: false, createdAt: Date.now() };
+                    try {
+                        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'vendors', cred.user.uid), vDoc);
+                    } catch (eDoc) {
+                        pendingVendorProfile = null;
+                        activeSession = null;
+                        saveJsonLS(LS_SESSION_KEY, null);
+                        if (cred && cred.user) {
+                            try { await cred.user.delete(); } catch (eDel) {}
+                        }
+                        throw eDoc;
+                    }
                     activeSession = { role: 'vendor', uid: cred.user.uid, username, name, whatsapp };
                     saveJsonLS(LS_SESSION_KEY, activeSession);
                 } else {
                     if (vendors.some(v => v && v.username === username)) return showAuthError('signupAuthErr', 'यह Login ID पहले से बनी है — लॉगिन करें।');
                     const passwordHash = await hashSecret(password);
-                    vendors.push({ username, name, whatsapp, passwordHash, createdAt: Date.now() });
+                    vendors.push({ username, name, whatsapp, disabled: false, passwordHash, createdAt: Date.now() });
                     saveLocalVendors();
                     activeSession = { role: 'vendor', username, name, whatsapp };
                     saveJsonLS(LS_SESSION_KEY, activeSession);
@@ -1527,6 +1646,9 @@
                     recordAuthFailure();
                     drawCaptchaChallenge('login');
                     return showAuthError('loginAuthErr', 'यह Login ID नहीं मिली — पहले "नया अकाउंट" बनाएँ।');
+                }
+                if (v.disabled === true) {
+                    return showAuthError('loginAuthErr', '🚫 आपका वेंडर अकाउंट अभी निष्क्रिय (Disable) कर दिया गया है — कृपया CSC केंद्र से संपर्क करें।');
                 }
                 const h = await hashSecret(password);
                 if (h !== v.passwordHash) {
@@ -1593,7 +1715,7 @@
         window.renderVendorDashboard = renderVendorDashboard;
 
         function renderVendorDashboard() {
-            if (!activeSession || activeSession.role !== 'vendor') return;
+            if (!activeSession || activeSession.role !== 'vendor' || vendorAccountDisabled) return;
             const myAll = applicants.filter(a => a && a.vendorUsername === activeSession.username);
             const myDone = myAll.filter(a => a.status === 'completed');
             const myPend = myAll.filter(a => a.status !== 'completed');

@@ -149,7 +149,7 @@
                 </div>
 
                 <!-- Main Tab Switcher (Operator Mode Only) -->
-                <div id="operatorTopTabs" class="hidden pb-2.5 grid grid-cols-2 gap-2">
+                <div id="operatorTopTabs" class="hidden pb-2.5 grid grid-cols-1 sm:grid-cols-3 gap-2">
                     <button id="tabBtnForm" onclick="switchTab('form')"
                         class="flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-sm font-bold transition-all bg-white text-[#1b365d] shadow">
                         <span>📝</span>
@@ -160,6 +160,12 @@
                         <span>📋</span>
                         <span class="truncate">ऑपरेटर एंट्री डेस्क</span>
                         <span id="pendingCountBadge" class="ml-1 px-2 py-0.5 text-xs rounded-full bg-[#c75b12] text-white font-bold">0</span>
+                    </button>
+                    <button id="tabBtnUsers" onclick="switchTab('users')"
+                        class="flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-sm font-bold transition-all text-white/90 hover:bg-white/10 border border-white/20">
+                        <span>🎛️</span>
+                        <span class="truncate">यूज़र व कंट्रोल</span>
+                        <span id="vendorTotalBadge" class="ml-1 px-2 py-0.5 text-xs rounded-full bg-emerald-600 text-white font-bold">0</span>
                     </button>
                 </div>
 
@@ -812,6 +818,115 @@
                 </div>
             </div>
         </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 3: OPERATOR PORTAL CONTROL & USER MANAGEMENT          -->
+        <!-- ========================================================= -->
+        <section id="sectionUsersControl" class="hidden max-w-7xl mx-auto space-y-5">
+            <!-- Control Cards Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <!-- Public Registration Toggle Card -->
+                <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="cmk-step-hdr px-4 py-3 flex items-center justify-between gap-2">
+                        <h3 class="text-sm sm:text-base font-bold">🔐 पब्लिक नया अकाउंट कंट्रोल</h3>
+                        <span id="ctrlSignupStatusBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500 text-white">चालू है (Enabled)</span>
+                    </div>
+                    <div class="p-4 sm:p-5 space-y-4">
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            यहाँ से आप तय कर सकते हैं कि मुख्य पब्लिक पोर्टल पर कोई नया वेंडर खुद से <strong>"नया अकाउंट बनाएँ"</strong> इस्तेमाल कर पाए या नहीं। बंद करने पर केवल पहले से बने या आपके द्वारा बनाए गए वेंडर ही लॉगिन कर सकेंगे।
+                        </p>
+                        <button type="button" id="ctrlToggleSignupBtn" onclick="togglePublicSignupSetting()"
+                            class="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow-sm transition">
+                            🚫 नया अकाउंट बनाना बंद करें (Disable)
+                        </button>
+                        <div class="pt-3 border-t border-slate-100 space-y-2">
+                            <label for="ctrlDisabledMessage" class="block text-xs font-semibold text-slate-700">बंद रहने पर पब्लिक पोर्टल पर दिखने वाला संदेश:</label>
+                            <textarea id="ctrlDisabledMessage" rows="2" placeholder="उदा. नया वेंडर रजिस्ट्रेशन अभी बंद है — कृपया CSC संचालक से संपर्क करें।"
+                                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-[#1b365d]"></textarea>
+                            <button type="button" onclick="savePortalDisabledMessage()"
+                                class="px-3.5 py-2 rounded-lg bg-[#1b365d] hover:bg-[#122645] text-white text-xs font-bold transition">
+                                💾 संदेश सेव करें
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Create New Vendor Directly By Operator -->
+                <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="cmk-step-hdr px-4 py-3 flex items-center justify-between gap-2">
+                        <h3 class="text-sm sm:text-base font-bold">➕ सीधे नया वेंडर / यूज़र जोड़ें</h3>
+                        <span class="cmk-step-badge px-2.5 py-0.5 rounded-full text-[11px] font-bold">ऑपरेटर कंट्रोल</span>
+                    </div>
+                    <form id="opCreateVendorForm" class="p-4 sm:p-5 space-y-3">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label for="opNewVendorName" class="block text-xs font-semibold text-slate-700 mb-1">वेंडर का पूरा नाम <span class="text-red-600">*</span></label>
+                                <input type="text" id="opNewVendorName" placeholder="पूरा नाम लिखें"
+                                    class="w-full rounded-xl border border-slate-300 px-3 py-2 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#1b365d]">
+                            </div>
+                            <div>
+                                <label for="opNewVendorWhatsapp" class="block text-xs font-semibold text-slate-700 mb-1">WhatsApp नंबर (10 अंक) <span class="text-red-600">*</span></label>
+                                <input type="tel" id="opNewVendorWhatsapp" inputmode="numeric" maxlength="10" placeholder="10 अंकों का नंबर"
+                                    class="w-full rounded-xl border border-slate-300 px-3 py-2 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#1b365d]">
+                            </div>
+                            <div>
+                                <label for="opNewVendorUsername" class="block text-xs font-semibold text-slate-700 mb-1">Login ID बनाएँ <span class="text-red-600">*</span></label>
+                                <input type="text" id="opNewVendorUsername" placeholder="सरल ID (उदा. csc01)"
+                                    class="w-full rounded-xl border border-slate-300 px-3 py-2 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#1b365d]">
+                            </div>
+                            <div>
+                                <label for="opNewVendorPassword" class="block text-xs font-semibold text-slate-700 mb-1">पासवर्ड बनाएँ (न्यूनतम 6) <span class="text-red-600">*</span></label>
+                                <input type="text" id="opNewVendorPassword" placeholder="कम से कम 6 अक्षर/अंक"
+                                    class="w-full rounded-xl border border-slate-300 px-3 py-2 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#1b365d]">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="opNewVendorNotes" class="block text-xs font-semibold text-slate-700 mb-1">टिप्पणी / लोकेशन नोट (वैकल्पिक)</label>
+                            <input type="text" id="opNewVendorNotes" placeholder="गाँव / जन-सेवा केंद्र / संदर्भ नोट..."
+                                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#1b365d]">
+                        </div>
+                        <p id="opCreateVendorErr" class="hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2"></p>
+                        <button type="submit" id="opCreateVendorBtn"
+                            class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#157347] hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition">
+                            ✓ नया वेंडर अकाउंट बनाएँ
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Vendor Summary & Management Table/Cards -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                    <div>
+                        <h3 class="text-base sm:text-lg font-extrabold text-[#1b365d]">👥 सभी रजिस्टर्ड यूज़र / वेंडर व Login ID प्रबंधन</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">प्रत्येक वेंडर की Login ID, Auth ईमेल, Firebase UID, WhatsApp, फॉर्म संख्या और सक्रिय/ब्लॉक स्थिति यहाँ से नियंत्रित करें।</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 text-xs font-bold">
+                        <span class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800">कुल यूज़र: <span id="ctrlStatTotalVendors">0</span></span>
+                        <span class="px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-800">सक्रिय: <span id="ctrlStatActiveVendors">0</span></span>
+                        <span class="px-3 py-1.5 rounded-xl bg-rose-100 text-rose-800">बंद/ब्लॉक: <span id="ctrlStatDisabledVendors">0</span></span>
+                        <span class="px-3 py-1.5 rounded-xl bg-indigo-100 text-indigo-800">कुल फॉर्म: <span id="ctrlStatTotalForms">0</span></span>
+                    </div>
+                </div>
+
+                <div class="p-4 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row gap-3">
+                    <input type="text" id="opUsersSearch" oninput="renderUsersControlPanel()" placeholder="नाम, Login ID, WhatsApp, UID या नोट से खोजें..."
+                        class="flex-1 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#1b365d]">
+                    <select id="opUsersStatusFilter" onchange="renderUsersControlPanel()"
+                        class="rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#1b365d]">
+                        <option value="all">सभी यूज़र (All)</option>
+                        <option value="active">केवल सक्रिय (Active)</option>
+                        <option value="disabled">केवल ब्लॉक/बंद (Disabled)</option>
+                    </select>
+                </div>
+
+                <div id="opUsersListContainer" class="divide-y divide-slate-100"></div>
+
+                <div class="p-4 bg-amber-50 border-t border-amber-200 text-xs text-amber-900 leading-relaxed">
+                    <strong>🔑 पासवर्ड व Auth मदद:</strong> सुरक्षा कारणों से किसी यूज़र का पुराना पासवर्ड देखा नहीं जा सकता। अगर किसी वेंडर का पासवर्ड बदलना हो या अकाउंट स्थायी रूप से Auth से हटाना हो, तो ऊपर दिए गए उसके <strong>Auth ईमेल</strong> (`<span class="font-mono">loginid@vendor.cmkamal.local</span>`) को कॉपी करके Firebase Console → Authentication → Users में Reset Password / Delete कर सकते हैं।
+                </div>
+            </div>
+        </section>
     </main>
 
     <!-- Official CM-KAMAL Footer -->
@@ -886,8 +1001,36 @@
         </div>
     </div>
 
+    <!-- Edit Vendor Modal -->
+    <div id="editVendorModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full max-h-[90vh] overflow-y-auto p-5 shadow-2xl border border-slate-200 space-y-3.5">
+            <h3 class="text-base font-bold text-[#1b365d]">✏️ वेंडर / यूज़र विवरण संपादित करें</h3>
+            <input type="hidden" id="editVendorUid">
+            <div>
+                <label class="block text-xs font-semibold text-slate-500 mb-1">Login ID (बदला नहीं जा सकता)</label>
+                <input type="text" id="editVendorUsernameReadonly" readonly class="w-full rounded-xl border border-slate-200 bg-slate-100 px-3 py-2 text-sm font-mono text-slate-700">
+            </div>
+            <div>
+                <label for="editVendorNameInput" class="block text-xs font-semibold text-slate-700 mb-1">पूरा नाम <span class="text-red-600">*</span></label>
+                <input type="text" id="editVendorNameInput" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#1b365d]">
+            </div>
+            <div>
+                <label for="editVendorWhatsappInput" class="block text-xs font-semibold text-slate-700 mb-1">WhatsApp नंबर (10 अंक) <span class="text-red-600">*</span></label>
+                <input type="tel" id="editVendorWhatsappInput" maxlength="10" inputmode="numeric" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#1b365d]">
+            </div>
+            <div>
+                <label for="editVendorNotesInput" class="block text-xs font-semibold text-slate-700 mb-1">ऑपरेटर नोट / लोकेशन</label>
+                <input type="text" id="editVendorNotesInput" placeholder="गाँव / केंद्र / विशेष नोट..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#1b365d]">
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+                <button type="button" onclick="closeEditVendorModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">रद्द करें</button>
+                <button type="button" onclick="saveEditedVendorProfile()" class="px-4 py-2 rounded-xl bg-[#1b365d] hover:bg-[#122645] text-white text-xs font-bold">सेव करें ✓</button>
+            </div>
+        </div>
+    </div>
+
     <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, collection, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc, query, where, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
@@ -946,6 +1089,7 @@
         const LS_VENDORS_KEY = 'cmk_vendors_v1';
         const LS_SESSION_KEY = 'cmk_portal_session_v1';
         const LS_OP_META_KEY = 'cmk_operator_meta_v1';
+        const LS_SETTINGS_KEY = 'cmk_portal_settings_v1';
         const LS_AUTH_RL_KEY = 'cmk_auth_rl_v1';
         const PAGE_BOOT_TS = Date.now();
         const authCaptchaAnswers = { login: 0, signup: 0 };
@@ -1014,11 +1158,14 @@
         let auth = null;
         let currentUser = null;
         let useFirestore = false;
+        let activeFirebaseConfig = null;
         let unsubVendors = null;
         let unsubApplicants = null;
+        let unsubSettings = null;
         let pendingVendorProfile = null;
         let applicants = [];
         let vendors = [];
+        let portalSettings = { allowVendorSignup: true, disabledMessage: '' };
         let operatorMeta = null;
         let activeSession = null;
         let vendorScreenMode = 'dash'; // 'dash' | 'form'
@@ -1044,6 +1191,7 @@
         function detachFirestoreListeners() {
             if (typeof unsubVendors === 'function') { try { unsubVendors(); } catch (e) {} unsubVendors = null; }
             if (typeof unsubApplicants === 'function') { try { unsubApplicants(); } catch (e) {} unsubApplicants = null; }
+            if (typeof unsubSettings === 'function') { try { unsubSettings(); } catch (e) {} unsubSettings = null; }
         }
 
         function installPublicHardening() {
@@ -1232,12 +1380,14 @@
         async function initFirebase() {
             installPublicHardening();
             applyPublicProtectionState();
+            portalSettings = loadJsonLS(LS_SETTINGS_KEY, { allowVendorSignup: true, disabledMessage: '' }) || { allowVendorSignup: true, disabledMessage: '' };
 
             try {
                 const firebaseConfig = resolveFirebaseConfig();
                 if (!firebaseConfig) {
                     throw new Error('Local persistence mode');
                 }
+                activeFirebaseConfig = firebaseConfig;
                 const app = initializeApp(firebaseConfig);
                 db = getFirestore(app);
                 auth = getAuth(app);
@@ -1262,6 +1412,7 @@
                         activeSession = { role: 'operator', uid: user.uid, username: 'operator', name: 'मास्टर ऑपरेटर' };
                         saveJsonLS(LS_SESSION_KEY, activeSession);
                         setDbStatus('connected', 'Cloud Sync Active');
+                        subscribeToSettings();
                         subscribeToVendors();
                         subscribeToApplicants(true);
                         renderAppView();
@@ -1286,6 +1437,25 @@
                 if (isAdminRoute() && !activeSession) window.switchAuthMode('operator');
                 renderAppView();
             }
+        }
+
+        function subscribeToSettings() {
+            if (!currentUser || !db || !isOperatorSession()) return;
+            const sRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'portalConfig');
+            unsubSettings = onSnapshot(sRef, (snap) => {
+                if (snap.exists()) {
+                    const d = snap.data() || {};
+                    portalSettings = {
+                        allowVendorSignup: d.allowVendorSignup !== false,
+                        disabledMessage: String(d.disabledMessage || '')
+                    };
+                } else {
+                    portalSettings = { allowVendorSignup: true, disabledMessage: '' };
+                }
+                renderUsersControlPanel();
+            }, (error) => {
+                console.error('Settings listener error:', error);
+            });
         }
 
         function subscribeToVendors() {
@@ -2160,6 +2330,7 @@
             const vdEl = document.getElementById('sectionVendorDash');
             const formEl = document.getElementById('sectionForm');
             const deskEl = document.getElementById('sectionDesk');
+            const usersEl = document.getElementById('sectionUsersControl');
             const opTabs = document.getElementById('operatorTopTabs');
             const sessBar = document.getElementById('sessionUserBar');
             const backBtn = document.getElementById('btnBackToVendorDash');
@@ -2172,6 +2343,7 @@
                 vdEl.classList.add('hidden');
                 formEl.classList.add('hidden');
                 deskEl.classList.add('hidden');
+                if (usersEl) usersEl.classList.add('hidden');
                 opTabs.classList.add('hidden');
                 sessBar.classList.add('hidden');
                 vFormNav.classList.add('hidden');
@@ -2188,6 +2360,7 @@
             if (activeSession.role === 'vendor') {
                 opTabs.classList.add('hidden');
                 deskEl.classList.add('hidden');
+                if (usersEl) usersEl.classList.add('hidden');
                 const showForm = vendorScreenMode === 'form';
                 vdEl.classList.toggle('hidden', showForm);
                 formEl.classList.toggle('hidden', !showForm);
@@ -2201,28 +2374,363 @@
             backBtn.classList.add('hidden');
             vFormNav.classList.add('hidden');
             opTabs.classList.remove('hidden');
-            const isForm = operatorScreenTab === 'form';
-            formEl.classList.toggle('hidden', !isForm);
-            deskEl.classList.toggle('hidden', isForm);
+
+            const tabMode = ['form', 'users'].includes(operatorScreenTab) ? operatorScreenTab : 'desk';
+            formEl.classList.toggle('hidden', tabMode !== 'form');
+            deskEl.classList.toggle('hidden', tabMode !== 'desk');
+            if (usersEl) usersEl.classList.toggle('hidden', tabMode !== 'users');
+
             const btnForm = document.getElementById('tabBtnForm');
             const btnDesk = document.getElementById('tabBtnDesk');
-            if (isForm) {
-                btnForm.className = 'flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-sm font-bold transition-all bg-white text-[#1b365d] shadow';
-                btnDesk.className = 'flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-sm font-bold transition-all text-white/90 hover:bg-white/10 border border-white/20';
-            } else {
-                btnDesk.className = 'flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-sm font-bold transition-all bg-white text-[#1b365d] shadow';
-                btnForm.className = 'flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-sm font-bold transition-all text-white/90 hover:bg-white/10 border border-white/20';
+            const btnUsers = document.getElementById('tabBtnUsers');
+            const activeCls = 'flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-sm font-bold transition-all bg-white text-[#1b365d] shadow';
+            const idleCls = 'flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-sm font-bold transition-all text-white/90 hover:bg-white/10 border border-white/20';
+            if (btnForm) btnForm.className = tabMode === 'form' ? activeCls : idleCls;
+            if (btnDesk) btnDesk.className = tabMode === 'desk' ? activeCls : idleCls;
+            if (btnUsers) btnUsers.className = tabMode === 'users' ? activeCls : idleCls;
+
+            const vBadge = document.getElementById('vendorTotalBadge');
+            if (vBadge) vBadge.textContent = vendors.length;
+
+            if (tabMode === 'desk') {
                 renderQueue();
                 if (selectedApplicantId) {
                     renderWorkspace(applicants.find(x => x.id === selectedApplicantId) || null);
                 }
+            } else if (tabMode === 'users') {
+                renderUsersControlPanel();
             }
         }
 
         window.switchTab = (tab) => {
-            operatorScreenTab = tab === 'form' ? 'form' : 'desk';
+            operatorScreenTab = ['form', 'users'].includes(tab) ? tab : 'desk';
             renderAppView();
         };
+
+        function copyTextSimple(text, okMsg) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try { document.execCommand('copy'); } catch (e) { if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {}); }
+            document.body.removeChild(textarea);
+            showToast(okMsg || 'कॉपी हो गया!', '📋');
+        }
+        window.copyTextSimple = copyTextSimple;
+
+        window.togglePublicSignupSetting = async () => {
+            const nextAllow = portalSettings.allowVendorSignup === false;
+            const nextCfg = {
+                allowVendorSignup: nextAllow,
+                disabledMessage: String(document.getElementById('ctrlDisabledMessage')?.value || portalSettings.disabledMessage || '').trim(),
+                updatedAt: Date.now()
+            };
+            try {
+                if (useFirestore && currentUser) {
+                    await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'portalConfig'), nextCfg, { merge: true });
+                } else {
+                    portalSettings = nextCfg;
+                    saveJsonLS(LS_SETTINGS_KEY, portalSettings);
+                    renderUsersControlPanel();
+                }
+                showToast(nextAllow ? 'नया वेंडर अकाउंट बनाना चालू (Enabled) कर दिया गया ✓' : 'नया वेंडर अकाउंट बनाना बंद (Disabled) कर दिया गया 🔒', nextAllow ? '🔓' : '🚫');
+            } catch (err) {
+                showToast('सेटिंग बदलने में त्रुटि: ' + (err && err.message ? err.message : 'Error'), '❌');
+            }
+        };
+
+        window.savePortalDisabledMessage = async () => {
+            const nextCfg = {
+                allowVendorSignup: portalSettings.allowVendorSignup !== false,
+                disabledMessage: String(document.getElementById('ctrlDisabledMessage')?.value || '').trim(),
+                updatedAt: Date.now()
+            };
+            try {
+                if (useFirestore && currentUser) {
+                    await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'portalConfig'), nextCfg, { merge: true });
+                } else {
+                    portalSettings = nextCfg;
+                    saveJsonLS(LS_SETTINGS_KEY, portalSettings);
+                    renderUsersControlPanel();
+                }
+                showToast('नोटिस संदेश सेव हो गया ✓', '💾');
+            } catch (err) {
+                showToast('संदेश सेव करने में त्रुटि हुई।', '❌');
+            }
+        };
+
+        window.jumpToVendorDesk = (vUsername) => {
+            selectedVendorFilter = vUsername || '';
+            operatorScreenTab = 'desk';
+            renderAppView();
+            window.selectVendorFilter(vUsername || '');
+        };
+
+        window.toggleVendorDisabled = async (uidOrUsername) => {
+            const v = vendors.find(x => (x.uid || x.id || x.username) === uidOrUsername);
+            if (!v) return;
+            const nextDisabled = !(v.disabled === true);
+            try {
+                if (useFirestore && currentUser && (v.uid || v.id)) {
+                    const docId = v.uid || v.id;
+                    await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'vendors', docId), {
+                        disabled: nextDisabled,
+                        updatedAt: Date.now()
+                    });
+                } else {
+                    v.disabled = nextDisabled;
+                    v.updatedAt = Date.now();
+                    saveLocalVendors();
+                    renderUsersControlPanel();
+                }
+                showToast(nextDisabled ? `@${v.username} को ब्लॉक (Disable) किया गया 🔒` : `@${v.username} को अनलॉक (Enable) किया गया ✓`, nextDisabled ? '🚫' : '🔓');
+            } catch (err) {
+                showToast('यूज़र स्टेटस बदलने में त्रुटि हुई।', '❌');
+            }
+        };
+
+        window.openEditVendorModal = (uidOrUsername) => {
+            const v = vendors.find(x => (x.uid || x.id || x.username) === uidOrUsername);
+            if (!v) return;
+            document.getElementById('editVendorUid').value = v.uid || v.id || v.username;
+            document.getElementById('editVendorUsernameReadonly').value = v.username || '';
+            document.getElementById('editVendorNameInput').value = v.name || '';
+            document.getElementById('editVendorWhatsappInput').value = v.whatsapp || '';
+            document.getElementById('editVendorNotesInput').value = v.notes || '';
+            document.getElementById('editVendorModal').classList.remove('hidden');
+        };
+        window.closeEditVendorModal = () => document.getElementById('editVendorModal').classList.add('hidden');
+
+        window.saveEditedVendorProfile = async () => {
+            const key = document.getElementById('editVendorUid').value;
+            const name = document.getElementById('editVendorNameInput').value.trim();
+            const whatsapp = document.getElementById('editVendorWhatsappInput').value.replace(/\D/g, '');
+            const notes = document.getElementById('editVendorNotesInput').value.trim();
+            if (name.length < 2) return showToast('कृपया कम से कम 2 अक्षर का नाम लिखें।', '⚠️');
+            if (!/^[6-9]\d{9}$/.test(whatsapp)) return showToast('कृपया 10 अंकों का सही WhatsApp नंबर लिखें।', '⚠️');
+            const v = vendors.find(x => (x.uid || x.id || x.username) === key);
+            if (!v) return;
+            try {
+                if (useFirestore && currentUser && (v.uid || v.id)) {
+                    await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'vendors', v.uid || v.id), {
+                        name,
+                        whatsapp,
+                        notes,
+                        updatedAt: Date.now()
+                    });
+                } else {
+                    v.name = name;
+                    v.whatsapp = whatsapp;
+                    v.notes = notes;
+                    v.updatedAt = Date.now();
+                    saveLocalVendors();
+                    renderUsersControlPanel();
+                }
+                window.closeEditVendorModal();
+                showToast('वेंडर प्रोफ़ाइल अपडेट हो गई ✓', '✅');
+            } catch (err) {
+                showToast('प्रोफ़ाइल अपडेट करने में त्रुटि हुई।', '❌');
+            }
+        };
+
+        window.confirmDeleteVendor = (uidOrUsername, labelName) => {
+            openConfirmModal(
+                'वेंडर प्रोफ़ाइल हटाएँ?',
+                `क्या आप "${labelName}" की वेंडर प्रोफ़ाइल सूची से हटाना चाहते हैं? (पहले से जमा आवेदन रिकॉर्ड सुरक्षित रहेंगे।)`,
+                'हाँ, हटाएँ',
+                async () => {
+                    const v = vendors.find(x => (x.uid || x.id || x.username) === uidOrUsername);
+                    if (!v) return;
+                    try {
+                        if (useFirestore && currentUser && (v.uid || v.id)) {
+                            await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'vendors', v.uid || v.id));
+                        } else {
+                            vendors = vendors.filter(x => (x.uid || x.id || x.username) !== uidOrUsername);
+                            saveLocalVendors();
+                            renderUsersControlPanel();
+                        }
+                        showToast('वेंडर प्रोफ़ाइल हटा दी गई।', '🗑️');
+                    } catch (err) {
+                        showToast('प्रोफ़ाइल हटाने में त्रुटि हुई।', '❌');
+                    }
+                }
+            );
+        };
+
+        function renderUsersControlPanel() {
+            const allowSignup = !portalSettings || portalSettings.allowVendorSignup !== false;
+            const badge = document.getElementById('ctrlSignupStatusBadge');
+            const toggleBtn = document.getElementById('ctrlToggleSignupBtn');
+            const msgInp = document.getElementById('ctrlDisabledMessage');
+            if (badge) {
+                badge.textContent = allowSignup ? 'चालू है (Enabled ✓)' : 'बंद है (Disabled 🔒)';
+                badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold ' + (allowSignup ? 'bg-emerald-500 text-white' : 'bg-rose-600 text-white');
+            }
+            if (toggleBtn) {
+                toggleBtn.textContent = allowSignup ? '🚫 नया अकाउंट बनाना बंद करें (Disable Signup)' : '🔓 नया अकाउंट बनाना चालू करें (Enable Signup)';
+                toggleBtn.className = 'w-full py-3 rounded-xl text-white font-bold text-sm shadow-sm transition ' + (allowSignup ? 'bg-rose-600 hover:bg-rose-700' : 'bg-emerald-600 hover:bg-emerald-700');
+            }
+            if (msgInp && document.activeElement !== msgInp) {
+                msgInp.value = portalSettings.disabledMessage || '';
+            }
+
+            const countMap = new Map();
+            applicants.forEach(a => {
+                if (!a || !a.vendorUsername) return;
+                const cur = countMap.get(a.vendorUsername) || { total: 0, pending: 0, completed: 0 };
+                cur.total++;
+                if (a.status === 'completed') cur.completed++;
+                else cur.pending++;
+                countMap.set(a.vendorUsername, cur);
+            });
+
+            const activeVendorsCount = vendors.filter(v => v && v.disabled !== true).length;
+            const disabledVendorsCount = vendors.filter(v => v && v.disabled === true).length;
+            const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+            setTxt('ctrlStatTotalVendors', vendors.length);
+            setTxt('ctrlStatActiveVendors', activeVendorsCount);
+            setTxt('ctrlStatDisabledVendors', disabledVendorsCount);
+            setTxt('ctrlStatTotalForms', applicants.length);
+
+            const q = (document.getElementById('opUsersSearch')?.value || '').toLowerCase().trim();
+            const f = document.getElementById('opUsersStatusFilter')?.value || 'all';
+            const sorted = [...vendors].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            const filtered = sorted.filter(v => {
+                if (!v) return false;
+                if (f === 'active' && v.disabled === true) return false;
+                if (f === 'disabled' && v.disabled !== true) return false;
+                if (q) {
+                    const hay = `${v.name || ''} ${v.username || ''} ${v.whatsapp || ''} ${v.uid || ''} ${v.notes || ''}`.toLowerCase();
+                    if (!hay.includes(q)) return false;
+                }
+                return true;
+            });
+
+            const box = document.getElementById('opUsersListContainer');
+            if (!box) return;
+            if (!filtered.length) {
+                box.innerHTML = `<div class="p-8 text-center text-sm text-slate-400">इस फ़िल्टर में कोई यूज़र/वेंडर नहीं मिला।</div>`;
+                return;
+            }
+            box.innerHTML = filtered.map(v => {
+                const isOff = v.disabled === true;
+                const key = v.uid || v.id || v.username;
+                const stats = countMap.get(v.username) || { total: 0, pending: 0, completed: 0 };
+                const createdStr = v.createdAt ? new Date(v.createdAt).toLocaleString('hi-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '-';
+                const authMail = (v.username || '') + VENDOR_EMAIL_DOMAIN;
+                return `
+                    <div class="p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 ${isOff ? 'bg-rose-50/40' : 'hover:bg-slate-50/80'}">
+                        <div class="space-y-1.5 min-w-0">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="font-extrabold text-sm sm:text-base text-slate-900">${escapeHtml(v.name || v.username)}</span>
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${isOff ? 'bg-rose-100 text-rose-800' : 'bg-emerald-100 text-emerald-700'}">
+                                    ${isOff ? '🚫 बंद / ब्लॉक (Disabled)' : '✓ सक्रिय (Active)'}
+                                </span>
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-800">
+                                    फ़ॉर्म: ${stats.total} (बाकी ${stats.pending} · फ़ाइनल ${stats.completed})
+                                </span>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-700">
+                                <span>🪪 Login ID: <strong class="font-mono text-[#1b365d]">@${escapeHtml(v.username)}</strong> <button type="button" onclick="copyTextSimple('${escapeAttr(v.username)}', 'Login ID कॉपी हो गई ✓')" class="text-indigo-700 underline ml-1">कॉपी</button></span>
+                                <span>📱 WhatsApp: <strong>${escapeHtml(v.whatsapp || '-')}</strong>${v.whatsapp ? ` <button type="button" onclick="copyTextSimple('${escapeAttr(v.whatsapp)}', 'WhatsApp नंबर कॉपी हो गया ✓')" class="text-indigo-700 underline ml-1">कॉपी</button>` : ''}</span>
+                                <span>📅 ${createdStr}</span>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-slate-500">
+                                <span>✉️ Auth ID: <code class="bg-slate-100 px-1.5 py-0.5 rounded font-mono text-slate-700">${escapeHtml(authMail)}</code> <button type="button" onclick="copyTextSimple('${escapeAttr(authMail)}', 'Auth ईमेल कॉपी हो गया ✓')" class="text-indigo-700 underline ml-1">कॉपी</button></span>
+                                ${v.uid ? `<span>🔑 UID: <code class="bg-slate-100 px-1.5 py-0.5 rounded font-mono text-slate-700">${escapeHtml(v.uid)}</code> <button type="button" onclick="copyTextSimple('${escapeAttr(v.uid)}', 'UID कॉपी हो गया ✓')" class="text-indigo-700 underline ml-1">कॉपी</button></span>` : ''}
+                            </div>
+                            ${v.notes ? `<p class="text-xs text-amber-900 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1 inline-block">📝 नोट: ${escapeHtml(v.notes)}</p>` : ''}
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 shrink-0">
+                            <button type="button" onclick="jumpToVendorDesk('${escapeAttr(v.username)}')"
+                                class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-bold">
+                                📋 लीड्स देखें
+                            </button>
+                            <button type="button" onclick="openEditVendorModal('${escapeAttr(key)}')"
+                                class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold">
+                                ✏️ एडिट
+                            </button>
+                            <button type="button" onclick="toggleVendorDisabled('${escapeAttr(key)}')"
+                                class="px-3 py-1.5 rounded-xl text-xs font-bold ${isOff ? 'bg-emerald-600 hover:bg-emerald-700 text-white' : 'bg-amber-100 hover:bg-amber-200 text-amber-900'}">
+                                ${isOff ? '🔓 अनलॉक करें' : '🚫 ब्लॉक करें'}
+                            </button>
+                            <button type="button" onclick="confirmDeleteVendor('${escapeAttr(key)}', '${escapeAttr(v.name || v.username)}')"
+                                class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold">
+                                🗑️ हटाएँ
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        document.getElementById('opNewVendorWhatsapp').addEventListener('input', (e) => {
+            e.target.value = e.target.value.replace(/\D/g, '').slice(0, 10);
+        });
+        document.getElementById('opNewVendorUsername').addEventListener('input', (e) => {
+            e.target.value = e.target.value.toLowerCase().replace(/\s+/g, '_').replace(/[^a-z0-9._-]/g, '').slice(0, 24);
+        });
+
+        document.getElementById('opCreateVendorForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!isOperatorSession()) return;
+            const errEl = document.getElementById('opCreateVendorErr');
+            if (errEl) errEl.classList.add('hidden');
+            const name = document.getElementById('opNewVendorName').value.trim();
+            const whatsapp = document.getElementById('opNewVendorWhatsapp').value.replace(/\D/g, '');
+            const username = document.getElementById('opNewVendorUsername').value.trim().toLowerCase();
+            const password = document.getElementById('opNewVendorPassword').value;
+            const notes = document.getElementById('opNewVendorNotes').value.trim();
+            if (name.length < 2) return showAuthError('opCreateVendorErr', 'कृपया कम से कम 2 अक्षर का नाम दर्ज करें।');
+            if (!/^[6-9]\d{9}$/.test(whatsapp)) return showAuthError('opCreateVendorErr', 'कृपया 10 अंकों का सही WhatsApp नंबर दर्ज करें।');
+            if (!/^[a-z0-9._-]{3,24}$/.test(username) || ['operator', 'admin', 'root'].includes(username)) {
+                return showAuthError('opCreateVendorErr', 'मान्य Login ID बनाएँ (3-24 अक्षर/अंक, जैसे csc01)।');
+            }
+            if (!password || password.length < 6) return showAuthError('opCreateVendorErr', 'पासवर्ड कम से कम 6 अक्षर/अंक का बनाएँ।');
+
+            const btn = document.getElementById('opCreateVendorBtn');
+            btn.disabled = true;
+            let secApp = null;
+            try {
+                if (useFirestore && activeFirebaseConfig && db) {
+                    secApp = initializeApp(activeFirebaseConfig, 'vendor_creator_' + Date.now());
+                    const secAuth = getAuth(secApp);
+                    const cred = await createUserWithEmailAndPassword(secAuth, username + VENDOR_EMAIL_DOMAIN, password);
+                    const newUid = cred.user.uid;
+                    const vDoc = {
+                        uid: newUid,
+                        username,
+                        name,
+                        whatsapp,
+                        notes,
+                        disabled: false,
+                        createdByOperator: true,
+                        createdAt: Date.now(),
+                        updatedAt: Date.now()
+                    };
+                    await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'vendors', newUid), vDoc);
+                    try { await signOut(secAuth); } catch (eSO) {}
+                } else {
+                    if (vendors.some(v => v && v.username === username)) {
+                        throw new Error('यह Login ID पहले से मौजूद है।');
+                    }
+                    const passwordHash = await hashSecret(password);
+                    vendors.push({ username, name, whatsapp, notes, disabled: false, passwordHash, createdByOperator: true, createdAt: Date.now() });
+                    saveLocalVendors();
+                    renderUsersControlPanel();
+                }
+                e.target.reset();
+                showToast(`नया वेंडर "@${username}" बन गया ✓`, '✅');
+            } catch (err) {
+                const msg = (err && err.code) ? mapFirebaseAuthError(err) : (err && err.message ? err.message : 'वेंडर बनाने में त्रुटि हुई।');
+                showAuthError('opCreateVendorErr', msg);
+            } finally {
+                if (secApp) { try { await deleteApp(secApp); } catch (eDelApp) {} }
+                btn.disabled = false;
+            }
+        });
 
         window.toggleAadhaarVisibility = () => {
             const input = document.getElementById('aadhaar');
