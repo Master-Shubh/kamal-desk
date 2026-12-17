@@ -68,12 +68,12 @@
                 </div>
             </div>
 
-            <!-- Main Tab Switcher -->
-            <div class="mt-3 grid grid-cols-2 gap-2 bg-indigo-950/60 p-1 rounded-xl">
+            <!-- Main Tab Switcher (Operator Mode Only) -->
+            <div id="operatorTopTabs" class="hidden mt-3 grid grid-cols-2 gap-2 bg-indigo-950/60 p-1 rounded-xl">
                 <button id="tabBtnForm" onclick="switchTab('form')"
                     class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg text-sm font-semibold transition-all bg-white text-indigo-900 shadow">
                     <span>📝</span>
-                    <span class="truncate">आवेदक फॉर्म (Public Form)</span>
+                    <span class="truncate">नया फॉर्म भरें (Admin Form)</span>
                 </button>
                 <button id="tabBtnDesk" onclick="switchTab('desk')"
                     class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg text-sm font-semibold transition-all text-indigo-100 hover:bg-indigo-800/70">
@@ -82,6 +82,24 @@
                     <span id="pendingCountBadge" class="ml-1 px-2 py-0.5 text-xs rounded-full bg-emerald-500 text-white font-bold">0</span>
                 </button>
             </div>
+
+            <!-- Active User / Operator Session Bar -->
+            <div id="sessionUserBar" class="hidden mt-3 flex flex-wrap items-center justify-between gap-2 bg-indigo-950/60 border border-indigo-700/60 px-3 py-2 rounded-xl text-xs">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span id="sessionRoleBadge" class="px-2 py-0.5 rounded-full font-bold bg-emerald-500 text-white"></span>
+                    <span id="sessionUserLabel" class="font-semibold text-white"></span>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" id="btnBackToVendorDash" onclick="openVendorDashboard()"
+                        class="hidden px-2.5 py-1 rounded-lg bg-indigo-700 hover:bg-indigo-600 text-white font-semibold">
+                        ← मेरा डैशबोर्ड
+                    </button>
+                    <button type="button" onclick="logoutSession()"
+                        class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-semibold">
+                        🚪 लॉगआउट
+                    </button>
+                </div>
+            </div>
         </div>
     </header>
 
@@ -89,9 +107,181 @@
     <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5">
 
         <!-- ========================================================= -->
+        <!-- HOME PAGE: VENDOR LOGIN, 4-FIELD SIGNUP & OPERATOR LOGIN  -->
+        <!-- ========================================================= -->
+        <section id="sectionHomeAuth" class="max-w-4xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                <div class="lg:col-span-5 bg-gradient-to-br from-indigo-900 to-slate-900 text-white rounded-2xl p-6 shadow-md flex flex-col justify-between space-y-5">
+                    <div class="space-y-3">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                            🚀 CM-KAMAL पार्टनर एवं वेंडर पोर्टल
+                        </span>
+                        <h2 class="text-xl sm:text-2xl font-bold leading-snug">अपने केंद्र व आवेदिकाओं के सभी फॉर्म एक जगह ट्रैक करें</h2>
+                        <p class="text-xs sm:text-sm text-indigo-100 leading-relaxed">
+                            1 बार अपना अकाउंट बनाएँ, लॉगिन करें और सीधा 5-चरण वाला आवेदन फॉर्म भरें। अधिकारी/ऑपरेटर द्वारा फ़ाइनल होते ही आपको लाइव स्टेटस और आवेदन संख्या यहीं दिख जाएगी।
+                        </p>
+                    </div>
+                    <div class="space-y-2.5 text-xs bg-white/10 rounded-xl p-3.5 border border-white/10">
+                        <p class="font-bold text-emerald-300">✅ मुख्य सुविधाएँ:</p>
+                        <p>• कुल भरे फ़ॉर्म, फ़ाइनल व बाकी (Pending) का लाइव हिसाब</p>
+                        <p>• सरकारी पोर्टल जैसा पूरा 5-Step आवेदन फ़ॉर्म</p>
+                        <p>• ऑपरेटर की एक्सटेंशन साइड-स्क्रीन पर ऑटो-सिंक</p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+                    <div class="grid grid-cols-3 gap-1.5 bg-slate-100 p-1 rounded-xl text-xs sm:text-sm font-bold mb-5">
+                        <button type="button" id="authTabLogin" onclick="switchAuthMode('login')"
+                            class="py-2.5 px-2 rounded-lg bg-white text-indigo-900 shadow-xs transition">
+                            🔐 लॉगिन करें
+                        </button>
+                        <button type="button" id="authTabSignup" onclick="switchAuthMode('signup')"
+                            class="py-2.5 px-2 rounded-lg text-slate-600 hover:text-slate-900 transition">
+                            🆕 नया अकाउंट
+                        </button>
+                        <button type="button" id="authTabOperator" onclick="switchAuthMode('operator')"
+                            class="py-2.5 px-2 rounded-lg text-slate-600 hover:text-slate-900 transition">
+                            🛡️ ऑपरेटर डेस्क
+                        </button>
+                    </div>
+
+                    <!-- Vendor Login Panel -->
+                    <form id="vendorLoginForm" class="space-y-4">
+                        <div>
+                            <label for="loginUsername" class="block text-sm font-semibold text-slate-700 mb-1">Username ID <span class="text-red-600">*</span></label>
+                            <input type="text" id="loginUsername" autocomplete="username" placeholder="अपनी Username ID दर्ज करें (उदा. shubh_csc)"
+                                class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                        <div>
+                            <label for="loginPassword" class="block text-sm font-semibold text-slate-700 mb-1">पासवर्ड (Password) <span class="text-red-600">*</span></label>
+                            <input type="password" id="loginPassword" autocomplete="current-password" placeholder="अपना पासवर्ड दर्ज करें"
+                                class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                        <p id="loginAuthErr" class="hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2"></p>
+                        <button type="submit"
+                            class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition">
+                            लॉगिन करें एवं डैशबोर्ड खोलें →
+                        </button>
+                    </form>
+
+                    <!-- Vendor 4-Field Signup Panel -->
+                    <form id="vendorSignupForm" class="hidden space-y-3.5">
+                        <div>
+                            <label for="regWhatsapp" class="block text-sm font-semibold text-slate-700 mb-1">1. WhatsApp नंबर (10 अंक) <span class="text-red-600">*</span></label>
+                            <input type="tel" id="regWhatsapp" inputmode="numeric" maxlength="10" placeholder="10 अंकों का WhatsApp नंबर"
+                                class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                        <div>
+                            <label for="regName" class="block text-sm font-semibold text-slate-700 mb-1">2. आपका पूरा नाम (Name) <span class="text-red-600">*</span></label>
+                            <input type="text" id="regName" placeholder="अपना नाम लिखें"
+                                class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                        <div>
+                            <label for="regUsername" class="block text-sm font-semibold text-slate-700 mb-1">3. Username ID बनाएँ <span class="text-red-600">*</span></label>
+                            <input type="text" id="regUsername" placeholder="सिर्फ अक्षर/अंक/_ (उदा. rajesh_01)"
+                                class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                        <div>
+                            <label for="regPassword" class="block text-sm font-semibold text-slate-700 mb-1">4. पासवर्ड बनाएँ (Password) <span class="text-red-600">*</span></label>
+                            <input type="password" id="regPassword" placeholder="कम से कम 4 अक्षर/अंक का पासवर्ड"
+                                class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                        <p id="signupAuthErr" class="hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2"></p>
+                        <button type="submit"
+                            class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition">
+                            अकाउंट बनाएँ और आगे बढ़ें ✓
+                        </button>
+                    </form>
+
+                    <!-- Master CSC Operator Panel -->
+                    <form id="operatorLoginForm" class="hidden space-y-4">
+                        <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 leading-relaxed">
+                            <strong>🛡️ मास्टर ऑपरेटर डेस्क:</strong> यहाँ से आप सभी वेंडरों की प्रोफ़ाइल-वार लीड्स, फाइलिंग स्टेटस और Chrome Extension सिंक कंट्रोल कर सकते हैं।
+                        </div>
+                        <div id="operatorSetupHint" class="hidden p-3 rounded-xl bg-sky-50 border border-sky-200 text-xs text-sky-900 font-semibold">
+                            पहली बार सेटअप: अपना मास्टर ऑपरेटर पासवर्ड खुद तय करें (यह सुरक्षित Hash रूप में सेव होगा)।
+                        </div>
+                        <div>
+                            <label for="operatorPassInput" class="block text-sm font-semibold text-slate-700 mb-1">ऑपरेटर मास्टर पासवर्ड <span class="text-red-600">*</span></label>
+                            <input type="password" id="operatorPassInput" placeholder="ऑपरेटर पासवर्ड दर्ज करें"
+                                class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                        <p id="operatorAuthErr" class="hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2"></p>
+                        <button type="submit" id="operatorLoginBtn"
+                            class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm shadow-sm transition">
+                            ऑपरेटर डेस्क खोलें →
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- VENDOR DASHBOARD (STATS + NEW FORM CTA + MY FORMS LIST)   -->
+        <!-- ========================================================= -->
+        <section id="sectionVendorDash" class="hidden max-w-5xl mx-auto space-y-5">
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div>
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-900">मेरा वेंडर डैशबोर्ड</h2>
+                    <p id="vdProfileMeta" class="text-xs sm:text-sm text-slate-600 mt-0.5"></p>
+                </div>
+                <button type="button" onclick="openNewFormForVendor()"
+                    class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md shadow-emerald-600/20 transition flex items-center justify-center gap-2 shrink-0">
+                    <span>📝</span>
+                    <span>+ नया फॉर्म भरें (New Form)</span>
+                </button>
+            </div>
+
+            <!-- 3 Vendor Stats Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
+                    <p class="text-xs font-semibold text-slate-500">कुल भरे गए फ़ॉर्म (Total)</p>
+                    <p id="vdStatTotal" class="text-3xl font-bold text-indigo-900 mt-1">0</p>
+                </div>
+                <div class="bg-emerald-50 rounded-2xl border border-emerald-200 p-4 shadow-xs">
+                    <p class="text-xs font-semibold text-emerald-700">अधिकारी ने फ़ाइनल किए (Final ✓)</p>
+                    <p id="vdStatFinal" class="text-3xl font-bold text-emerald-700 mt-1">0</p>
+                </div>
+                <div class="bg-amber-50 rounded-2xl border border-amber-200 p-4 shadow-xs">
+                    <p class="text-xs font-semibold text-amber-800">फाइलिंग के लिए लंबित (Pending)</p>
+                    <p id="vdStatPending" class="text-3xl font-bold text-amber-700 mt-1">0</p>
+                </div>
+            </div>
+
+            <!-- Vendor's Own Submitted Forms -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                <div class="p-4 border-b border-slate-200 bg-slate-50 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                    <h3 class="font-bold text-slate-800 text-sm sm:text-base">मेरे भेजे गए आवेदन (My Forms)</h3>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <input type="text" id="vdSearch" oninput="renderVendorDashboard()" placeholder="नाम / मोबाइल खोजें..."
+                            class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <select id="vdFilter" onchange="renderVendorDashboard()"
+                            class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-semibold bg-white">
+                            <option value="all">सभी फ़ॉर्म</option>
+                            <option value="pending">Pending (फाइलिंग बाकी)</option>
+                            <option value="completed">अधिकारी फाइनल ✓</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="vendorMyLeadsList" class="divide-y divide-slate-100"></div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
         <!-- TAB 1: PUBLIC / APPLICANT FORM (Exact Aavedan.aspx Order) -->
         <!-- ========================================================= -->
-        <section id="sectionForm" class="max-w-3xl mx-auto">
+        <section id="sectionForm" class="hidden max-w-3xl mx-auto">
+
+            <!-- Vendor Form Back Strip -->
+            <div id="vendorFormNavStrip" class="hidden mb-4 p-3 rounded-xl bg-indigo-50 border border-indigo-200 flex items-center justify-between gap-3">
+                <div class="text-xs sm:text-sm font-semibold text-indigo-900">
+                    📝 नया आवेदन फॉर्म भरें (सरकारी पोर्टल जैसे सभी 5 चरण)
+                </div>
+                <button type="button" onclick="openVendorDashboard()"
+                    class="px-3 py-1.5 text-xs font-bold rounded-lg bg-white border border-indigo-300 text-indigo-900 hover:bg-indigo-100">
+                    ← डैशबोर्ड पर वापस
+                </button>
+            </div>
 
             <!-- Edit Mode Banner -->
             <div id="editModeBanner" class="hidden mb-4 p-3.5 rounded-xl bg-amber-50 border border-amber-300 flex items-center justify-between gap-3">
@@ -472,7 +662,7 @@
                     </button>
                     <button type="button" onclick="copyShareUrlWithCloudConfig()"
                         class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition">
-                        🔗 Citizen Form Link Copy
+                        🔗 वेंडर पोर्टल लिंक कॉपी
                     </button>
                     <button type="button" onclick="exportQueueJson()"
                         class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition">
@@ -483,6 +673,15 @@
                         📥 Import JSON
                     </button>
                 </div>
+            </div>
+
+            <!-- Vendor-wise Lead Summary Profiles -->
+            <div class="mb-4 bg-white rounded-2xl border border-slate-200 p-3.5 shadow-xs">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                    <h2 class="text-xs sm:text-sm font-bold text-slate-800">👥 वेंडर प्रोफ़ाइल अनुसार लीड्स (Vendor Profiles)</h2>
+                    <span id="deskVendorStatsMeta" class="text-xs text-slate-500 font-semibold"></span>
+                </div>
+                <div id="operatorVendorStrip" class="flex gap-2.5 overflow-x-auto pb-1"></div>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
@@ -541,8 +740,15 @@
                                         <span id="wsStatusBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold"></span>
                                     </div>
                                     <p id="wsMeta" class="text-xs text-slate-500 mt-1"></p>
+                                    <p id="wsVendorMeta" class="text-xs font-semibold text-indigo-700 mt-0.5"></p>
                                 </div>
                                 <div class="flex flex-wrap items-center gap-2">
+                                    <input type="text" id="wsReceiptInput" placeholder="आवेदन नं. (CMKAMAL...)"
+                                        class="px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs font-mono w-44 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                    <button onclick="saveSelectedReceiptAndFinal()"
+                                        class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-xs">
+                                        ✅ फाइनल + रसीद सेव
+                                    </button>
                                     <button onclick="toggleSelectedStatus()" id="wsToggleStatusBtn"
                                         class="px-3.5 py-2 rounded-xl text-xs font-bold transition shadow-sm">
                                     </button>
@@ -692,12 +898,21 @@
 
         const LS_APPLICANTS_KEY = 'cmk_local_applicants_v1';
         const LS_FB_CFG_KEY = 'cmk_firebase_cfg_v1';
+        const LS_VENDORS_KEY = 'cmk_vendors_v1';
+        const LS_SESSION_KEY = 'cmk_portal_session_v1';
+        const LS_OP_META_KEY = 'cmk_operator_meta_v1';
 
         let db = null;
         let auth = null;
         let currentUser = null;
         let useFirestore = false;
         let applicants = [];
+        let vendors = [];
+        let operatorMeta = null;
+        let activeSession = null;
+        let vendorScreenMode = 'dash'; // 'dash' | 'form'
+        let operatorScreenTab = 'desk'; // 'desk' | 'form'
+        let selectedVendorFilter = ''; // '' = all, '__direct__' = no vendor, else vendorUsername
         let deskFilter = 'pending';
         let selectedApplicantId = null;
         let editingApplicantId = null;
@@ -707,27 +922,70 @@
 
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'cm-kamal-assistant';
 
-        function loadLocalApplicants() {
+        function loadJsonLS(key, fallback) {
             try {
-                const raw = localStorage.getItem(LS_APPLICANTS_KEY);
-                const parsed = raw ? JSON.parse(raw) : [];
-                return Array.isArray(parsed) ? parsed : [];
-            } catch (e) { return []; }
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : fallback;
+            } catch (e) { return fallback; }
+        }
+
+        function saveJsonLS(key, val) {
+            try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+        }
+
+        function loadLocalApplicants() {
+            const parsed = loadJsonLS(LS_APPLICANTS_KEY, []);
+            return Array.isArray(parsed) ? parsed : [];
         }
 
         function saveLocalApplicants() {
-            try {
-                localStorage.setItem(LS_APPLICANTS_KEY, JSON.stringify(applicants));
-            } catch (e) {}
+            saveJsonLS(LS_APPLICANTS_KEY, applicants);
+        }
+
+        function loadLocalVendors() {
+            const parsed = loadJsonLS(LS_VENDORS_KEY, []);
+            return Array.isArray(parsed) ? parsed : [];
+        }
+
+        function saveLocalVendors() {
+            saveJsonLS(LS_VENDORS_KEY, vendors);
+        }
+
+        async function hashSecret(raw) {
+            const txt = String(raw || '');
+            if (window.crypto && window.crypto.subtle && typeof TextEncoder !== 'undefined') {
+                const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode('cmk_v1:' + txt));
+                return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+            }
+            let h1 = 0x811c9dc5;
+            for (let i = 0; i < txt.length; i++) {
+                h1 ^= txt.charCodeAt(i);
+                h1 = Math.imul(h1, 0x01000193);
+            }
+            return 'fb_' + (h1 >>> 0).toString(16);
+        }
+
+        function publicVendorDirectory() {
+            return vendors.map(v => ({
+                username: v.username,
+                name: v.name,
+                whatsapp: v.whatsapp,
+                createdAt: v.createdAt || 0
+            }));
         }
 
         function pushQueueToExtension(showNotify) {
+            if (!activeSession || activeSession.role !== 'operator') {
+                if (showNotify) showToast('एक्सटेंशन में सभी वेंडरों का डेटा भेजने के लिए ऑपरेटर डेस्क में लॉगिन करें।', 'ℹ️');
+                return;
+            }
             try {
                 window.postMessage({
                     source: 'CMK_INTAKE_SITE',
                     type: 'CMK_INTAKE_SYNC',
                     siteUrl: window.location.href.split('?')[0],
-                    applicants: applicants
+                    applicants: applicants,
+                    vendors: publicVendorDirectory()
                 }, window.location.origin && window.location.origin !== 'null' ? window.location.origin : '*');
                 if (showNotify) showToast('एक्सटेंशन के लिए सिंक सिग्नल भेजा गया (' + applicants.length + ' रिकॉर्ड)!', '⚡');
             } catch (e) {}
@@ -744,8 +1002,13 @@
                 pushQueueToExtension(false);
             } else if (ev.data.type === 'CMK_DESK_STATUS_UPDATE' && ev.data.applicantId) {
                 const item = applicants.find(a => a.id === ev.data.applicantId);
-                if (item && ev.data.status && item.status !== ev.data.status) {
-                    applyStatusChange(item, ev.data.status, true);
+                if (item) {
+                    const nextRec = ev.data.receiptNo !== undefined ? String(ev.data.receiptNo || '').trim() : item.receiptNo;
+                    const changedStatus = ev.data.status && item.status !== ev.data.status;
+                    const changedReceipt = ev.data.receiptNo !== undefined && nextRec !== (item.receiptNo || '');
+                    if (changedStatus || changedReceipt) {
+                        applyStatusChange(item, ev.data.status || item.status, true, nextRec);
+                    }
                 }
             }
         });
@@ -787,8 +1050,10 @@
 
         async function initFirebase() {
             applicants = loadLocalApplicants();
-            renderQueue();
-            pushQueueToExtension(false);
+            vendors = loadLocalVendors();
+            operatorMeta = loadJsonLS(LS_OP_META_KEY, null);
+            activeSession = loadJsonLS(LS_SESSION_KEY, null);
+            renderAppView();
 
             try {
                 const firebaseConfig = resolveFirebaseConfig();
@@ -810,6 +1075,8 @@
                     if (user) {
                         useFirestore = true;
                         setDbStatus('connected', 'Cloud Sync Active');
+                        subscribeToVendors();
+                        subscribeToOperatorMeta();
                         subscribeToApplicants();
                     }
                 });
@@ -819,6 +1086,43 @@
             }
         }
 
+        function subscribeToVendors() {
+            if (!currentUser || !db) return;
+            const vRef = collection(db, 'artifacts', appId, 'public', 'data', 'vendors');
+            onSnapshot(vRef, (snapshot) => {
+                vendors = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+                saveLocalVendors();
+                if (activeSession && activeSession.role === 'vendor') {
+                    const fresh = vendors.find(v => v.username === activeSession.username);
+                    if (fresh) {
+                        activeSession = { role: 'vendor', username: fresh.username, name: fresh.name, whatsapp: fresh.whatsapp };
+                        saveJsonLS(LS_SESSION_KEY, activeSession);
+                    }
+                }
+                renderAppView();
+                pushQueueToExtension(false);
+            }, (error) => {
+                console.error('Vendors listener error:', error);
+            });
+        }
+
+        function subscribeToOperatorMeta() {
+            if (!currentUser || !db) return;
+            const mRef = collection(db, 'artifacts', appId, 'public', 'data', 'operator_meta');
+            onSnapshot(mRef, (snapshot) => {
+                if (!snapshot.empty) {
+                    const first = snapshot.docs[0].data();
+                    if (first && first.passwordHash) {
+                        operatorMeta = first;
+                        saveJsonLS(LS_OP_META_KEY, operatorMeta);
+                        renderAuthHint();
+                    }
+                }
+            }, (error) => {
+                console.error('Operator meta listener error:', error);
+            });
+        }
+
         function subscribeToApplicants() {
             if (!currentUser || !db) return;
             const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'applicants');
@@ -826,7 +1130,7 @@
                 applicants = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
                 applicants.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
                 saveLocalApplicants();
-                renderQueue();
+                renderAppView();
                 pushQueueToExtension(false);
                 if (selectedApplicantId) {
                     const stillExists = applicants.find(a => a.id === selectedApplicantId);
@@ -1074,6 +1378,18 @@
                 updatedAt: Date.now()
             };
 
+            if (!editingApplicantId) {
+                if (activeSession && activeSession.role === 'vendor') {
+                    record.vendorUsername = activeSession.username;
+                    record.vendorName = activeSession.name;
+                    record.vendorWhatsapp = activeSession.whatsapp || '';
+                } else {
+                    record.vendorUsername = '__direct__';
+                    record.vendorName = 'मास्टर ऑपरेटर';
+                    record.vendorWhatsapp = '';
+                }
+            }
+
             const btn = document.getElementById('submitBtn');
             btn.disabled = true;
 
@@ -1085,13 +1401,22 @@
                         const idx = applicants.findIndex(a => a.id === editingApplicantId);
                         if (idx !== -1) applicants[idx] = { ...applicants[idx], ...record };
                         saveLocalApplicants();
-                        renderQueue();
-                        pushQueueToExtension(false);
                     }
                     showToast('रिकॉर्ड सफलतापूर्वक अपडेट हो गया!', '✅');
-                    cancelEditMode();
+                    editingApplicantId = null;
+                    document.getElementById('editModeBanner').classList.add('hidden');
+                    document.getElementById('submitBtnText').textContent = 'डेटा सेव करें (Save Application)';
+                    resetFormClean();
+                    if (activeSession && activeSession.role === 'vendor') {
+                        vendorScreenMode = 'dash';
+                    } else if (activeSession && activeSession.role === 'operator') {
+                        operatorScreenTab = 'desk';
+                    }
+                    renderAppView();
+                    pushQueueToExtension(false);
                 } else {
                     record.status = 'pending';
+                    record.receiptNo = '';
                     record.createdAt = Date.now();
                     if (useFirestore && currentUser) {
                         await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'applicants'), record);
@@ -1099,11 +1424,14 @@
                         record.id = 'local_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
                         applicants.unshift(record);
                         saveLocalApplicants();
-                        renderQueue();
-                        pushQueueToExtension(false);
                     }
-                    showToast('आवेदन डेटा सेव हो गया! अब ऑपरेटर डेस्क एवं एक्सटेंशन दोनों में उपलब्ध है।', '✅');
+                    showToast('आवेदन सफलतापूर्वक सेव हो गया! अब ऑपरेटर डेस्क एवं एक्सटेंशन में उपलब्ध है।', '✅');
                     resetFormClean();
+                    if (activeSession && activeSession.role === 'vendor') {
+                        vendorScreenMode = 'dash';
+                    }
+                    renderAppView();
+                    pushQueueToExtension(false);
                 }
             } catch (err) {
                 console.error('Save error:', err);
@@ -1125,21 +1453,97 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        function renderQueue() {
-            const search = (document.getElementById('deskSearch')?.value || '').toLowerCase().trim();
-            const pendingCount = applicants.filter(a => a.status !== 'completed').length;
-            const completedCount = applicants.filter(a => a.status === 'completed').length;
+        function getVendorBuckets() {
+            const map = new Map();
+            vendors.forEach(v => {
+                if (!v || !v.username) return;
+                map.set(v.username, {
+                    username: v.username,
+                    name: v.name || v.username,
+                    whatsapp: v.whatsapp || '',
+                    total: 0,
+                    pending: 0,
+                    completed: 0
+                });
+            });
+            applicants.forEach(a => {
+                if (!a) return;
+                const key = a.vendorUsername || '__direct__';
+                if (!map.has(key)) {
+                    map.set(key, {
+                        username: key,
+                        name: key === '__direct__' ? 'सीधा / मास्टर ऑपरेटर' : (a.vendorName || key),
+                        whatsapp: a.vendorWhatsapp || '',
+                        total: 0,
+                        pending: 0,
+                        completed: 0
+                    });
+                }
+                const b = map.get(key);
+                b.total++;
+                if (a.status === 'completed') b.completed++;
+                else b.pending++;
+            });
+            return Array.from(map.values()).sort((x, y) => (y.pending - x.pending) || (y.total - x.total));
+        }
 
-            document.getElementById('pendingCountBadge').textContent = pendingCount;
+        function renderVendorStrip() {
+            const strip = document.getElementById('operatorVendorStrip');
+            const meta = document.getElementById('deskVendorStatsMeta');
+            if (!strip) return;
+            const buckets = getVendorBuckets();
+            const totalPending = applicants.filter(a => a.status !== 'completed').length;
+            const totalDone = applicants.filter(a => a.status === 'completed').length;
+            if (meta) {
+                meta.textContent = `कुल वेंडर: ${buckets.length} · कुल फ़ॉर्म: ${applicants.length} (बाकी: ${totalPending} · फाइनल: ${totalDone})`;
+            }
+            const allActive = !selectedVendorFilter;
+            const cards = [
+                `<button type="button" onclick="selectVendorFilter('')"
+                    class="shrink-0 text-left px-3.5 py-2.5 rounded-xl border transition ${allActive ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs' : 'bg-slate-50 hover:bg-slate-100 text-slate-800 border-slate-200'}">
+                    <p class="text-xs font-bold">सभी वेंडर (All)</p>
+                    <p class="text-[11px] mt-0.5 ${allActive ? 'text-indigo-100' : 'text-slate-500'}">कुल ${applicants.length} · बाकी ${totalPending} · फाइनल ${totalDone}</p>
+                </button>`
+            ];
+            buckets.forEach(b => {
+                const isSel = selectedVendorFilter === b.username;
+                cards.push(`
+                    <button type="button" onclick="selectVendorFilter('${escapeAttr(b.username)}')"
+                        class="shrink-0 text-left px-3.5 py-2.5 rounded-xl border transition ${isSel ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs' : 'bg-slate-50 hover:bg-slate-100 text-slate-800 border-slate-200'}">
+                        <p class="text-xs font-bold truncate max-w-[170px]">${escapeHtml(b.name)} ${b.username !== '__direct__' ? `<span class="opacity-75">@${escapeHtml(b.username)}</span>` : ''}</p>
+                        <p class="text-[11px] mt-0.5 ${isSel ? 'text-indigo-100' : 'text-slate-500'}">कुल ${b.total} · बाकी ${b.pending} · फाइनल ${b.completed}${b.whatsapp ? ` · 📱 ${escapeHtml(b.whatsapp)}` : ''}</p>
+                    </button>
+                `);
+            });
+            strip.innerHTML = cards.join('');
+        }
+
+        window.selectVendorFilter = (vUser) => {
+            selectedVendorFilter = vUser || '';
+            const matching = applicants.filter(a => !selectedVendorFilter || (a.vendorUsername || '__direct__') === selectedVendorFilter);
+            const firstPend = matching.find(a => a.status !== 'completed') || matching[0] || null;
+            selectedApplicantId = firstPend ? firstPend.id : null;
+            renderQueue();
+            renderWorkspace(firstPend);
+        };
+
+        function renderQueue() {
+            renderVendorStrip();
+            const search = (document.getElementById('deskSearch')?.value || '').toLowerCase().trim();
+            const baseList = applicants.filter(a => !selectedVendorFilter || (a.vendorUsername || '__direct__') === selectedVendorFilter);
+            const pendingCount = baseList.filter(a => a.status !== 'completed').length;
+            const completedCount = baseList.filter(a => a.status === 'completed').length;
+
+            document.getElementById('pendingCountBadge').textContent = applicants.filter(a => a.status !== 'completed').length;
             document.getElementById('cntPending').textContent = pendingCount;
             document.getElementById('cntCompleted').textContent = completedCount;
-            document.getElementById('cntAll').textContent = applicants.length;
+            document.getElementById('cntAll').textContent = baseList.length;
 
-            const filtered = applicants.filter(a => {
+            const filtered = baseList.filter(a => {
                 if (deskFilter === 'pending' && a.status === 'completed') return false;
                 if (deskFilter === 'completed' && a.status !== 'completed') return false;
                 if (search) {
-                    const hay = `${a.applicantName} ${a.mobile} ${a.district}`.toLowerCase();
+                    const hay = `${a.applicantName} ${a.mobile} ${a.district} ${a.vendorName || ''} ${a.vendorUsername || ''}`.toLowerCase();
                     return hay.includes(search);
                 }
                 return true;
@@ -1155,16 +1559,18 @@
                 const isSelected = a.id === selectedApplicantId;
                 const isDone = a.status === 'completed';
                 const timeStr = a.createdAt ? new Date(a.createdAt).toLocaleString('hi-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
+                const vLabel = a.vendorName || (a.vendorUsername && a.vendorUsername !== '__direct__' ? '@' + a.vendorUsername : 'सीधा ऑपरेटर');
                 return `
                     <button type="button" onclick="selectApplicant('${escapeAttr(a.id)}')"
                         class="w-full text-left p-3.5 transition flex items-start justify-between gap-2 ${isSelected ? 'bg-indigo-50 border-l-4 border-indigo-600' : 'hover:bg-slate-50'}">
                         <div class="min-w-0">
                             <p class="font-bold text-sm text-slate-900 truncate">${escapeHtml(a.applicantName)}</p>
                             <p class="text-xs text-slate-600 mt-0.5">📱 ${escapeHtml(a.mobile)} · ${escapeHtml((a.district || '').split('(')[0].trim())}</p>
+                            <p class="text-[11px] text-indigo-700 font-medium mt-0.5">👤 ${escapeHtml(vLabel)}${a.receiptNo ? ' · 🧾 ' + escapeHtml(a.receiptNo) : ''}</p>
                             <p class="text-[11px] text-slate-400 mt-0.5">${timeStr}</p>
                         </div>
                         <span class="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-bold ${isDone ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'}">
-                            ${isDone ? 'पूर्ण ✓' : 'बाकी'}
+                            ${isDone ? 'फाइनल ✓' : 'बाकी'}
                         </span>
                     </button>
                 `;
@@ -1242,11 +1648,18 @@
             const doneSet = copiedTrack[a.id];
 
             document.getElementById('wsName').textContent = a.applicantName;
-            document.getElementById('wsMeta').textContent = `जनपद: ${a.district} · मोबाइल: ${a.mobile}`;
+            document.getElementById('wsMeta').textContent = `जनपद: ${a.district} · मोबाइल: ${a.mobile}${a.receiptNo ? ' · रसीद: ' + a.receiptNo : ''}`;
+            const vMeta = document.getElementById('wsVendorMeta');
+            if (vMeta) {
+                const vn = a.vendorName || (a.vendorUsername && a.vendorUsername !== '__direct__' ? '@' + a.vendorUsername : 'मास्टर ऑपरेटर');
+                vMeta.textContent = `👤 वेंडर: ${vn}` + (a.vendorUsername && a.vendorUsername !== '__direct__' ? ` (@${a.vendorUsername})` : '') + (a.vendorWhatsapp ? ` · 📱 WhatsApp: ${a.vendorWhatsapp}` : '');
+            }
+            const rInp = document.getElementById('wsReceiptInput');
+            if (rInp) rInp.value = a.receiptNo || '';
 
             const isDone = a.status === 'completed';
             const badge = document.getElementById('wsStatusBadge');
-            badge.textContent = isDone ? 'Submitted / पूर्ण ✓' : 'Pending / बाकी';
+            badge.textContent = isDone ? 'अधिकारी फाइनल ✓' : 'Pending / बाकी';
             badge.className = `px-2.5 py-0.5 rounded-full text-xs font-bold ${isDone ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'}`;
 
             const toggleBtn = document.getElementById('wsToggleStatusBtn');
@@ -1319,27 +1732,294 @@
             `).join('');
         }
 
-        async function applyStatusChange(a, newStatus, silent) {
+        async function applyStatusChange(a, newStatus, silent, receiptNo) {
+            const patch = { status: newStatus, updatedAt: Date.now() };
+            if (receiptNo !== undefined) patch.receiptNo = String(receiptNo || '').trim();
             try {
                 if (useFirestore && currentUser) {
-                    await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'applicants', a.id), { status: newStatus });
+                    await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'applicants', a.id), patch);
                 } else {
                     a.status = newStatus;
+                    if (receiptNo !== undefined) a.receiptNo = patch.receiptNo;
+                    a.updatedAt = patch.updatedAt;
                     saveLocalApplicants();
-                    renderQueue();
+                    renderAppView();
                     if (selectedApplicantId === a.id) renderWorkspace(a);
                     pushQueueToExtension(false);
                 }
-                if (!silent) showToast(newStatus === 'completed' ? 'आवेदन पूर्ण (Submitted) चिह्नित किया गया!' : 'आवेदन वापस Pending में भेजा गया।', '✅');
+                if (!silent) showToast(newStatus === 'completed' ? 'आवेदन अधिकारी फाइनल (Submitted) चिह्नित किया गया!' : 'आवेदन वापस Pending में भेजा गया।', '✅');
             } catch (err) {
                 if (!silent) showToast('स्टेटस अपडेट करने में त्रुटि हुई।', '❌');
             }
         }
 
-        window.switchTab = (tab) => {
-            const isForm = tab === 'form';
-            document.getElementById('sectionForm').classList.toggle('hidden', !isForm);
-            document.getElementById('sectionDesk').classList.toggle('hidden', isForm);
+        window.saveSelectedReceiptAndFinal = async () => {
+            const a = applicants.find(x => x.id === selectedApplicantId);
+            if (!a) return;
+            const rec = (document.getElementById('wsReceiptInput')?.value || '').trim();
+            await applyStatusChange(a, 'completed', false, rec);
+        };
+
+        window.switchAuthMode = (mode) => {
+            ['login', 'signup', 'operator'].forEach(m => {
+                const btn = document.getElementById('authTab' + m.charAt(0).toUpperCase() + m.slice(1));
+                if (btn) {
+                    btn.className = m === mode
+                        ? 'py-2.5 px-2 rounded-lg bg-white text-indigo-900 shadow-xs transition'
+                        : 'py-2.5 px-2 rounded-lg text-slate-600 hover:text-slate-900 transition';
+                }
+            });
+            document.getElementById('vendorLoginForm').classList.toggle('hidden', mode !== 'login');
+            document.getElementById('vendorSignupForm').classList.toggle('hidden', mode !== 'signup');
+            document.getElementById('operatorLoginForm').classList.toggle('hidden', mode !== 'operator');
+            ['loginAuthErr', 'signupAuthErr', 'operatorAuthErr'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.add('hidden');
+            });
+            renderAuthHint();
+        };
+
+        function renderAuthHint() {
+            const hint = document.getElementById('operatorSetupHint');
+            const btn = document.getElementById('operatorLoginBtn');
+            const hasOpPass = !!(operatorMeta && operatorMeta.passwordHash);
+            if (hint) hint.classList.toggle('hidden', hasOpPass);
+            if (btn) btn.textContent = hasOpPass ? 'ऑपरेटर डेस्क खोलें →' : 'मास्टर पासवर्ड सेट करें एवं डेस्क खोलें ✓';
+        }
+
+        function showAuthError(elId, msg) {
+            const el = document.getElementById(elId);
+            if (!el) return;
+            el.textContent = msg;
+            el.classList.remove('hidden');
+        }
+
+        document.getElementById('regWhatsapp').addEventListener('input', (e) => {
+            e.target.value = e.target.value.replace(/\D/g, '').slice(0, 10);
+        });
+        document.getElementById('regUsername').addEventListener('input', (e) => {
+            e.target.value = e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, '').slice(0, 24);
+        });
+
+        document.getElementById('vendorSignupForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const whatsapp = document.getElementById('regWhatsapp').value.replace(/\D/g, '');
+            const name = document.getElementById('regName').value.trim();
+            const username = document.getElementById('regUsername').value.trim().toLowerCase();
+            const password = document.getElementById('regPassword').value;
+            if (!/^[6-9]\d{9}$/.test(whatsapp)) return showAuthError('signupAuthErr', 'कृपया 10 अंकों का सही WhatsApp नंबर दर्ज करें।');
+            if (name.length < 2) return showAuthError('signupAuthErr', 'कृपया अपना पूरा नाम लिखें।');
+            if (!/^[a-z0-9_]{3,24}$/.test(username)) return showAuthError('signupAuthErr', 'Username ID में कम से कम 3 अक्षर/अंक (_) होना चाहिए।');
+            if (password.length < 4) return showAuthError('signupAuthErr', 'पासवर्ड कम से कम 4 अक्षर या अंक का बनाएँ।');
+            if (vendors.some(v => v && v.username === username)) return showAuthError('signupAuthErr', 'यह Username ID पहले से बनी है — कोई दूसरी ID चुनें या लॉगिन करें।');
+
+            const passwordHash = await hashSecret(password);
+            const vRec = { username, name, whatsapp, passwordHash, createdAt: Date.now() };
+            try {
+                if (useFirestore && currentUser) {
+                    await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'vendors'), vRec);
+                } else {
+                    vendors.push(vRec);
+                    saveLocalVendors();
+                }
+                activeSession = { role: 'vendor', username, name, whatsapp };
+                saveJsonLS(LS_SESSION_KEY, activeSession);
+                vendorScreenMode = 'dash';
+                e.target.reset();
+                showToast('अकाउंट बन गया! स्वागत है, ' + name, '✅');
+                renderAppView();
+            } catch (err) {
+                showAuthError('signupAuthErr', 'अकाउंट सेव करने में त्रुटि हुई, पुनः प्रयास करें।');
+            }
+        });
+
+        document.getElementById('vendorLoginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const username = document.getElementById('loginUsername').value.trim().toLowerCase();
+            const password = document.getElementById('loginPassword').value;
+            if (!username || !password) return showAuthError('loginAuthErr', 'Username ID और पासवर्ड दोनों दर्ज करें।');
+            const v = vendors.find(x => x && x.username === username);
+            if (!v) return showAuthError('loginAuthErr', 'यह Username ID नहीं मिली — पहले "नया अकाउंट" बनाएँ।');
+            const h = await hashSecret(password);
+            if (h !== v.passwordHash) return showAuthError('loginAuthErr', 'पासवर्ड गलत है, दोबारा जांचें।');
+            activeSession = { role: 'vendor', username: v.username, name: v.name, whatsapp: v.whatsapp };
+            saveJsonLS(LS_SESSION_KEY, activeSession);
+            vendorScreenMode = 'dash';
+            e.target.reset();
+            showToast('सफल लॉगिन — स्वागत है, ' + v.name, '✅');
+            renderAppView();
+        });
+
+        document.getElementById('operatorLoginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const pass = document.getElementById('operatorPassInput').value;
+            if (!pass || pass.length < 4) return showAuthError('operatorAuthErr', 'कम से कम 4 अक्षर/अंक का पासवर्ड डालें।');
+            const h = await hashSecret(pass);
+            if (!operatorMeta || !operatorMeta.passwordHash) {
+                const metaRec = { passwordHash: h, updatedAt: Date.now() };
+                try {
+                    if (useFirestore && currentUser) {
+                        await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'operator_meta'), metaRec);
+                    }
+                    operatorMeta = metaRec;
+                    saveJsonLS(LS_OP_META_KEY, operatorMeta);
+                } catch (err) {
+                    return showAuthError('operatorAuthErr', 'ऑपरेटर पासवर्ड सेव करने में त्रुटि हुई।');
+                }
+            } else if (h !== operatorMeta.passwordHash) {
+                return showAuthError('operatorAuthErr', 'गलत ऑपरेटर पासवर्ड!');
+            }
+            activeSession = { role: 'operator', username: 'operator', name: 'मास्टर ऑपरेटर' };
+            saveJsonLS(LS_SESSION_KEY, activeSession);
+            operatorScreenTab = 'desk';
+            e.target.reset();
+            showToast('मास्टर ऑपरेटर डेस्क खुला ✓', '🛡️');
+            renderAppView();
+            pushQueueToExtension(false);
+        });
+
+        window.logoutSession = () => {
+            activeSession = null;
+            editingApplicantId = null;
+            selectedApplicantId = null;
+            saveJsonLS(LS_SESSION_KEY, null);
+            resetFormClean();
+            renderAppView();
+            showToast('सफलतापूर्वक लॉगआउट हो गए।', '👋');
+        };
+
+        window.openNewFormForVendor = () => {
+            editingApplicantId = null;
+            resetFormClean();
+            document.getElementById('editModeBanner').classList.add('hidden');
+            document.getElementById('submitBtnText').textContent = 'डेटा सेव करें (Save Application)';
+            vendorScreenMode = 'form';
+            renderAppView();
+        };
+
+        window.openVendorDashboard = () => {
+            editingApplicantId = null;
+            document.getElementById('editModeBanner').classList.add('hidden');
+            vendorScreenMode = 'dash';
+            renderAppView();
+        };
+
+        window.editVendorPendingLead = (id) => {
+            const a = applicants.find(x => x.id === id && activeSession && x.vendorUsername === activeSession.username && x.status !== 'completed');
+            if (!a) return;
+            loadRecordIntoForm(a);
+            vendorScreenMode = 'form';
+            renderAppView();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        window.renderVendorDashboard = renderVendorDashboard;
+
+        function renderVendorDashboard() {
+            if (!activeSession || activeSession.role !== 'vendor') return;
+            const myAll = applicants.filter(a => a && a.vendorUsername === activeSession.username);
+            const myDone = myAll.filter(a => a.status === 'completed');
+            const myPend = myAll.filter(a => a.status !== 'completed');
+
+            const meta = document.getElementById('vdProfileMeta');
+            if (meta) meta.textContent = `👤 ${activeSession.name} (@${activeSession.username}) · 📱 WhatsApp: ${activeSession.whatsapp || '-'}`;
+            document.getElementById('vdStatTotal').textContent = myAll.length;
+            document.getElementById('vdStatFinal').textContent = myDone.length;
+            document.getElementById('vdStatPending').textContent = myPend.length;
+
+            const search = (document.getElementById('vdSearch')?.value || '').toLowerCase().trim();
+            const fMode = document.getElementById('vdFilter')?.value || 'all';
+            const filtered = myAll.filter(a => {
+                if (fMode === 'pending' && a.status === 'completed') return false;
+                if (fMode === 'completed' && a.status !== 'completed') return false;
+                if (search) {
+                    const hay = `${a.applicantName} ${a.mobile} ${a.district} ${a.receiptNo || ''}`.toLowerCase();
+                    return hay.includes(search);
+                }
+                return true;
+            });
+
+            const box = document.getElementById('vendorMyLeadsList');
+            if (!box) return;
+            if (!filtered.length) {
+                box.innerHTML = `<div class="p-8 text-center text-sm text-slate-400">अभी इस सूची में कोई फॉर्म नहीं है — ऊपर "+ नया फॉर्म भरें" पर क्लिक करके पहला आवेदन जोड़ें।</div>`;
+                return;
+            }
+            box.innerHTML = filtered.map(a => {
+                const isDone = a.status === 'completed';
+                const maskedAad = a.aadhaar ? ('XXXX XXXX ' + String(a.aadhaar).slice(-4)) : '-';
+                const timeStr = a.createdAt ? new Date(a.createdAt).toLocaleString('hi-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
+                return `
+                    <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-slate-50">
+                        <div class="space-y-1 min-w-0">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <p class="font-bold text-sm sm:text-base text-slate-900">${escapeHtml(a.applicantName)}</p>
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${isDone ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'}">
+                                    ${isDone ? 'अधिकारी ने फाइनल किया ✓' : 'फाइलिंग बाकी (Pending)'}
+                                </span>
+                            </div>
+                            <p class="text-xs text-slate-600">📱 ${escapeHtml(a.mobile)} · आधार: ${escapeHtml(maskedAad)} · ${escapeHtml(a.district || '-')}</p>
+                            <p class="text-[11px] text-slate-500">
+                                सेक्टर: ${escapeHtml(a.sector || '-')} · ${timeStr}
+                                ${a.receiptNo ? ` · <strong class="text-emerald-700 font-mono">आवेदन नं: ${escapeHtml(a.receiptNo)}</strong>` : ''}
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            ${!isDone ? `<button type="button" onclick="editVendorPendingLead('${escapeAttr(a.id)}')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">✏️ सुधारें</button>` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderAppView() {
+            const homeEl = document.getElementById('sectionHomeAuth');
+            const vdEl = document.getElementById('sectionVendorDash');
+            const formEl = document.getElementById('sectionForm');
+            const deskEl = document.getElementById('sectionDesk');
+            const opTabs = document.getElementById('operatorTopTabs');
+            const sessBar = document.getElementById('sessionUserBar');
+            const backBtn = document.getElementById('btnBackToVendorDash');
+            const vFormNav = document.getElementById('vendorFormNavStrip');
+
+            renderAuthHint();
+            if (!activeSession) {
+                homeEl.classList.remove('hidden');
+                vdEl.classList.add('hidden');
+                formEl.classList.add('hidden');
+                deskEl.classList.add('hidden');
+                opTabs.classList.add('hidden');
+                sessBar.classList.add('hidden');
+                vFormNav.classList.add('hidden');
+                return;
+            }
+
+            homeEl.classList.add('hidden');
+            sessBar.classList.remove('hidden');
+            document.getElementById('sessionRoleBadge').textContent = activeSession.role === 'operator' ? '🛡️ मास्टर ऑपरेटर' : '👤 वेंडर अकाउंट';
+            document.getElementById('sessionUserLabel').textContent = activeSession.role === 'operator'
+                ? 'Master CSC Desk'
+                : `${activeSession.name} (@${activeSession.username})`;
+
+            if (activeSession.role === 'vendor') {
+                opTabs.classList.add('hidden');
+                deskEl.classList.add('hidden');
+                const showForm = vendorScreenMode === 'form';
+                vdEl.classList.toggle('hidden', showForm);
+                formEl.classList.toggle('hidden', !showForm);
+                backBtn.classList.toggle('hidden', !showForm);
+                vFormNav.classList.toggle('hidden', !showForm);
+                if (!showForm) renderVendorDashboard();
+                return;
+            }
+
+            vdEl.classList.add('hidden');
+            backBtn.classList.add('hidden');
+            vFormNav.classList.add('hidden');
+            opTabs.classList.remove('hidden');
+            const isForm = operatorScreenTab === 'form';
+            formEl.classList.toggle('hidden', !isForm);
+            deskEl.classList.toggle('hidden', isForm);
             const btnForm = document.getElementById('tabBtnForm');
             const btnDesk = document.getElementById('tabBtnDesk');
             if (isForm) {
@@ -1349,7 +2029,15 @@
                 btnDesk.className = 'flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg text-sm font-semibold transition-all bg-white text-indigo-900 shadow';
                 btnForm.className = 'flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg text-sm font-semibold transition-all text-indigo-100 hover:bg-indigo-800/70';
                 renderQueue();
+                if (selectedApplicantId) {
+                    renderWorkspace(applicants.find(x => x.id === selectedApplicantId) || null);
+                }
             }
+        }
+
+        window.switchTab = (tab) => {
+            operatorScreenTab = tab === 'form' ? 'form' : 'desk';
+            renderAppView();
         };
 
         window.toggleAadhaarVisibility = () => {
@@ -1419,9 +2107,7 @@
             await applyStatusChange(a, a.status === 'completed' ? 'pending' : 'completed', false);
         };
 
-        window.editSelectedApplicant = () => {
-            const a = applicants.find(x => x.id === selectedApplicantId);
-            if (!a) return;
+        function loadRecordIntoForm(a) {
             editingApplicantId = a.id;
             document.getElementById('editApplicantName').textContent = a.applicantName;
             document.getElementById('editModeBanner').classList.remove('hidden');
@@ -1459,8 +2145,14 @@
             document.getElementById('mobile').value = a.mobile || '';
             document.getElementById('confirmMobile').value = a.mobile || '';
             document.getElementById('optionalMobile').value = a.optionalMobile || '';
+        }
 
-            window.switchTab('form');
+        window.editSelectedApplicant = () => {
+            const a = applicants.find(x => x.id === selectedApplicantId);
+            if (!a) return;
+            loadRecordIntoForm(a);
+            operatorScreenTab = 'form';
+            renderAppView();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         };
 
@@ -1469,6 +2161,12 @@
             document.getElementById('editModeBanner').classList.add('hidden');
             document.getElementById('submitBtnText').textContent = 'डेटा सेव करें (Save Application)';
             resetFormClean();
+            if (activeSession && activeSession.role === 'vendor') {
+                vendorScreenMode = 'dash';
+            } else if (activeSession && activeSession.role === 'operator') {
+                operatorScreenTab = 'desk';
+            }
+            renderAppView();
         };
 
         let modalCallback = null;
