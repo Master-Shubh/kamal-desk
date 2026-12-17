@@ -3,7 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CM Kamal Yojana — आवेदक फॉर्म एवं ऑपरेटर एंट्री डेस्क</title>
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+    <meta name="googlebot" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    <title>CM Kamal Yojana — वेंडर एवं आवेदक पोर्टल</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -157,15 +160,23 @@
 
                     <!-- Vendor Login Panel -->
                     <form id="vendorLoginForm" class="space-y-4">
+                        <input type="text" id="hpLoginRef" name="company_fax" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:fixed;left:-9999px;top:-9999px;opacity:0;pointer-events:none;">
                         <div>
-                            <label for="loginUsername" class="block text-sm font-semibold text-slate-700 mb-1">Username ID <span class="text-red-600">*</span></label>
-                            <input type="text" id="loginUsername" autocomplete="username" placeholder="अपनी Username ID दर्ज करें (उदा. shubh_csc)"
+                            <label for="loginUsername" class="block text-sm font-semibold text-slate-700 mb-1">सरल Login ID <span class="text-red-600">*</span></label>
+                            <input type="text" id="loginUsername" autocomplete="username" placeholder="अपनी Login ID लिखें (उदा. ram01)"
                                 class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
                         </div>
                         <div>
                             <label for="loginPassword" class="block text-sm font-semibold text-slate-700 mb-1">पासवर्ड (Password) <span class="text-red-600">*</span></label>
                             <input type="password" id="loginPassword" autocomplete="current-password" placeholder="अपना पासवर्ड दर्ज करें"
                                 class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-wrap items-center gap-2.5">
+                            <canvas id="loginCaptchaCanvas" width="110" height="36" class="rounded-lg border border-slate-300 bg-white shrink-0"></canvas>
+                            <button type="button" onclick="refreshAuthCaptcha('login')" title="नया कोड"
+                                class="px-2.5 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold">↻</button>
+                            <input type="tel" id="loginCaptchaInput" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="जवाब लिखें"
+                                class="flex-1 min-w-[110px] rounded-lg border border-slate-300 px-3 py-2 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500">
                         </div>
                         <p id="loginAuthErr" class="hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2"></p>
                         <button type="submit"
@@ -176,6 +187,7 @@
 
                     <!-- Vendor 4-Field Signup Panel -->
                     <form id="vendorSignupForm" class="hidden space-y-3.5">
+                        <input type="text" id="hpSignupWeb" name="website_url" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:fixed;left:-9999px;top:-9999px;opacity:0;pointer-events:none;">
                         <div>
                             <label for="regWhatsapp" class="block text-sm font-semibold text-slate-700 mb-1">1. WhatsApp नंबर (10 अंक) <span class="text-red-600">*</span></label>
                             <input type="tel" id="regWhatsapp" inputmode="numeric" maxlength="10" placeholder="10 अंकों का WhatsApp नंबर"
@@ -187,14 +199,21 @@
                                 class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
                         </div>
                         <div>
-                            <label for="regUsername" class="block text-sm font-semibold text-slate-700 mb-1">3. Username ID बनाएँ <span class="text-red-600">*</span></label>
-                            <input type="text" id="regUsername" placeholder="सिर्फ अक्षर/अंक/_ (उदा. rajesh_01)"
+                            <label for="regUsername" class="block text-sm font-semibold text-slate-700 mb-1">3. सरल Login ID बनाएँ <span class="text-red-600">*</span></label>
+                            <input type="text" id="regUsername" placeholder="आसान नाम/नंबर चुनें (उदा. ram01 या sita.csc)"
                                 class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
                         </div>
                         <div>
                             <label for="regPassword" class="block text-sm font-semibold text-slate-700 mb-1">4. पासवर्ड बनाएँ (Password) <span class="text-red-600">*</span></label>
                             <input type="password" id="regPassword" placeholder="कम से कम 6 अक्षर/अंक का पासवर्ड"
                                 class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-wrap items-center gap-2.5">
+                            <canvas id="signupCaptchaCanvas" width="110" height="36" class="rounded-lg border border-slate-300 bg-white shrink-0"></canvas>
+                            <button type="button" onclick="refreshAuthCaptcha('signup')" title="नया कोड"
+                                class="px-2.5 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold">↻</button>
+                            <input type="tel" id="signupCaptchaInput" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="जवाब लिखें"
+                                class="flex-1 min-w-[110px] rounded-lg border border-slate-300 px-3 py-2 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500">
                         </div>
                         <p id="signupAuthErr" class="hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2"></p>
                         <button type="submit"
@@ -915,6 +934,67 @@
         const LS_VENDORS_KEY = 'cmk_vendors_v1';
         const LS_SESSION_KEY = 'cmk_portal_session_v1';
         const LS_OP_META_KEY = 'cmk_operator_meta_v1';
+        const LS_AUTH_RL_KEY = 'cmk_auth_rl_v1';
+        const PAGE_BOOT_TS = Date.now();
+        const authCaptchaAnswers = { login: 0, signup: 0 };
+
+        function drawCaptchaChallenge(kind) {
+            const a = 2 + Math.floor(Math.random() * 8);
+            const b = 1 + Math.floor(Math.random() * 9);
+            authCaptchaAnswers[kind] = a + b;
+            const cvs = document.getElementById(kind === 'signup' ? 'signupCaptchaCanvas' : 'loginCaptchaCanvas');
+            if (!cvs || !cvs.getContext) return;
+            const ctx = cvs.getContext('2d');
+            ctx.clearRect(0, 0, cvs.width, cvs.height);
+            ctx.fillStyle = '#f8fafc';
+            ctx.fillRect(0, 0, cvs.width, cvs.height);
+            for (let i = 0; i < 4; i++) {
+                ctx.strokeStyle = i % 2 === 0 ? '#cbd5e1' : '#e2e8f0';
+                ctx.beginPath();
+                ctx.moveTo(Math.random() * cvs.width, Math.random() * cvs.height);
+                ctx.lineTo(Math.random() * cvs.width, Math.random() * cvs.height);
+                ctx.stroke();
+            }
+            ctx.font = 'bold 17px monospace';
+            ctx.fillStyle = '#1e1b4b';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(a + ' + ' + b + ' = ?', 10, cvs.height / 2 + (Math.random() * 4 - 2));
+        }
+
+        window.refreshAuthCaptcha = (kind) => {
+            drawCaptchaChallenge(kind === 'signup' ? 'signup' : 'login');
+            const inp = document.getElementById(kind === 'signup' ? 'signupCaptchaInput' : 'loginCaptchaInput');
+            if (inp) inp.value = '';
+        };
+
+        function detectBotSignals(kind) {
+            if (typeof navigator !== 'undefined' && navigator.webdriver === true) return 'AUTOMATION_WEBDRIVER';
+            if (window.__nightmare || window._phantom || window.callPhantom || window.__playwright__binding__ || window.__pwInitScripts || window.domAutomation || window.domAutomationController) {
+                return 'AUTOMATION_GLOBAL';
+            }
+            const hp = document.getElementById(kind === 'signup' ? 'hpSignupWeb' : 'hpLoginRef');
+            if (hp && hp.value && hp.value.trim().length > 0) return 'HONEYPOT_TRIGGERED';
+            if (Date.now() - PAGE_BOOT_TS < 700) return 'TOO_FAST_BOT';
+            return '';
+        }
+
+        function checkAuthCooldown() {
+            const rl = loadJsonLS(LS_AUTH_RL_KEY, { fails: 0, until: 0 });
+            const rem = Math.ceil(((rl && rl.until ? rl.until : 0) - Date.now()) / 1000);
+            if (rem > 0) return 'अधिक असफल प्रयासों के कारण सुरक्षा लॉक — कृपया ' + rem + ' सेकंड बाद पुनः प्रयास करें।';
+            return '';
+        }
+
+        function recordAuthFailure() {
+            const rl = loadJsonLS(LS_AUTH_RL_KEY, { fails: 0, until: 0 });
+            const fails = (rl.fails || 0) + 1;
+            const lockSec = fails >= 5 ? Math.min(300, 60 * Math.pow(2, fails - 5)) : 0;
+            saveJsonLS(LS_AUTH_RL_KEY, { fails, until: lockSec ? (Date.now() + lockSec * 1000) : 0 });
+        }
+
+        function resetAuthFailures() {
+            saveJsonLS(LS_AUTH_RL_KEY, { fails: 0, until: 0 });
+        }
 
         const OPERATOR_AUTH_EMAIL = 'operator@admin.cmkamal.local';
         const VENDOR_EMAIL_DOMAIN = '@vendor.cmkamal.local';
@@ -956,6 +1036,15 @@
         }
 
         function installPublicHardening() {
+            try {
+                if (window.top !== window.self) {
+                    window.top.location.href = window.self.location.href;
+                }
+            } catch (eFrame) {
+                if (document.body) document.body.style.display = 'none';
+            }
+            drawCaptchaChallenge('login');
+            drawCaptchaChallenge('signup');
             document.addEventListener('contextmenu', (e) => {
                 if (isOperatorSession()) return;
                 e.preventDefault();
@@ -1927,19 +2016,28 @@
             e.target.value = e.target.value.replace(/\D/g, '').slice(0, 10);
         });
         document.getElementById('regUsername').addEventListener('input', (e) => {
-            e.target.value = e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, '').slice(0, 24);
+            e.target.value = e.target.value.toLowerCase().replace(/\s+/g, '_').replace(/[^a-z0-9._-]/g, '').slice(0, 24);
+        });
+        document.getElementById('loginUsername').addEventListener('input', (e) => {
+            e.target.value = e.target.value.toLowerCase().replace(/\s+/g, '');
         });
 
         document.getElementById('vendorSignupForm').addEventListener('submit', async (e) => {
             e.preventDefault();
+            if (detectBotSignals('signup')) return showAuthError('signupAuthErr', 'स्वचालित बॉट/AI अनुरोध सुरक्षा कारणों से रोक दिया गया।');
+            const capAns = Number(String(document.getElementById('signupCaptchaInput')?.value || '').trim());
+            if (!authCaptchaAnswers.signup || capAns !== authCaptchaAnswers.signup) {
+                drawCaptchaChallenge('signup');
+                return showAuthError('signupAuthErr', 'कृपया चित्र में दिया गया आसान जोड़ (Captcha) सही लिखें।');
+            }
             const whatsapp = document.getElementById('regWhatsapp').value.replace(/\D/g, '');
             const name = document.getElementById('regName').value.trim();
             const username = document.getElementById('regUsername').value.trim().toLowerCase();
             const password = document.getElementById('regPassword').value;
             if (!/^[6-9]\d{9}$/.test(whatsapp)) return showAuthError('signupAuthErr', 'कृपया 10 अंकों का सही WhatsApp नंबर दर्ज करें।');
             if (name.length < 2) return showAuthError('signupAuthErr', 'कृपया अपना पूरा नाम लिखें।');
-            if (!/^[a-z0-9_]{3,24}$/.test(username)) return showAuthError('signupAuthErr', 'Username ID में कम से कम 3 अक्षर/अंक (_) होना चाहिए।');
-            if (username === 'operator' || username === 'admin' || username === 'root') return showAuthError('signupAuthErr', 'यह आरक्षित Username ID है — कोई अन्य ID चुनें।');
+            if (!/^[a-z0-9._-]{3,24}$/.test(username)) return showAuthError('signupAuthErr', 'Login ID कम से कम 3 अक्षर/अंक की सरल ID बनाएँ (जैसे ram01)।');
+            if (username === 'operator' || username === 'admin' || username === 'root') return showAuthError('signupAuthErr', 'यह आरक्षित Login ID है — कोई अन्य सरल ID चुनें।');
             if (password.length < 6) return showAuthError('signupAuthErr', 'पासवर्ड कम से कम 6 अक्षर या अंक का बनाएँ।');
 
             try {
@@ -1952,46 +2050,71 @@
                     activeSession = { role: 'vendor', uid: cred.user.uid, username, name, whatsapp };
                     saveJsonLS(LS_SESSION_KEY, activeSession);
                 } else {
-                    if (vendors.some(v => v && v.username === username)) return showAuthError('signupAuthErr', 'यह Username ID पहले से बनी है — लॉगिन करें।');
+                    if (vendors.some(v => v && v.username === username)) return showAuthError('signupAuthErr', 'यह Login ID पहले से बनी है — लॉगिन करें।');
                     const passwordHash = await hashSecret(password);
                     vendors.push({ username, name, whatsapp, passwordHash, createdAt: Date.now() });
                     saveLocalVendors();
                     activeSession = { role: 'vendor', username, name, whatsapp };
                     saveJsonLS(LS_SESSION_KEY, activeSession);
                 }
+                resetAuthFailures();
                 vendorScreenMode = 'dash';
                 e.target.reset();
+                drawCaptchaChallenge('signup');
                 showToast('अकाउंट बन गया! स्वागत है, ' + name, '✅');
                 renderAppView();
             } catch (err) {
+                drawCaptchaChallenge('signup');
                 showAuthError('signupAuthErr', mapFirebaseAuthError(err));
             }
         });
 
         document.getElementById('vendorLoginForm').addEventListener('submit', async (e) => {
             e.preventDefault();
-            const username = document.getElementById('loginUsername').value.trim().toLowerCase();
+            if (detectBotSignals('login')) return showAuthError('loginAuthErr', 'स्वचालित बॉट/AI अनुरोध सुरक्षा कारणों से रोक दिया गया।');
+            const cdErr = checkAuthCooldown();
+            if (cdErr) return showAuthError('loginAuthErr', cdErr);
+            const capAns = Number(String(document.getElementById('loginCaptchaInput')?.value || '').trim());
+            if (!authCaptchaAnswers.login || capAns !== authCaptchaAnswers.login) {
+                drawCaptchaChallenge('login');
+                return showAuthError('loginAuthErr', 'कृपया चित्र में दिया गया आसान जोड़ (Captcha) सही लिखें।');
+            }
+            const username = document.getElementById('loginUsername').value.trim().toLowerCase().replace(/\s+/g, '');
             const password = document.getElementById('loginPassword').value;
-            if (!username || !password) return showAuthError('loginAuthErr', 'Username ID और पासवर्ड दोनों दर्ज करें।');
+            if (!username || !password) return showAuthError('loginAuthErr', 'Login ID और पासवर्ड दोनों दर्ज करें।');
             try {
                 if (useFirestore && auth) {
                     await signInWithEmailAndPassword(auth, username + VENDOR_EMAIL_DOMAIN, password);
+                    resetAuthFailures();
                     vendorScreenMode = 'dash';
                     e.target.reset();
+                    drawCaptchaChallenge('login');
                     showToast('सफल लॉगिन ✓', '✅');
                     return;
                 }
                 const v = vendors.find(x => x && x.username === username);
-                if (!v) return showAuthError('loginAuthErr', 'यह Username ID नहीं मिली — पहले "नया अकाउंट" बनाएँ।');
+                if (!v) {
+                    recordAuthFailure();
+                    drawCaptchaChallenge('login');
+                    return showAuthError('loginAuthErr', 'यह Login ID नहीं मिली — पहले "नया अकाउंट" बनाएँ।');
+                }
                 const h = await hashSecret(password);
-                if (h !== v.passwordHash) return showAuthError('loginAuthErr', 'पासवर्ड गलत है, दोबारा जांचें।');
+                if (h !== v.passwordHash) {
+                    recordAuthFailure();
+                    drawCaptchaChallenge('login');
+                    return showAuthError('loginAuthErr', 'पासवर्ड गलत है, दोबारा जांचें।');
+                }
+                resetAuthFailures();
                 activeSession = { role: 'vendor', username: v.username, name: v.name, whatsapp: v.whatsapp };
                 saveJsonLS(LS_SESSION_KEY, activeSession);
                 vendorScreenMode = 'dash';
                 e.target.reset();
+                drawCaptchaChallenge('login');
                 showToast('सफल लॉगिन — स्वागत है, ' + v.name, '✅');
                 renderAppView();
             } catch (err) {
+                recordAuthFailure();
+                drawCaptchaChallenge('login');
                 showAuthError('loginAuthErr', mapFirebaseAuthError(err));
             }
         });
