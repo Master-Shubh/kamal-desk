@@ -1,0 +1,2473 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+    <meta name="googlebot" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    <title>मुख्यमंत्री कर्मशील आत्मनिर्भर महिला लाभ योजना (CM-KAMAL) — सहयोगी पोर्टल</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cmkNavy: '#1b365d',
+                        cmkNavyDark: '#122645',
+                        cmkSaffron: '#c75b12',
+                        cmkGold: '#f5b301',
+                        cmkCream: '#fffbea',
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans Devanagari"', '"Inter"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --cmk-navy: #1b365d;
+            --cmk-navy-dark: #122645;
+            --cmk-saffron: #c75b12;
+            --cmk-gold: #f5b301;
+            --cmk-green: #157347;
+        }
+        html {
+            font-size: 16px;
+        }
+        body {
+            font-family: 'Noto Sans Devanagari', 'Inter', sans-serif;
+            background-color: #f4f6fa;
+            -webkit-tap-highlight-color: transparent;
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #e8edf5; }
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #1b365d; }
+        .step-card {
+            transition: all 0.2s ease;
+            border-color: #d6deeb;
+        }
+        .cmk-step-hdr {
+            background: linear-gradient(135deg, #1b365d 0%, #244678 100%);
+            border-bottom: 3px solid #c75b12;
+            color: #ffffff;
+        }
+        .cmk-step-badge {
+            background: rgba(245, 179, 1, 0.2);
+            color: #fde68a;
+            border: 1px solid rgba(245, 179, 1, 0.45);
+        }
+        .cmk-notice-box {
+            background: #fffbea;
+            border: 1px solid #f5d27a;
+            border-left: 5px solid #c75b12;
+            color: #1b365d;
+        }
+        .copied-row {
+            background-color: #ecfdf5 !important;
+            border-color: #6ee7b7 !important;
+        }
+        .cmk-public-guard {
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        .cmk-public-guard input,
+        .cmk-public-guard textarea,
+        .cmk-public-guard select {
+            -webkit-user-select: text;
+            user-select: text;
+        }
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body id="cmk-intake-marker" class="text-slate-800 min-h-screen flex flex-col overflow-x-hidden">
+
+    <!-- Upstream-Style Government Top Utility Bar -->
+    <div class="bg-[#122645] text-slate-100 text-[11px] sm:text-xs py-1.5 px-3 sm:px-6 border-b border-white/10">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <span class="font-medium tracking-wide">🛡️ CM-KAMAL मास्टर ऑपरेटर एवं CSC एंट्री डेस्क (निजी पैनल)</span>
+            <div class="flex flex-wrap items-center gap-2">
+                <span id="extSyncBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-white/10 text-sky-200 border border-white/20">
+                    <span id="extSyncDot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+                    <span id="extSyncText">Extension Sync Ready</span>
+                </span>
+                <span id="dbStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-white/10 text-white border border-white/20">
+                    <span id="dbStatusDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                    <span id="dbStatusText">कनेक्ट हो रहा है...</span>
+                </span>
+                <button type="button" id="btnCloudSetupOpen" onclick="openCloudSetupModal()"
+                    class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#157347] hover:bg-emerald-600 text-white border border-emerald-400/40 transition">
+                    ☁️ Cloud Sync सेटअप
+                </button>
+                <div id="fontScaleControls" class="inline-flex items-center rounded border border-white/25 overflow-hidden bg-white/5">
+                    <button type="button" data-font="14" onclick="setUiFontScale(14)" title="छोटा अक्षर" class="px-2 py-0.5 hover:bg-white/15 font-semibold">A-</button>
+                    <button type="button" data-font="16" onclick="setUiFontScale(16)" title="सामान्य अक्षर" class="px-2 py-0.5 hover:bg-white/15 bg-white/20 font-semibold border-x border-white/20">A</button>
+                    <button type="button" data-font="18" onclick="setUiFontScale(18)" title="बड़ा अक्षर" class="px-2 py-0.5 hover:bg-white/15 font-semibold">A+</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Official Masthead Header (Ivory Surface + Scheme Crest + Navy/Saffron Typography) -->
+    <header class="bg-white shadow-sm sticky top-0 z-30 border-b-4 border-[#c75b12]">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div class="flex items-center gap-3.5">
+                    <!-- Custom Crisp SVG CM-KAMAL Crest (Zero External Asset Dependency) -->
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#fffbea] border-2 border-[#c75b12] flex items-center justify-center shadow-xs shrink-0">
+                        <svg viewBox="0 0 64 64" class="w-9 h-9 sm:w-10 sm:h-10" aria-hidden="true">
+                            <circle cx="32" cy="32" r="29" fill="none" stroke="#1b365d" stroke-width="2.5" stroke-dasharray="3 2"/>
+                            <path d="M32 14 C27 22, 26 30, 32 38 C38 30, 37 22, 32 14 Z" fill="#c75b12"/>
+                            <path d="M32 38 C23 34, 18 26, 20 18 C25 22, 29 29, 32 38 Z" fill="#e67e22"/>
+                            <path d="M32 38 C41 34, 46 26, 44 18 C39 22, 35 29, 32 38 Z" fill="#e67e22"/>
+                            <path d="M16 42 Q32 48 48 42" fill="none" stroke="#157347" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M21 47 Q32 51 43 47" fill="none" stroke="#1b365d" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-base sm:text-xl font-extrabold text-[#1b365d] leading-snug">मुख्यमंत्री कर्मशील आत्मनिर्भर महिला लाभ योजना (CM-KAMAL)</h1>
+                        <p id="headerSubtitleText" class="text-xs sm:text-sm font-bold text-[#c75b12]">सीएम कमल योजना — स्वावलंबन एवं उद्यमशीलता | आवेदन डेटा सहायता एवं ट्रैकिंग डेस्क</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Official Navy Menu & Session Ribbon -->
+        <div class="bg-[#1b365d] text-white">
+            <div class="max-w-7xl mx-auto px-3 sm:px-6">
+                <div class="py-1.5 text-[11px] sm:text-xs text-amber-100/95 flex items-start sm:items-center gap-2">
+                    <span class="px-2 py-0.5 rounded bg-[#c75b12] text-white font-bold shrink-0">महत्वपूर्ण</span>
+                    <span class="leading-snug sm:truncate">यह सहयोगी पोर्टल वेंडरों व आवेदिकाओं के डेटा को पहले से व्यवस्थित करने, जांचने तथा फाइलिंग स्टेटस (Pending / अधिकारी फाइनल) ट्रैक करने हेतु है।</span>
+                </div>
+
+                <!-- Main Tab Switcher (Operator Mode Only) -->
+                <div id="operatorTopTabs" class="hidden pb-2.5 grid grid-cols-2 gap-2">
+                    <button id="tabBtnForm" onclick="switchTab('form')"
+                        class="flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-sm font-bold transition-all bg-white text-[#1b365d] shadow">
+                        <span>📝</span>
+                        <span class="truncate">नया फॉर्म भरें (Admin Form)</span>
+                    </button>
+                    <button id="tabBtnDesk" onclick="switchTab('desk')"
+                        class="flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-sm font-bold transition-all text-white/90 hover:bg-white/10 border border-white/20">
+                        <span>📋</span>
+                        <span class="truncate">ऑपरेटर एंट्री डेस्क</span>
+                        <span id="pendingCountBadge" class="ml-1 px-2 py-0.5 text-xs rounded-full bg-[#c75b12] text-white font-bold">0</span>
+                    </button>
+                </div>
+
+                <!-- Active User / Operator Session Bar -->
+                <div id="sessionUserBar" class="hidden pb-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span id="sessionRoleBadge" class="px-2.5 py-0.5 rounded-full font-bold bg-[#157347] text-white"></span>
+                        <span id="sessionUserLabel" class="font-bold text-white"></span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" id="btnBackToVendorDash" onclick="openVendorDashboard()"
+                            class="hidden px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white font-bold border border-white/25">
+                            ← मेरा डैशबोर्ड
+                        </button>
+                        <button type="button" onclick="logoutSession()"
+                            class="px-3 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold">
+                            🚪 लॉगआउट
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-6">
+
+        <!-- ========================================================= -->
+        <!-- HOME PAGE: VENDOR LOGIN, 4-FIELD SIGNUP & PURPOSE CARD    -->
+        <!-- ========================================================= -->
+        <section id="sectionHomeAuth" class="max-w-5xl mx-auto space-y-5">
+            <div class="cmk-notice-box rounded-xl px-4 py-3 text-xs sm:text-sm font-semibold shadow-xs flex items-start gap-2.5">
+                <span class="text-base leading-none mt-0.5">ℹ️</span>
+                <div>
+                    <span class="font-bold">यह पोर्टल किस लिए है?</span> — <strong>CM-KAMAL (मुख्यमंत्री कर्मशील आत्मनिर्भर महिला लाभ योजना)</strong> के आवेदनों की सभी जानकारी (आधार, EPIC वोटर लिस्ट, पता, व्यवसाय व मोबाइल) त्रुटिरहित पहले से दर्ज करने तथा अधिकारी द्वारा फ़ाइनल स्टेटस व आवेदन संख्या देखने के लिए इस पोर्टल का उपयोग करें।
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                <div class="lg:col-span-5 bg-gradient-to-br from-[#1b365d] via-[#1b365d] to-[#122645] text-white rounded-2xl p-6 shadow-md border-t-4 border-[#c75b12] flex flex-col justify-between space-y-5">
+                    <div class="space-y-3">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#f5b301]/20 text-[#fde68a] border border-[#f5b301]/40">
+                            🏛️ स्वावलंबन एवं उद्यमशीलता सहायता केंद्र
+                        </span>
+                        <h2 class="text-xl sm:text-2xl font-extrabold leading-snug">वेंडर एवं जन-सेवा आवेदन सहायता पोर्टल</h2>
+                        <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                            अपनी सरल Login ID से अकाउंट बनाएँ, लॉगिन करें और सरकारी पोर्टल जैसे सभी 5 चरणों में आवेदन डेटा सुरक्षित जमा करें।
+                        </p>
+                    </div>
+                    <div class="space-y-2 text-xs bg-white/10 rounded-xl p-4 border border-white/15">
+                        <p class="font-bold text-[#fde68a] text-sm">📌 मुख्य लाभ व कार्यप्रणाली:</p>
+                        <p>• <strong>1. आसान खाता:</strong> WhatsApp, नाम, सरल Login ID व पासवर्ड से तुरंत पंजीकरण</p>
+                        <p>• <strong>2. पूरा 5-Step फ़ॉर्म:</strong> सरकारी पोर्टल जैसा ही सटीक डेटा मिलान (Verhoeff आधार जांच सहित)</p>
+                        <p>• <strong>3. लाइव ट्रैकिंग:</strong> कुल फ़ॉर्म, फ़ाइनल (रसीद नं.) व लंबित (Pending) की सीधी रिपोर्ट</p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+                    <div id="authTabsGrid" class="bg-slate-100 p-2 rounded-xl text-xs sm:text-sm font-bold mb-5 border border-slate-200 text-center text-[#1b365d]">
+                        🛡️ मास्टर ऑपरेटर लॉगिन (केवल CSC ऑपरेटर हेतु)
+                    </div>
+
+                    <!-- Master CSC Operator Panel -->
+                    <form id="operatorLoginForm" class="space-y-4">
+                        <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 leading-relaxed">
+                            <strong>🛡️ मास्टर ऑपरेटर डेस्क:</strong> यहाँ से आप सभी वेंडरों की प्रोफ़ाइल-वार लीड्स, फाइलिंग स्टेटस और Chrome Extension सिंक कंट्रोल कर सकते हैं।
+                        </div>
+                        <div id="operatorSetupHint" class="hidden p-3 rounded-xl bg-sky-50 border border-sky-200 text-xs text-sky-900 font-semibold">
+                            पहली बार सेटअप: नीचे पासवर्ड लिखकर "नया ऑपरेटर पासवर्ड सेट करें (1-बार)" दबाएँ। एक बार सेट होने के बाद कोई दूसरा इसे नहीं बदल पाएगा।
+                        </div>
+                        <div>
+                            <label for="operatorPassInput" class="block text-sm font-semibold text-slate-700 mb-1">ऑपरेटर मास्टर पासवर्ड <span class="text-red-600">*</span></label>
+                            <input type="password" id="operatorPassInput" placeholder="कम से कम 6 अक्षर का ऑपरेटर पासवर्ड"
+                                class="w-full rounded-xl border border-slate-300 px-4 py-3 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#1b365d]">
+                        </div>
+                        <p id="operatorAuthErr" class="hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2"></p>
+                        <button type="submit" id="operatorLoginBtn"
+                            class="w-full py-3 rounded-xl bg-[#1b365d] hover:bg-[#122645] text-white font-bold text-sm shadow-sm transition">
+                            ऑपरेटर डेस्क खोलें →
+                        </button>
+                        <button type="button" id="btnOperatorFirstSetup" onclick="registerOperatorFirstTime()"
+                            class="w-full py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-[#1b365d] border border-indigo-200 font-bold text-xs transition">
+                            🆕 पहली बार सेटअप? नया ऑपरेटर पासवर्ड सेट करें (1-बार)
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- VENDOR DASHBOARD (STATS + NEW FORM CTA + MY FORMS LIST)   -->
+        <!-- ========================================================= -->
+        <section id="sectionVendorDash" class="hidden max-w-5xl mx-auto space-y-5">
+            <div class="bg-white rounded-2xl border border-slate-200 border-t-4 border-t-[#1b365d] p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-[#1b365d]">मेरा वेंडर डैशबोर्ड (CM-KAMAL)</h2>
+                    <p id="vdProfileMeta" class="text-xs sm:text-sm text-slate-600 mt-0.5 break-words"></p>
+                </div>
+                <button type="button" onclick="openNewFormForVendor()"
+                    class="w-full sm:w-auto px-5 py-3 rounded-xl bg-[#157347] hover:bg-emerald-700 text-white font-bold text-sm shadow-md shadow-emerald-900/15 transition flex items-center justify-center gap-2 shrink-0">
+                    <span>📝</span>
+                    <span>+ नया फॉर्म भरें (New Form)</span>
+                </button>
+            </div>
+
+            <!-- 3 Vendor Stats Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
+                    <p class="text-xs font-semibold text-slate-500">कुल भरे गए फ़ॉर्म (Total)</p>
+                    <p id="vdStatTotal" class="text-3xl font-bold text-indigo-900 mt-1">0</p>
+                </div>
+                <div class="bg-emerald-50 rounded-2xl border border-emerald-200 p-4 shadow-xs">
+                    <p class="text-xs font-semibold text-emerald-700">अधिकारी ने फ़ाइनल किए (Final ✓)</p>
+                    <p id="vdStatFinal" class="text-3xl font-bold text-emerald-700 mt-1">0</p>
+                </div>
+                <div class="bg-amber-50 rounded-2xl border border-amber-200 p-4 shadow-xs">
+                    <p class="text-xs font-semibold text-amber-800">फाइलिंग के लिए लंबित (Pending)</p>
+                    <p id="vdStatPending" class="text-3xl font-bold text-amber-700 mt-1">0</p>
+                </div>
+            </div>
+
+            <!-- Vendor's Own Submitted Forms -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                <div class="p-4 border-b border-slate-200 bg-slate-50 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                    <h3 class="font-bold text-[#1b365d] text-sm sm:text-base">मेरे भेजे गए आवेदन (My Forms)</h3>
+                    <div class="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2 w-full sm:w-auto">
+                        <input type="text" id="vdSearch" oninput="renderVendorDashboard()" placeholder="नाम / मोबाइल खोजें..."
+                            class="w-full sm:w-44 rounded-lg border border-slate-300 px-3 py-2 sm:py-1.5 text-base sm:text-xs bg-white focus:outline-none focus:ring-2 focus:ring-[#1b365d]">
+                        <select id="vdFilter" onchange="renderVendorDashboard()"
+                            class="w-full sm:w-auto rounded-lg border border-slate-300 px-2.5 py-2 sm:py-1.5 text-sm sm:text-xs font-semibold bg-white">
+                            <option value="all">सभी फ़ॉर्म</option>
+                            <option value="pending">Pending (फाइलिंग बाकी)</option>
+                            <option value="completed">अधिकारी फाइनल ✓</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="vendorMyLeadsList" class="divide-y divide-slate-100"></div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 1: PUBLIC / APPLICANT FORM (Exact Aavedan.aspx Order) -->
+        <!-- ========================================================= -->
+        <section id="sectionForm" class="hidden max-w-3xl mx-auto">
+
+            <!-- Vendor Form Back Strip -->
+            <div id="vendorFormNavStrip" class="hidden mb-4 p-3 rounded-xl bg-indigo-50 border border-indigo-200 flex items-center justify-between gap-3">
+                <div class="text-xs sm:text-sm font-semibold text-indigo-900">
+                    📝 नया आवेदन फॉर्म भरें (सरकारी पोर्टल जैसे सभी 5 चरण)
+                </div>
+                <button type="button" onclick="openVendorDashboard()"
+                    class="px-3 py-1.5 text-xs font-bold rounded-lg bg-white border border-indigo-300 text-indigo-900 hover:bg-indigo-100">
+                    ← डैशबोर्ड पर वापस
+                </button>
+            </div>
+
+            <!-- Edit Mode Banner -->
+            <div id="editModeBanner" class="hidden mb-4 p-3.5 rounded-xl bg-amber-50 border border-amber-300 flex items-center justify-between gap-3">
+                <div class="text-sm text-amber-900">
+                    <span class="font-bold">✏️ एडिट मोड (Edit Mode):</span> आप <span id="editApplicantName" class="font-semibold underline"></span> का रिकॉर्ड अपडेट कर रहे हैं।
+                </div>
+                <button type="button" onclick="cancelEditMode()" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-amber-200 text-amber-900 hover:bg-amber-300">
+                    रद्द करें (Cancel)
+                </button>
+            </div>
+
+            <form id="applicantForm" novalidate class="space-y-5">
+
+                <!-- STEP 1: Aadhaar Details -->
+                <div class="bg-white rounded-2xl shadow-sm border overflow-hidden step-card">
+                    <div class="cmk-step-hdr px-4 sm:px-5 py-3 flex items-center justify-between">
+                        <h2 class="font-bold text-sm sm:text-base">चरण 1 — आधार प्रमाणीकरण / Aadhaar Authentication</h2>
+                        <span class="cmk-step-badge text-xs font-bold px-2.5 py-0.5 rounded-full">Step 1/5</span>
+                    </div>
+                    <div class="p-4 sm:p-5 space-y-4">
+                        <div>
+                            <label for="aadhaar" class="block text-sm font-semibold text-slate-700 mb-1">
+                                आवेदिका का आधार नंबर (12 अंक) / Applicant Aadhaar <span class="text-red-600">*</span>
+                            </label>
+                            <div class="relative">
+                                <input type="password" id="aadhaar" name="aadhaar" inputmode="numeric" maxlength="12" autocomplete="off"
+                                    placeholder="12 अंकों का आधार नंबर दर्ज करें"
+                                    class="w-full rounded-xl border border-slate-300 px-4 py-3 pr-12 text-base tracking-widest focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                                <button type="button" onclick="toggleAadhaarVisibility()" aria-label="Show or Hide Aadhaar"
+                                    class="absolute right-2 top-1/2 -translate-y-1/2 p-2 text-slate-500 hover:text-indigo-700 rounded-lg">
+                                    <span id="aadhaarEyeIcon">👁️</span>
+                                </button>
+                            </div>
+                            <p id="err-aadhaar" class="hidden mt-1.5 text-xs font-medium text-red-600"></p>
+                            <p id="ok-aadhaar" class="hidden mt-1.5 text-xs font-medium text-emerald-600">✓ मान्य 12-अंकीय आधार संख्या (Verhoeff Checksum Valid)</p>
+                        </div>
+
+                        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                            <label class="flex items-start gap-3 cursor-pointer">
+                                <input type="checkbox" id="uidaiConsent" name="uidaiConsent"
+                                    class="mt-1 w-5 h-5 rounded text-indigo-600 focus:ring-indigo-500 border-slate-300 shrink-0">
+                                <span class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                                    मैं स्वेच्छा से UIDAI आधार e-KYC प्रमाणीकरण के लिए अपना आधार नंबर साझा करने की सहमति देती हूँ। <span class="text-red-600 font-bold">*</span>
+                                    <span class="block text-slate-500 text-xs mt-0.5">(I voluntarily consent to UIDAI Aadhaar e-KYC authentication.)</span>
+                                </span>
+                            </label>
+                            <p id="err-uidaiConsent" class="hidden mt-1.5 text-xs font-medium text-red-600">कृपया UIDAI सहमति बॉक्स पर टिक करें।</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 2: Voter ID / EPIC (Including Booth & Serial No for Portal Parity) -->
+                <div class="bg-white rounded-2xl shadow-sm border overflow-hidden step-card">
+                    <div class="cmk-step-hdr px-4 sm:px-5 py-3 flex items-center justify-between">
+                        <h2 class="font-bold text-sm sm:text-base">चरण 2 — वोटर आईडी (EPIC) सत्यापन — ECI</h2>
+                        <span class="cmk-step-badge text-xs font-bold px-2.5 py-0.5 rounded-full">Step 2/5</span>
+                    </div>
+                    <div class="p-4 sm:p-5 space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">
+                                मतदाता पहचान पत्र विकल्प चुनें (Select EPIC Option) <span class="text-red-600">*</span>
+                            </label>
+                            <div class="space-y-2.5">
+                                <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-indigo-50/40 cursor-pointer">
+                                    <input type="radio" name="epicOption" value="EPIC नंबर उपलब्ध है" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500">
+                                    <span class="text-sm font-medium text-slate-800">EPIC नंबर उपलब्ध है <span class="text-xs text-slate-500">(EPIC Number Available)</span></span>
+                                </label>
+                                <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-indigo-50/40 cursor-pointer">
+                                    <input type="radio" name="epicOption" value="फॉर्म-6 का पंजीकरण संख्या उपलब्ध है" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500">
+                                    <span class="text-sm font-medium text-slate-800">फॉर्म-6 का पंजीकरण संख्या उपलब्ध है <span class="text-xs text-slate-500">(Form-6 Reg. No. Available)</span></span>
+                                </label>
+                                <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:bg-indigo-50/40 cursor-pointer">
+                                    <input type="radio" name="epicOption" value="उपरोक्त दोनों उपलब्ध नहीं हैं" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500">
+                                    <span class="text-sm font-medium text-slate-800">उपरोक्त दोनों उपलब्ध नहीं हैं <span class="text-xs text-slate-500">(Neither Available)</span></span>
+                                </label>
+                            </div>
+                            <p id="err-epicOption" class="hidden mt-1.5 text-xs font-medium text-red-600">कृपया वोटर आईडी का एक विकल्प चुनें।</p>
+                        </div>
+
+                        <div id="epicNumberWrapper" class="hidden space-y-4">
+                            <div>
+                                <label for="epicNumber" id="epicNumberLabel" class="block text-sm font-semibold text-slate-700 mb-1">
+                                    EPIC नंबर दर्ज करें <span class="text-red-600">*</span>
+                                </label>
+                                <input type="text" id="epicNumber" name="epicNumber" maxlength="24" placeholder="उदाहरण: ABC1234567"
+                                    class="w-full rounded-xl border border-slate-300 px-4 py-3 text-base uppercase focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <p id="err-epicNumber" class="hidden mt-1.5 text-xs font-medium text-red-600">कृपया मान्य EPIC या फॉर्म-6 संख्या दर्ज करें।</p>
+                            </div>
+
+                            <!-- Live Portal Step-2 Voter List Details (for EPIC Yes) -->
+                            <div id="epicVoterListFields" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                                <div>
+                                    <label for="epicDistrict" class="block text-xs font-semibold text-slate-700 mb-1">
+                                        वोटर लिस्ट जनपद (EPIC District)
+                                    </label>
+                                    <select id="epicDistrict" name="epicDistrict"
+                                        class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                        <option value="">— स्टेप 3 जिले जैसा ही (या चुनें) —</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="epicVidhanSabha" class="block text-xs font-semibold text-slate-700 mb-1">
+                                        विधानसभा क्षेत्र (Vidhan Sabha)
+                                    </label>
+                                    <input type="text" id="epicVidhanSabha" name="epicVidhanSabha" placeholder="उदा. लालगंज या 351"
+                                        class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                </div>
+                                <div>
+                                    <label for="epicBoothNo" class="block text-xs font-semibold text-slate-700 mb-1">
+                                        Part No / बूथ नंबर (1–1500)
+                                    </label>
+                                    <input type="text" id="epicBoothNo" name="epicBoothNo" inputmode="numeric" maxlength="4" placeholder="उदा. 438"
+                                        class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                    <p id="err-epicBoothNo" class="hidden mt-1 text-xs font-medium text-red-600">बूथ नंबर 1 से 1500 के बीच होना चाहिए।</p>
+                                </div>
+                                <div>
+                                    <label for="epicVoterSerialNo" class="block text-xs font-semibold text-slate-700 mb-1">
+                                        Part Serial No / वोटर लिस्ट क्रमांक (1–2500)
+                                    </label>
+                                    <input type="text" id="epicVoterSerialNo" name="epicVoterSerialNo" inputmode="numeric" maxlength="4" placeholder="उदा. 125"
+                                        class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                    <p id="err-epicVoterSerialNo" class="hidden mt-1 text-xs font-medium text-red-600">क्रमांक 1 से 2500 के बीच होना चाहिए।</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 3: Address & Other Details -->
+                <div class="bg-white rounded-2xl shadow-sm border overflow-hidden step-card">
+                    <div class="cmk-step-hdr px-4 sm:px-5 py-3 flex items-center justify-between">
+                        <h2 class="font-bold text-sm sm:text-base">चरण 3 — पता व अन्य विवरण (वर्ग एवं कार्य क्षेत्र)</h2>
+                        <span class="cmk-step-badge text-xs font-bold px-2.5 py-0.5 rounded-full">Step 3/5</span>
+                    </div>
+                    <div class="p-4 sm:p-5 space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">
+                                क्षेत्र (Area Type) <span class="text-red-600">*</span>
+                            </label>
+                            <div class="grid grid-cols-2 gap-3">
+                                <label class="flex items-center justify-center gap-2 p-3 rounded-xl border border-slate-200 hover:bg-indigo-50/40 cursor-pointer">
+                                    <input type="radio" name="areaType" value="ग्रामीण" checked class="w-4 h-4 text-indigo-600">
+                                    <span class="text-sm font-semibold">ग्रामीण (Rural)</span>
+                                </label>
+                                <label class="flex items-center justify-center gap-2 p-3 rounded-xl border border-slate-200 hover:bg-indigo-50/40 cursor-pointer">
+                                    <input type="radio" name="areaType" value="शहरी" class="w-4 h-4 text-indigo-600">
+                                    <span class="text-sm font-semibold">शहरी (Urban)</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="district" class="block text-sm font-semibold text-slate-700 mb-1">
+                                    जनपद (District) <span class="text-red-600">*</span>
+                                </label>
+                                <select id="district" name="district"
+                                    class="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                    <option value="">— जनपद चुनें (Select District) —</option>
+                                </select>
+                                <p id="err-district" class="hidden mt-1.5 text-xs font-medium text-red-600">कृपया जनपद चुनें।</p>
+                            </div>
+                            <div>
+                                <label for="tehsil" class="block text-sm font-semibold text-slate-700 mb-1">
+                                    तहसील (Tehsil) <span class="text-red-600">*</span>
+                                </label>
+                                <input type="text" id="tehsil" name="tehsil" placeholder="तहसील का नाम लिखें"
+                                    class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <p id="err-tehsil" class="hidden mt-1.5 text-xs font-medium text-red-600">कृपया तहसील दर्ज करें।</p>
+                            </div>
+                        </div>
+
+                        <div id="ruralFields" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="block" class="block text-sm font-semibold text-slate-700 mb-1">
+                                    ब्लॉक (Block) <span class="text-red-600">*</span>
+                                </label>
+                                <input type="text" id="block" name="block" placeholder="ब्लॉक का नाम लिखें"
+                                    class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <p id="err-block" class="hidden mt-1.5 text-xs font-medium text-red-600">कृपया ब्लॉक दर्ज करें।</p>
+                            </div>
+                            <div>
+                                <label for="gramPanchayat" class="block text-sm font-semibold text-slate-700 mb-1">
+                                    ग्राम पंचायत / ग्राम (GP / Village) <span class="text-red-600">*</span>
+                                </label>
+                                <input type="text" id="gramPanchayat" name="gramPanchayat" placeholder="ग्राम पंचायत या ग्राम का नाम"
+                                    class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <p id="err-gramPanchayat" class="hidden mt-1.5 text-xs font-medium text-red-600">कृपया ग्राम पंचायत / ग्राम दर्ज करें।</p>
+                            </div>
+                        </div>
+
+                        <div id="urbanFields" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="nagarNikay" class="block text-sm font-semibold text-slate-700 mb-1">
+                                    नगर निकाय (Nagar Nikay) <span class="text-red-600">*</span>
+                                </label>
+                                <input type="text" id="nagarNikay" name="nagarNikay" placeholder="नगर निगम / पालिका / पंचायत का नाम"
+                                    class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <p id="err-nagarNikay" class="hidden mt-1.5 text-xs font-medium text-red-600">कृपया नगर निकाय दर्ज करें।</p>
+                            </div>
+                            <div>
+                                <label for="ward" class="block text-sm font-semibold text-slate-700 mb-1">
+                                    वार्ड (Ward) <span class="text-red-600">*</span>
+                                </label>
+                                <input type="text" id="ward" name="ward" placeholder="वार्ड संख्या या नाम"
+                                    class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <p id="err-ward" class="hidden mt-1.5 text-xs font-medium text-red-600">कृपया वार्ड दर्ज करें।</p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">
+                                वैवाहिक स्थिति (Marital Status) <span class="text-red-600">*</span>
+                            </label>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                                <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 hover:bg-indigo-50/40 cursor-pointer">
+                                    <input type="radio" name="maritalStatus" value="विवाहित" class="w-4 h-4 text-indigo-600">
+                                    <span class="text-sm">विवाहित</span>
+                                </label>
+                                <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 hover:bg-indigo-50/40 cursor-pointer">
+                                    <input type="radio" name="maritalStatus" value="अविवाहित" class="w-4 h-4 text-indigo-600">
+                                    <span class="text-sm">अविवाहित</span>
+                                </label>
+                                <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 hover:bg-indigo-50/40 cursor-pointer">
+                                    <input type="radio" name="maritalStatus" value="तलाकशुदा" class="w-4 h-4 text-indigo-600">
+                                    <span class="text-sm">तलाकशुदा</span>
+                                </label>
+                                <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 hover:bg-indigo-50/40 cursor-pointer">
+                                    <input type="radio" name="maritalStatus" value="विधवा" class="w-4 h-4 text-indigo-600">
+                                    <span class="text-sm">विधवा</span>
+                                </label>
+                            </div>
+                            <p id="err-maritalStatus" class="hidden mt-1.5 text-xs font-medium text-red-600">कृपया वैवाहिक स्थिति चुनें।</p>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">
+                                वर्ग (Category) <span class="text-red-600">*</span>
+                            </label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 hover:bg-indigo-50/40 cursor-pointer">
+                                    <input type="radio" name="category" value="सामान्य वर्ग" class="w-4 h-4 text-indigo-600">
+                                    <span class="text-sm">सामान्य वर्ग (General)</span>
+                                </label>
+                                <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 hover:bg-indigo-50/40 cursor-pointer">
+                                    <input type="radio" name="category" value="अन्य पिछड़ा वर्ग" class="w-4 h-4 text-indigo-600">
+                                    <span class="text-sm">अन्य पिछड़ा वर्ग (OBC)</span>
+                                </label>
+                                <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 hover:bg-indigo-50/40 cursor-pointer">
+                                    <input type="radio" name="category" value="अनुसूचित जाति" class="w-4 h-4 text-indigo-600">
+                                    <span class="text-sm">अनुसूचित जाति (SC)</span>
+                                </label>
+                                <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 hover:bg-indigo-50/40 cursor-pointer">
+                                    <input type="radio" name="category" value="अनुसूचित जनजाति" class="w-4 h-4 text-indigo-600">
+                                    <span class="text-sm">अनुसूचित जनजाति (ST)</span>
+                                </label>
+                                <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 hover:bg-indigo-50/40 cursor-pointer sm:col-span-2">
+                                    <input type="radio" name="category" value="आर्थिक रूप से कमजोर वर्ग (E.W.S.)" class="w-4 h-4 text-indigo-600">
+                                    <span class="text-sm">आर्थिक रूप से कमजोर वर्ग (E.W.S.)</span>
+                                </label>
+                            </div>
+                            <p id="err-category" class="hidden mt-1.5 text-xs font-medium text-red-600">कृपया वर्ग चुनें।</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="sector" class="block text-sm font-semibold text-slate-700 mb-1">
+                                    सेक्टर (Work Sector — लाइव पोर्टल सूची) <span class="text-red-600">*</span>
+                                </label>
+                                <select id="sector" name="sector"
+                                    class="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                    <option value="">— सेक्टर चुनें (Select Sector) —</option>
+                                </select>
+                                <p id="err-sector" class="hidden mt-1.5 text-xs font-medium text-red-600">कृपया सेक्टर चुनें।</p>
+                            </div>
+                            <div>
+                                <label for="occupation" class="block text-sm font-semibold text-slate-700 mb-1">
+                                    व्यवसाय (Occupation) <span class="text-red-600">*</span>
+                                </label>
+                                <input type="text" id="occupation" name="occupation" placeholder="उदाहरण: लेडीज़ टेलरिंग, डेयरी, किराना दुकान"
+                                    class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <p id="err-occupation" class="hidden mt-1.5 text-xs font-medium text-red-600">कृपया व्यवसाय दर्ज करें।</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 4: Self-Declaration (8 Mandatory Checkboxes) -->
+                <div class="bg-white rounded-2xl shadow-sm border overflow-hidden step-card">
+                    <div class="cmk-step-hdr px-4 sm:px-5 py-3 flex items-center justify-between">
+                        <h2 class="font-bold text-sm sm:text-base">चरण 4 — स्व-घोषणा (8 Mandatory Declarations)</h2>
+                        <span class="cmk-step-badge text-xs font-bold px-2.5 py-0.5 rounded-full">Step 4/5</span>
+                    </div>
+                    <div class="p-4 sm:p-5 space-y-3">
+                        <p class="text-xs text-slate-500 mb-2">आवेदन के लिए नीचे दी गई सभी 8 घोषणाओं पर टिक करना अनिवार्य है:</p>
+                        <div id="declarationsContainer" class="space-y-2.5"></div>
+                        <p id="err-declarations" class="hidden mt-2 text-xs font-semibold text-red-600 bg-red-50 p-2.5 rounded-lg border border-red-200">
+                            कृपया सभी 8 स्व-घोषणा बॉक्स पर टिक करें। (All 8 declaration checkboxes are mandatory.)
+                        </p>
+                    </div>
+                </div>
+
+                <!-- STEP 5: Name & Mobile Number -->
+                <div class="bg-white rounded-2xl shadow-sm border overflow-hidden step-card">
+                    <div class="cmk-step-hdr px-4 sm:px-5 py-3 flex items-center justify-between">
+                        <h2 class="font-bold text-sm sm:text-base">चरण 5 — आवेदक का नाम एवं मोबाइल नंबर सत्यापन</h2>
+                        <span class="cmk-step-badge text-xs font-bold px-2.5 py-0.5 rounded-full">Step 5/5</span>
+                    </div>
+                    <div class="p-4 sm:p-5 space-y-4">
+                        <div>
+                            <label for="applicantName" class="block text-sm font-semibold text-slate-700 mb-1">
+                                आवेदिका का नाम (आधार कार्ड के अनुसार — हिंदी/अंग्रेजी) <span class="text-red-600">*</span>
+                            </label>
+                            <input type="text" id="applicantName" name="applicantName" placeholder="आधार कार्ड में लिखा हुआ पूरा नाम"
+                                class="w-full rounded-xl border border-slate-300 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <p id="err-applicantName" class="hidden mt-1.5 text-xs font-medium text-red-600">कृपया आधार के अनुसार नाम दर्ज करें।</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="mobile" class="block text-sm font-semibold text-slate-700 mb-1">
+                                    आधार में रजिस्टर्ड मोबाइल नंबर (10 अंक) <span class="text-red-600">*</span>
+                                </label>
+                                <input type="tel" id="mobile" name="mobile" inputmode="numeric" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर"
+                                    class="w-full rounded-xl border border-slate-300 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <p id="err-mobile" class="hidden mt-1.5 text-xs font-medium text-red-600">कृपया 10 अंकों का मान्य मोबाइल नंबर दर्ज करें।</p>
+                            </div>
+                            <div>
+                                <label for="confirmMobile" class="block text-sm font-semibold text-slate-700 mb-1">
+                                    मोबाइल नंबर पुनः दर्ज करें (Confirm) <span class="text-red-600">*</span>
+                                </label>
+                                <input type="tel" id="confirmMobile" name="confirmMobile" inputmode="numeric" maxlength="10" placeholder="मोबाइल नंबर दोबारा लिखें"
+                                    class="w-full rounded-xl border border-slate-300 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <p id="err-confirmMobile" class="hidden mt-1.5 text-xs font-medium text-red-600">दोनों मोबाइल नंबर मेल नहीं खा रहे हैं।</p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="optionalMobile" class="block text-sm font-semibold text-slate-700 mb-1">
+                                वैकल्पिक अन्य मोबाइल नंबर (Optional Mobile — यदि हो)
+                            </label>
+                            <input type="tel" id="optionalMobile" name="optionalMobile" inputmode="numeric" maxlength="10" placeholder="वैकल्पिक 10 अंकों का नंबर (अनिवार्य नहीं)"
+                                class="w-full rounded-xl border border-slate-300 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <p id="err-optionalMobile" class="hidden mt-1.5 text-xs font-medium text-red-600">यदि दर्ज करें तो 10 अंकों का मान्य नंबर लिखें।</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submit Action Bar -->
+                <div class="flex flex-col sm:flex-row items-center justify-end gap-3 pt-2 pb-8">
+                    <button type="button" onclick="confirmFormReset()"
+                        class="w-full sm:w-auto px-5 py-3 rounded-xl border border-slate-300 text-slate-600 font-semibold text-sm hover:bg-slate-100 transition">
+                        फ़ॉर्म साफ़ करें (Clear)
+                    </button>
+                    <button type="submit" id="submitBtn"
+                        class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-[#157347] hover:bg-emerald-700 text-white font-bold text-base shadow-lg shadow-emerald-900/15 transition flex items-center justify-center gap-2">
+                        <span>💾</span>
+                        <span id="submitBtnText">आवेदन डेटा सेव करें (Save Application)</span>
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 2: OPERATOR COPY-PASTE & EXTENSION SYNC DESK          -->
+        <!-- ========================================================= -->
+        <section id="sectionDesk" class="hidden">
+            <!-- Extension & Backup Bar -->
+            <div class="mb-4 bg-white rounded-2xl border border-slate-200 border-l-4 border-l-[#c75b12] p-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 shadow-xs">
+                <div class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                    <strong class="text-[#1b365d]">⚡ CM-KAMAL Extension Link:</strong>
+                    यह पेज खुलते ही आपका डेटा अपनेआप <strong>CM-KAMAL Pro Shield</strong> के साइड पैनल (<strong>"CSC डेस्क"</strong>) में सिंक हो जाता है।
+                </div>
+                <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full lg:w-auto shrink-0">
+                    <button type="button" onclick="pushQueueToExtension(true)"
+                        class="px-3 py-2 sm:py-1.5 rounded-lg bg-[#1b365d] hover:bg-[#122645] text-white text-xs font-bold transition text-center">
+                        ⚡ Sync to Extension
+                    </button>
+                    <button type="button" onclick="copyShareUrlWithCloudConfig()"
+                        class="px-3 py-2 sm:py-1.5 rounded-lg bg-[#c75b12] hover:bg-amber-700 text-white text-xs font-bold transition text-center">
+                        🔗 वेंडर लिंक कॉपी
+                    </button>
+                    <button type="button" onclick="exportQueueJson()"
+                        class="px-3 py-2 sm:py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition text-center">
+                        📤 Copy/Export JSON
+                    </button>
+                    <button type="button" onclick="openImportJsonModal()"
+                        class="px-3 py-2 sm:py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition text-center">
+                        📥 Import JSON
+                    </button>
+                </div>
+            </div>
+
+            <!-- Vendor-wise Lead Summary Profiles -->
+            <div class="mb-4 bg-white rounded-2xl border border-slate-200 p-3.5 shadow-xs">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                    <h2 class="text-xs sm:text-sm font-bold text-[#1b365d]">👥 वेंडर प्रोफ़ाइल अनुसार लीड्स (Vendor Profiles)</h2>
+                    <span id="deskVendorStatsMeta" class="text-xs text-slate-500 font-semibold"></span>
+                </div>
+                <div id="operatorVendorStrip" class="flex gap-2.5 overflow-x-auto pb-1"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5 items-start">
+                <!-- LEFT / TOP QUEUE PANEL -->
+                <aside class="md:col-span-5 lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col max-h-[55vh] md:max-h-[82vh]">
+                    <div class="p-3.5 sm:p-4 border-b border-slate-200 bg-slate-50 space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <h2 class="font-bold text-[#1b365d] text-sm">आवेदकों की सूची</h2>
+                            <button onclick="selectNextPending()"
+                                class="text-xs font-bold px-2.5 py-1.5 rounded-lg bg-[#1b365d] text-white hover:bg-[#122645] transition shrink-0">
+                                Next Pending →
+                            </button>
+                        </div>
+
+                        <input type="text" id="deskSearch" oninput="renderQueue()" placeholder="नाम या मोबाइल नंबर से खोजें..."
+                            class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-base sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#1b365d]">
+
+                        <div class="grid grid-cols-3 gap-1.5 bg-slate-200/70 p-1 rounded-xl text-xs font-semibold">
+                            <button onclick="setDeskFilter('pending')" id="filter-pending" class="py-1.5 rounded-lg bg-white text-[#1b365d] shadow-sm">
+                                Pending (<span id="cntPending">0</span>)
+                            </button>
+                            <button onclick="setDeskFilter('completed')" id="filter-completed" class="py-1.5 rounded-lg text-slate-600 hover:text-slate-900">
+                                पूर्ण (<span id="cntCompleted">0</span>)
+                            </button>
+                            <button onclick="setDeskFilter('all')" id="filter-all" class="py-1.5 rounded-lg text-slate-600 hover:text-slate-900">
+                                सभी (<span id="cntAll">0</span>)
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="queueList" class="divide-y divide-slate-100 overflow-y-auto flex-1"></div>
+                </aside>
+
+                <!-- MAIN COPY-PASTE WORKSPACE -->
+                <div class="md:col-span-7 lg:col-span-8 space-y-4">
+                    <div class="cmk-notice-box rounded-2xl p-3.5 flex items-start gap-3">
+                        <span class="text-xl leading-none mt-0.5">⚠️</span>
+                        <div class="text-xs sm:text-sm leading-relaxed">
+                            <span class="font-bold">सरकारी पोर्टल रिमाइंडर (cmkamal.up.gov.in):</span>
+                            पोर्टल पर पहले <strong>Step 1 (Aadhaar OTP)</strong> और <strong>Step 2 (EPIC)</strong> पूरा सत्यापित करें, उसके बाद ही Step 3 और Step 4 भरें। एक्सटेंशन के <strong>CSC डेस्क (Auto-Fill)</strong> साइड पैनल से भी आप हर फ़ील्ड या पूरा Step 1-Click से भर सकते हैं।
+                        </div>
+                    </div>
+
+                    <div id="deskEmptyState" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 sm:p-10 text-center">
+                        <div class="text-4xl mb-3">📋</div>
+                        <h3 class="text-base font-bold text-[#1b365d]">कोई आवेदक चयनित नहीं है</h3>
+                        <p class="text-sm text-slate-500 mt-1">सूची से किसी आवेदक को चुनें या ऊपर "नया फॉर्म भरें" में नया डेटा सेव करें।</p>
+                    </div>
+
+                    <div id="deskWorkspace" class="hidden space-y-4">
+                        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+                            <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+                                <div class="min-w-0">
+                                    <div class="flex items-center gap-2 flex-wrap">
+                                        <h2 id="wsName" class="text-lg sm:text-xl font-bold text-[#1b365d] break-words"></h2>
+                                        <span id="wsStatusBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold"></span>
+                                    </div>
+                                    <p id="wsMeta" class="text-xs text-slate-500 mt-1 break-words"></p>
+                                    <p id="wsVendorMeta" class="text-xs font-semibold text-[#c75b12] mt-0.5 break-words"></p>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-2 w-full xl:w-auto">
+                                    <input type="text" id="wsReceiptInput" placeholder="आवेदन नं. (CMKAMAL...)"
+                                        class="w-full sm:w-44 px-3 py-2 sm:py-1.5 rounded-xl border border-slate-300 text-base sm:text-xs font-mono focus:outline-none focus:ring-2 focus:ring-[#157347]">
+                                    <button onclick="saveSelectedReceiptAndFinal()"
+                                        class="px-3 py-2 rounded-xl bg-[#157347] hover:bg-emerald-700 text-white text-xs font-bold transition shadow-xs">
+                                        ✅ फाइनल + रसीद सेव
+                                    </button>
+                                    <button onclick="toggleSelectedStatus()" id="wsToggleStatusBtn"
+                                        class="px-3.5 py-2 rounded-xl text-xs font-bold transition shadow-sm">
+                                    </button>
+                                    <button onclick="editSelectedApplicant()"
+                                        class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
+                                        ✏️ Edit
+                                    </button>
+                                    <button onclick="openDeleteModal()"
+                                        class="px-3 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 text-xs font-semibold transition">
+                                        🗑️ डिलीट
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="mt-4 pt-3 border-t border-slate-100">
+                                <div class="flex items-center justify-between text-xs font-semibold text-slate-600 mb-1.5">
+                                    <span>कॉपी प्रगति (Entry Progress)</span>
+                                    <span id="wsProgressText">0 / 0 fields done</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                                    <div id="wsProgressBar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="wsFieldsContainer" class="space-y-4"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Official CM-KAMAL Footer -->
+    <footer class="bg-[#122645] text-slate-200 border-t-4 border-[#c75b12] mt-auto">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] sm:text-xs text-center sm:text-left">
+            <div>
+                <span class="font-bold text-white">मुख्यमंत्री कर्मशील आत्मनिर्भर महिला लाभ योजना (CM-KAMAL)</span> — सहयोगी आवेदन डेटा सहायता एवं ट्रैकिंग पोर्टल
+            </div>
+            <div class="text-slate-300">
+                मोबाइल, टैबलेट एवं डेस्कटॉप अनुकूल • सुरक्षित क्लाउड सिंक
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-xl bg-[#1b365d] border border-[#f5b301]/50 text-white text-sm font-medium shadow-xl flex items-center gap-2 max-w-[92vw]">
+        <span id="toastIcon">✅</span>
+        <span id="toastMsg">Saved!</span>
+    </div>
+
+    <!-- Custom Confirmation Modal -->
+    <div id="confirmModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full max-h-[90vh] overflow-y-auto p-5 shadow-2xl border border-slate-200">
+            <h3 id="modalTitle" class="text-base font-bold text-[#1b365d]">पुष्टि करें</h3>
+            <p id="modalBody" class="text-sm text-slate-600 mt-2 leading-relaxed"></p>
+            <div class="mt-5 flex justify-end gap-2.5">
+                <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold">
+                    नहीं (Cancel)
+                </button>
+                <button id="modalConfirmBtn" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-semibold">
+                    हाँ (Confirm)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cloud Sync (Firebase Config) Modal for GitHub Pages Multi-Device Use -->
+    <div id="cloudSetupModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-5 shadow-2xl border border-slate-200 space-y-3">
+            <h3 class="text-base font-bold text-[#1b365d]">☁️ Multi-Device Cloud Sync (Firebase Firestore Setup)</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+                GitHub Pages पर जब आवेदक अपने फ़ोन से फ़ॉर्म भरे और वह तुरंत आपके CSC PC स्क्रीन पर दिखे — इसके लिए अपना Firebase Web App Config JSON नीचे पेस्ट करें।
+            </p>
+            <textarea id="cloudConfigInput" rows="6" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}'
+                class="w-full rounded-xl border border-slate-300 p-3 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-[#1b365d]"></textarea>
+            <div class="flex flex-wrap justify-between gap-2 pt-2">
+                <button type="button" onclick="clearCloudConfig()" class="px-3 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 text-xs font-semibold">
+                    Local Mode पर लौटें
+                </button>
+                <div class="flex gap-2">
+                    <button type="button" onclick="closeCloudSetupModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">
+                        बंद करें
+                    </button>
+                    <button type="button" onclick="saveCloudConfig()" class="px-4 py-2 rounded-xl bg-[#1b365d] hover:bg-[#122645] text-white text-xs font-bold">
+                        सेव एवं कनेक्ट करें
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Import JSON Modal -->
+    <div id="importJsonModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-5 shadow-2xl border border-slate-200 space-y-3">
+            <h3 class="text-base font-bold text-[#1b365d]">📥 आवेदक Queue JSON इम्पोर्ट करें</h3>
+            <textarea id="importJsonInput" rows="6" placeholder='[{"applicantName":"...","aadhaar":"..."}]'
+                class="w-full rounded-xl border border-slate-300 p-3 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-[#1b365d]"></textarea>
+            <div class="flex justify-end gap-2">
+                <button type="button" onclick="closeImportJsonModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold">रद्द करें</button>
+                <button type="button" onclick="submitImportJson()" class="px-4 py-2 rounded-xl bg-[#157347] text-white text-xs font-bold">इम्पोर्ट करें</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc, query, where, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // EXACT Live Portal Districts (75 Districts matched verbatim to Aavedan.aspx)
+        const UP_DISTRICTS = [
+            "आगरा", "अलीगढ़", "अम्बेडकर नगर", "अमेठी", "अमरोहा",
+            "औरैया", "अयोध्या", "आजमगढ़", "बदायूं", "बागपत",
+            "बलिया", "बलरामपुर", "बाँदा", "बाराबंकी", "बरेली",
+            "बस्ती", "बहराइच", "भदोही", "बिजनौर", "बुलन्दशहर",
+            "चंदौली", "चित्रकूट", "देवरिया", "एटा", "इटावा",
+            "फर्रूखाबाद", "फतेहपुर", "फ़िरोज़ाबाद", "गौतम बुद्ध नगर", "गाजियाबाद",
+            "गाज़ीपुर", "गोंडा", "गोरखपुर", "हमीरपुर", "हापुड़",
+            "हरदोई", "हाथरस", "जालौन", "जौनपुर", "झांसी",
+            "कन्नौज", "कानपुर देहात", "कानपुर नगर", "कासगंज", "कौशाम्बी",
+            "खीरी", "कुशी नगर", "ललितपुर", "लखनऊ", "महाराजगंज",
+            "महोबा", "मैनपुरी", "मथुरा", "मऊ", "मेरठ",
+            "मिर्ज़ापुर", "मुरादाबाद", "मुजफ्फर नगर", "पीलीभीत", "प्रतापगढ़",
+            "प्रयागराज", "रायबरेली", "रामपुर", "सहारनपुर", "सम्भल",
+            "संत कबीर नगर", "शाहजहाँपुर", "शामली", "श्रावस्ती", "सिद्धार्थ नगर",
+            "सीतापुर", "सोनभद्र", "सुल्तानपुर", "उन्नाव", "वाराणसी"
+        ];
+
+        // EXACT Live Portal Sectors (16 Sectors matched verbatim to MainContent_ddlSector)
+        const UP_SECTORS = [
+            "कृषि",
+            "एमएसएमई एवं स्थानीय कारीगरी",
+            "सेवा एवं तकनीकी क्षेत्र",
+            "खाद्य प्रसंस्करण एवं सूखे खाद्य पदार्थ",
+            "स्नैक्स, बेकरी एवं रेडी-टू-ईट",
+            "खाद्य सेवाएँ एवं स्ट्रीट वेंडिंग",
+            "डेयरी एवं ताज़ा खाद्य व्यापार",
+            "कृषि, बागवानी एवं नर्सरी",
+            "पशुपालन, कुक्कुट पालन एवं संबद्ध व्यापार",
+            "सिलाई, वस्त्र एवं परिधान",
+            "हस्तशिल्प, उपहार एवं सजावटी उत्पाद",
+            "सौंदर्य एवं व्यक्तिगत देखभाल",
+            "सफ़ाई, स्वच्छता एवं गृह देखभाल",
+            "कागज़, पैकेजिंग एवं पर्यावरण-अनुकूल उत्पाद",
+            "खुदरा एवं ग्रामीण वितरण",
+            "अन्य"
+        ];
+
+        const DECLARATIONS = [
+            "1. मैं उत्तर प्रदेश की स्थायी निवासी एवं मतदाता सूची में पंजीकृत हूँ। (UP Resident & Voter)",
+            "2. मैं या मेरे परिवार का कोई भी सदस्य आयकर दाता (Income Tax Payer) नहीं है।",
+            "3. मेरे परिवार में कोई भी सदस्य सरकारी/संविदा सेवा में कार्यरत नहीं है। (No Govt Job in Family)",
+            "4. मैं ग्राम पंचायत सदस्य को छोड़कर किसी भी निर्वाचित जनप्रतिनिधि पद पर नहीं हूँ।",
+            "5. मेरे परिवार से केवल मैं ही इस योजना के अंतर्गत आवेदन कर रही हूँ।",
+            "6. आधार और वोटर आईडी में नाम के मामूली अंतर के सत्यापन हेतु मेरी सहमति है।",
+            "7. मेरे द्वारा फॉर्म में भरी गई सभी जानकारियाँ पूर्णतः सत्य एवं सही हैं।",
+            "8. मुझे जानकारी है कि योजना की राशि आधार-सीडेड (NPCI DBT) बैंक खाते में ही प्राप्त होगी।"
+        ];
+
+        const LS_APPLICANTS_KEY = 'cmk_local_applicants_v1';
+        const LS_FB_CFG_KEY = 'cmk_firebase_cfg_v1';
+        const LS_VENDORS_KEY = 'cmk_vendors_v1';
+        const LS_SESSION_KEY = 'cmk_portal_session_v1';
+        const LS_OP_META_KEY = 'cmk_operator_meta_v1';
+        const LS_AUTH_RL_KEY = 'cmk_auth_rl_v1';
+        const PAGE_BOOT_TS = Date.now();
+        const authCaptchaAnswers = { login: 0, signup: 0 };
+
+        function drawCaptchaChallenge(kind) {
+            const a = 2 + Math.floor(Math.random() * 8);
+            const b = 1 + Math.floor(Math.random() * 9);
+            authCaptchaAnswers[kind] = a + b;
+            const cvs = document.getElementById(kind === 'signup' ? 'signupCaptchaCanvas' : 'loginCaptchaCanvas');
+            if (!cvs || !cvs.getContext) return;
+            const ctx = cvs.getContext('2d');
+            ctx.clearRect(0, 0, cvs.width, cvs.height);
+            ctx.fillStyle = '#f8fafc';
+            ctx.fillRect(0, 0, cvs.width, cvs.height);
+            for (let i = 0; i < 4; i++) {
+                ctx.strokeStyle = i % 2 === 0 ? '#cbd5e1' : '#e2e8f0';
+                ctx.beginPath();
+                ctx.moveTo(Math.random() * cvs.width, Math.random() * cvs.height);
+                ctx.lineTo(Math.random() * cvs.width, Math.random() * cvs.height);
+                ctx.stroke();
+            }
+            ctx.font = 'bold 17px monospace';
+            ctx.fillStyle = '#1e1b4b';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(a + ' + ' + b + ' = ?', 10, cvs.height / 2 + (Math.random() * 4 - 2));
+        }
+
+        window.refreshAuthCaptcha = (kind) => {
+            drawCaptchaChallenge(kind === 'signup' ? 'signup' : 'login');
+            const inp = document.getElementById(kind === 'signup' ? 'signupCaptchaInput' : 'loginCaptchaInput');
+            if (inp) inp.value = '';
+        };
+
+        function detectBotSignals(kind) {
+            if (typeof navigator !== 'undefined' && navigator.webdriver === true) return 'AUTOMATION_WEBDRIVER';
+            if (window.__nightmare || window._phantom || window.callPhantom || window.__playwright__binding__ || window.__pwInitScripts || window.domAutomation || window.domAutomationController) {
+                return 'AUTOMATION_GLOBAL';
+            }
+            const hp = document.getElementById(kind === 'signup' ? 'hpSignupWeb' : 'hpLoginRef');
+            if (hp && hp.value && hp.value.trim().length > 0) return 'HONEYPOT_TRIGGERED';
+            if (Date.now() - PAGE_BOOT_TS < 700) return 'TOO_FAST_BOT';
+            return '';
+        }
+
+        function checkAuthCooldown() {
+            const rl = loadJsonLS(LS_AUTH_RL_KEY, { fails: 0, until: 0 });
+            const rem = Math.ceil(((rl && rl.until ? rl.until : 0) - Date.now()) / 1000);
+            if (rem > 0) return 'अधिक असफल प्रयासों के कारण सुरक्षा लॉक — कृपया ' + rem + ' सेकंड बाद पुनः प्रयास करें।';
+            return '';
+        }
+
+        function recordAuthFailure() {
+            const rl = loadJsonLS(LS_AUTH_RL_KEY, { fails: 0, until: 0 });
+            const fails = (rl.fails || 0) + 1;
+            const lockSec = fails >= 5 ? Math.min(300, 60 * Math.pow(2, fails - 5)) : 0;
+            saveJsonLS(LS_AUTH_RL_KEY, { fails, until: lockSec ? (Date.now() + lockSec * 1000) : 0 });
+        }
+
+        function resetAuthFailures() {
+            saveJsonLS(LS_AUTH_RL_KEY, { fails: 0, until: 0 });
+        }
+
+        const OPERATOR_AUTH_EMAIL = 'operator@admin.cmkamal.local';
+        const VENDOR_EMAIL_DOMAIN = '@vendor.cmkamal.local';
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let useFirestore = false;
+        let unsubVendors = null;
+        let unsubApplicants = null;
+        let pendingVendorProfile = null;
+        let applicants = [];
+        let vendors = [];
+        let operatorMeta = null;
+        let activeSession = null;
+        let vendorScreenMode = 'dash'; // 'dash' | 'form'
+        let operatorScreenTab = 'desk'; // 'desk' | 'form'
+        let selectedVendorFilter = ''; // '' = all, '__direct__' = no vendor, else vendorUsername
+        let deskFilter = 'pending';
+        let selectedApplicantId = null;
+        let editingApplicantId = null;
+        let extBridgeDetected = false;
+        const copiedTrack = {};
+        const unmaskedAadhaar = {};
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'cm-kamal-assistant';
+
+        function isAdminRoute() {
+            return true;
+        }
+
+        function isOperatorSession() {
+            return !!(activeSession && activeSession.role === 'operator');
+        }
+
+        function detachFirestoreListeners() {
+            if (typeof unsubVendors === 'function') { try { unsubVendors(); } catch (e) {} unsubVendors = null; }
+            if (typeof unsubApplicants === 'function') { try { unsubApplicants(); } catch (e) {} unsubApplicants = null; }
+        }
+
+        function installPublicHardening() {
+            try {
+                if (window.top !== window.self) {
+                    window.top.location.href = window.self.location.href;
+                }
+            } catch (eFrame) {
+                if (document.body) document.body.style.display = 'none';
+            }
+            drawCaptchaChallenge('login');
+            drawCaptchaChallenge('signup');
+            document.addEventListener('contextmenu', (e) => {
+                if (isOperatorSession()) return;
+                e.preventDefault();
+                showToast('सुरक्षा कारणों से Right-Click बंद है।', '🔒');
+            });
+            document.addEventListener('dragstart', (e) => {
+                if (isOperatorSession()) return;
+                const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
+                if (tag !== 'INPUT' && tag !== 'TEXTAREA') e.preventDefault();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (isOperatorSession()) return;
+                const k = String(e.key || '').toUpperCase();
+                const modCtrlOrMeta = e.ctrlKey || e.metaKey;
+                const isF12 = k === 'F12' || e.keyCode === 123;
+                const isInspectCombo = (e.ctrlKey && e.shiftKey && (k === 'I' || k === 'J' || k === 'C')) ||
+                    (e.metaKey && e.altKey && (k === 'I' || k === 'J' || k === 'C'));
+                const isSourceOrSave = modCtrlOrMeta && (k === 'U' || k === 'S');
+                if (isF12 || isInspectCombo || isSourceOrSave) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    showToast('सुरक्षा कारणों से Inspect / Source शॉर्टकट बंद हैं।', '🔒');
+                    return false;
+                }
+            }, true);
+        }
+
+        function applyPublicProtectionState() {
+            if (document.body) {
+                document.body.classList.remove('cmk-public-guard');
+            }
+            const extBadge = document.getElementById('extSyncBadge');
+            const cloudBtn = document.getElementById('btnCloudSetupOpen');
+            if (extBadge) extBadge.classList.remove('hidden');
+            if (cloudBtn) cloudBtn.classList.remove('hidden');
+        }
+
+        function loadJsonLS(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : fallback;
+            } catch (e) { return fallback; }
+        }
+
+        function saveJsonLS(key, val) {
+            try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+        }
+
+        function loadLocalApplicants() {
+            const parsed = loadJsonLS(LS_APPLICANTS_KEY, []);
+            return Array.isArray(parsed) ? parsed : [];
+        }
+
+        function saveLocalApplicants() {
+            saveJsonLS(LS_APPLICANTS_KEY, applicants);
+        }
+
+        function loadLocalVendors() {
+            const parsed = loadJsonLS(LS_VENDORS_KEY, []);
+            return Array.isArray(parsed) ? parsed : [];
+        }
+
+        function saveLocalVendors() {
+            saveJsonLS(LS_VENDORS_KEY, vendors);
+        }
+
+        async function hashSecret(raw) {
+            const txt = String(raw || '');
+            if (window.crypto && window.crypto.subtle && typeof TextEncoder !== 'undefined') {
+                const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode('cmk_v1:' + txt));
+                return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+            }
+            let h1 = 0x811c9dc5;
+            for (let i = 0; i < txt.length; i++) {
+                h1 ^= txt.charCodeAt(i);
+                h1 = Math.imul(h1, 0x01000193);
+            }
+            return 'fb_' + (h1 >>> 0).toString(16);
+        }
+
+        function publicVendorDirectory() {
+            return vendors.map(v => ({
+                username: v.username,
+                name: v.name,
+                whatsapp: v.whatsapp,
+                createdAt: v.createdAt || 0
+            }));
+        }
+
+        function pushQueueToExtension(showNotify) {
+            if (!activeSession || activeSession.role !== 'operator') {
+                if (showNotify) showToast('एक्सटेंशन में सभी वेंडरों का डेटा भेजने के लिए ऑपरेटर डेस्क में लॉगिन करें।', 'ℹ️');
+                return;
+            }
+            try {
+                window.postMessage({
+                    source: 'CMK_INTAKE_SITE',
+                    type: 'CMK_INTAKE_SYNC',
+                    siteUrl: window.location.href.split('#')[0].split('?')[0],
+                    applicants: applicants,
+                    vendors: publicVendorDirectory()
+                }, window.location.origin && window.location.origin !== 'null' ? window.location.origin : '*');
+                if (showNotify) showToast('एक्सटेंशन के लिए सिंक सिग्नल भेजा गया (' + applicants.length + ' रिकॉर्ड)!', '⚡');
+            } catch (e) {}
+        }
+
+        window.pushQueueToExtension = pushQueueToExtension;
+
+        window.addEventListener('message', (ev) => {
+            if (ev.source !== window || !ev.data || ev.data.source !== 'CMK_EXT_BRIDGE') return;
+            if (ev.data.type === 'CMK_EXT_READY') {
+                extBridgeDetected = true;
+                document.getElementById('extSyncDot').className = 'w-2 h-2 rounded-full bg-emerald-400';
+                document.getElementById('extSyncText').textContent = 'Extension Connected ✓';
+                pushQueueToExtension(false);
+            } else if (ev.data.type === 'CMK_DESK_STATUS_UPDATE' && ev.data.applicantId) {
+                const item = applicants.find(a => a.id === ev.data.applicantId);
+                if (item) {
+                    const nextRec = ev.data.receiptNo !== undefined ? String(ev.data.receiptNo || '').trim() : item.receiptNo;
+                    const changedStatus = ev.data.status && item.status !== ev.data.status;
+                    const changedReceipt = ev.data.receiptNo !== undefined && nextRec !== (item.receiptNo || '');
+                    if (changedStatus || changedReceipt) {
+                        applyStatusChange(item, ev.data.status || item.status, true, nextRec);
+                    }
+                }
+            }
+        });
+
+        function setDbStatus(state, text) {
+            const dot = document.getElementById('dbStatusDot');
+            const label = document.getElementById('dbStatusText');
+            label.textContent = text;
+            dot.className = 'w-2 h-2 rounded-full ' + (
+                state === 'connected' ? 'bg-emerald-400' :
+                state === 'offline' ? 'bg-sky-400' : 'bg-amber-400 animate-pulse'
+            );
+        }
+
+        const DEFAULT_FIREBASE_CONFIG = {
+            apiKey: "AIzaSyBn_QiHCUxA-m3IHbbvCBpCgAazlNoiF3Y",
+            authDomain: "cm-kamal-desk.firebaseapp.com",
+            projectId: "cm-kamal-desk",
+            storageBucket: "cm-kamal-desk.firebasestorage.app",
+            messagingSenderId: "1048003431065",
+            appId: "1:1048003431065:web:13b5c84785a5d045560608"
+        };
+
+        function resolveFirebaseConfig() {
+            if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                return JSON.parse(__firebase_config);
+            }
+            const params = new URLSearchParams(window.location.search);
+            const fbParam = params.get('fb');
+            if (fbParam) {
+                try {
+                    const decoded = JSON.parse(decodeURIComponent(escape(atob(fbParam))));
+                    if (decoded && decoded.apiKey && decoded.projectId) {
+                        localStorage.setItem(LS_FB_CFG_KEY, JSON.stringify(decoded));
+                        return decoded;
+                    }
+                } catch (e) {}
+            }
+            try {
+                const saved = localStorage.getItem(LS_FB_CFG_KEY);
+                if (saved === 'LOCAL_OFF') return null;
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (parsed && parsed.apiKey && parsed.projectId) return parsed;
+                }
+            } catch (e) {}
+            return DEFAULT_FIREBASE_CONFIG;
+        }
+
+        async function initFirebase() {
+            installPublicHardening();
+            applyPublicProtectionState();
+
+            try {
+                const firebaseConfig = resolveFirebaseConfig();
+                if (!firebaseConfig) {
+                    throw new Error('Local persistence mode');
+                }
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+                useFirestore = true;
+                setDbStatus('connected', isAdminRoute() ? 'Cloud Sync Active' : 'सुरक्षित पोर्टल ✓');
+
+                onAuthStateChanged(auth, async (user) => {
+                    detachFirestoreListeners();
+                    currentUser = user || null;
+                    if (!user) {
+                        activeSession = null;
+                        applicants = [];
+                        vendors = [];
+                        saveJsonLS(LS_SESSION_KEY, null);
+                        if (isAdminRoute()) window.switchAuthMode('operator');
+                        renderAppView();
+                        return;
+                    }
+
+                    const mail = String(user.email || '').toLowerCase();
+                    if (mail === OPERATOR_AUTH_EMAIL) {
+                        activeSession = { role: 'operator', uid: user.uid, username: 'operator', name: 'मास्टर ऑपरेटर' };
+                        saveJsonLS(LS_SESSION_KEY, activeSession);
+                        setDbStatus('connected', 'Cloud Sync Active');
+                        subscribeToVendors();
+                        subscribeToApplicants(true);
+                        renderAppView();
+                        return;
+                    }
+
+                    activeSession = null;
+                    applicants = [];
+                    vendors = [];
+                    renderAppView();
+                });
+            } catch (err) {
+                useFirestore = false;
+                applicants = loadLocalApplicants();
+                vendors = loadLocalVendors();
+                operatorMeta = loadJsonLS(LS_OP_META_KEY, null);
+                activeSession = loadJsonLS(LS_SESSION_KEY, null);
+                if (activeSession && activeSession.role === 'operator' && !isAdminRoute()) {
+                    activeSession = null;
+                }
+                setDbStatus('offline', isAdminRoute() ? 'Local Browser Storage ✓' : 'Local Mode ✓');
+                if (isAdminRoute() && !activeSession) window.switchAuthMode('operator');
+                renderAppView();
+            }
+        }
+
+        function subscribeToVendors() {
+            if (!currentUser || !db || !isOperatorSession()) return;
+            const vRef = collection(db, 'artifacts', appId, 'public', 'data', 'vendors');
+            unsubVendors = onSnapshot(vRef, (snapshot) => {
+                vendors = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+                renderAppView();
+                pushQueueToExtension(false);
+            }, (error) => {
+                console.error('Vendors listener error:', error);
+            });
+        }
+
+        function subscribeToApplicants(isOpMode) {
+            if (!currentUser || !db) return;
+            const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'applicants');
+            const targetQuery = isOpMode ? colRef : query(colRef, where('ownerUid', '==', currentUser.uid));
+            unsubApplicants = onSnapshot(targetQuery, (snapshot) => {
+                applicants = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+                applicants.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                renderAppView();
+                if (isOpMode) {
+                    pushQueueToExtension(false);
+                    if (selectedApplicantId) {
+                        const stillExists = applicants.find(a => a.id === selectedApplicantId);
+                        renderWorkspace(stillExists || null);
+                        if (!stillExists) selectedApplicantId = null;
+                    }
+                }
+            }, (error) => {
+                console.error('Firestore listener error:', error);
+                setDbStatus('offline', 'Sync Error');
+            });
+        }
+
+        // VERHOEFF CHECKSUM
+        const verhoeffD = [
+            [0,1,2,3,4,5,6,7,8,9],[1,2,3,4,0,6,7,8,9,5],[2,3,4,0,1,7,8,9,5,6],[3,4,0,1,2,8,9,5,6,7],[4,0,1,2,3,9,5,6,7,8],
+            [5,9,8,7,6,0,4,3,2,1],[6,5,9,8,7,1,0,4,3,2],[7,6,5,9,8,2,1,0,4,3],[8,7,6,5,9,3,2,1,0,4],[9,8,7,6,5,4,3,2,1,0]
+        ];
+        const verhoeffP = [
+            [0,1,2,3,4,5,6,7,8,9],[1,5,7,6,2,8,3,0,9,4],[5,8,0,3,7,9,6,1,4,2],[8,9,1,6,0,4,3,5,2,7],
+            [9,4,5,3,1,2,6,8,7,0],[4,2,8,6,5,7,3,9,0,1],[2,7,9,3,8,0,6,4,1,5],[7,0,4,6,9,1,3,2,5,8]
+        ];
+        function isValidAadhaar(num) {
+            if (!/^[2-9]\d{11}$/.test(num)) return false;
+            let c = 0;
+            const digits = num.split('').reverse().map(Number);
+            for (let i = 0; i < digits.length; i++) c = verhoeffD[c][verhoeffP[i % 8][digits[i]]];
+            return c === 0;
+        }
+
+        function populateStaticUI() {
+            const distSelect = document.getElementById('district');
+            const epicDistSelect = document.getElementById('epicDistrict');
+            UP_DISTRICTS.forEach(d => {
+                [distSelect, epicDistSelect].forEach(sel => {
+                    const opt = document.createElement('option');
+                    opt.value = d;
+                    opt.textContent = d;
+                    sel.appendChild(opt);
+                });
+            });
+
+            const secSelect = document.getElementById('sector');
+            UP_SECTORS.forEach(s => {
+                const opt = document.createElement('option');
+                opt.value = s;
+                opt.textContent = s;
+                secSelect.appendChild(opt);
+            });
+
+            const decContainer = document.getElementById('declarationsContainer');
+            DECLARATIONS.forEach((text, idx) => {
+                const label = document.createElement('label');
+                label.className = 'flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-indigo-50/30 cursor-pointer';
+                const cb = document.createElement('input');
+                cb.type = 'checkbox';
+                cb.name = 'declaration';
+                cb.value = String(idx + 1);
+                cb.className = 'mt-0.5 w-5 h-5 rounded text-indigo-600 focus:ring-indigo-500 border-slate-300 shrink-0';
+                const sp = document.createElement('span');
+                sp.className = 'text-xs sm:text-sm text-slate-700 leading-relaxed';
+                sp.textContent = text;
+                label.appendChild(cb);
+                label.appendChild(sp);
+                decContainer.appendChild(label);
+            });
+
+            document.querySelectorAll('input[name="epicOption"]').forEach(radio => {
+                radio.addEventListener('change', () => {
+                    hideError('epicOption');
+                    const wrapper = document.getElementById('epicNumberWrapper');
+                    const voterListFields = document.getElementById('epicVoterListFields');
+                    const label = document.getElementById('epicNumberLabel');
+                    if (radio.value === 'EPIC नंबर उपलब्ध है') {
+                        wrapper.classList.remove('hidden');
+                        voterListFields.classList.remove('hidden');
+                        label.innerHTML = 'EPIC नंबर दर्ज करें (Enter EPIC Number) <span class="text-red-600">*</span>';
+                    } else if (radio.value === 'फॉर्म-6 का पंजीकरण संख्या उपलब्ध है') {
+                        wrapper.classList.remove('hidden');
+                        voterListFields.classList.add('hidden');
+                        label.innerHTML = 'फॉर्म-6 का पंजीकरण संख्या दर्ज करें (Form-6 Reg. No.) <span class="text-red-600">*</span>';
+                    } else {
+                        wrapper.classList.add('hidden');
+                        voterListFields.classList.add('hidden');
+                        document.getElementById('epicNumber').value = '';
+                        hideError('epicNumber');
+                    }
+                });
+            });
+
+            document.querySelectorAll('input[name="areaType"]').forEach(radio => {
+                radio.addEventListener('change', () => {
+                    const isRural = radio.value === 'ग्रामीण';
+                    document.getElementById('ruralFields').classList.toggle('hidden', !isRural);
+                    document.getElementById('urbanFields').classList.toggle('hidden', isRural);
+                });
+            });
+
+            ['aadhaar', 'mobile', 'confirmMobile', 'optionalMobile', 'epicBoothNo', 'epicVoterSerialNo'].forEach(id => {
+                const el = document.getElementById(id);
+                el.addEventListener('input', () => {
+                    el.value = el.value.replace(/\D/g, '');
+                    if (id === 'aadhaar' && el.value.length === 12) validateField('aadhaar');
+                    if (id === 'confirmMobile' && el.value.length === 10) validateField('confirmMobile');
+                });
+                el.addEventListener('blur', () => validateField(id));
+            });
+
+            ['epicNumber', 'district', 'tehsil', 'block', 'gramPanchayat', 'nagarNikay', 'ward', 'sector', 'occupation', 'applicantName'].forEach(id => {
+                const el = document.getElementById(id);
+                el.addEventListener('blur', () => validateField(id));
+                el.addEventListener('change', () => validateField(id));
+            });
+
+            document.getElementById('uidaiConsent').addEventListener('change', () => validateField('uidaiConsent'));
+            document.querySelectorAll('input[name="maritalStatus"]').forEach(r => r.addEventListener('change', () => hideError('maritalStatus')));
+            document.querySelectorAll('input[name="category"]').forEach(r => r.addEventListener('change', () => hideError('category')));
+            document.querySelectorAll('input[name="declaration"]').forEach(c => c.addEventListener('change', () => {
+                const allChecked = Array.from(document.querySelectorAll('input[name="declaration"]')).every(x => x.checked);
+                if (allChecked) hideError('declarations');
+            }));
+        }
+
+        function showError(id, msg) {
+            const el = document.getElementById(`err-${id}`);
+            if (el) {
+                if (msg) el.textContent = msg;
+                el.classList.remove('hidden');
+            }
+            const input = document.getElementById(id);
+            if (input) input.classList.add('border-red-500');
+        }
+
+        function hideError(id) {
+            const el = document.getElementById(`err-${id}`);
+            if (el) el.classList.add('hidden');
+            const input = document.getElementById(id);
+            if (input) input.classList.remove('border-red-500');
+        }
+
+        function validateField(id) {
+            const val = document.getElementById(id)?.value?.trim() || '';
+            if (id === 'aadhaar') {
+                const okEl = document.getElementById('ok-aadhaar');
+                if (val.length !== 12) {
+                    okEl.classList.add('hidden');
+                    showError('aadhaar', 'आधार संख्या ठीक 12 अंकों की होनी चाहिए।');
+                    return false;
+                }
+                if (!isValidAadhaar(val)) {
+                    okEl.classList.add('hidden');
+                    showError('aadhaar', 'अमान्य आधार संख्या (Verhoeff Checksum असफल — कृपया अंक दोबारा जांचें)।');
+                    return false;
+                }
+                hideError('aadhaar');
+                okEl.classList.remove('hidden');
+                return true;
+            }
+            if (id === 'uidaiConsent') {
+                if (!document.getElementById('uidaiConsent').checked) { showError('uidaiConsent'); return false; }
+                hideError('uidaiConsent'); return true;
+            }
+            if (id === 'epicNumber') {
+                const opt = document.querySelector('input[name="epicOption"]:checked')?.value;
+                if (opt && opt !== 'उपरोक्त दोनों उपलब्ध नहीं हैं' && !val) { showError('epicNumber'); return false; }
+                hideError('epicNumber'); return true;
+            }
+            if (id === 'epicBoothNo') {
+                if (val && (Number(val) < 1 || Number(val) > 1500)) { showError('epicBoothNo'); return false; }
+                hideError('epicBoothNo'); return true;
+            }
+            if (id === 'epicVoterSerialNo') {
+                if (val && (Number(val) < 1 || Number(val) > 2500)) { showError('epicVoterSerialNo'); return false; }
+                hideError('epicVoterSerialNo'); return true;
+            }
+            if (id === 'mobile') {
+                if (!/^[6-9]\d{9}$/.test(val)) { showError('mobile'); return false; }
+                hideError('mobile');
+                if (document.getElementById('confirmMobile').value) validateField('confirmMobile');
+                return true;
+            }
+            if (id === 'confirmMobile') {
+                const m = document.getElementById('mobile').value.trim();
+                if (val !== m || !val) { showError('confirmMobile'); return false; }
+                hideError('confirmMobile'); return true;
+            }
+            if (id === 'optionalMobile') {
+                if (val && !/^[6-9]\d{9}$/.test(val)) { showError('optionalMobile'); return false; }
+                hideError('optionalMobile'); return true;
+            }
+            const areaType = document.querySelector('input[name="areaType"]:checked')?.value || 'ग्रामीण';
+            if ((id === 'block' || id === 'gramPanchayat') && areaType !== 'ग्रामीण') { hideError(id); return true; }
+            if ((id === 'nagarNikay' || id === 'ward') && areaType !== 'शहरी') { hideError(id); return true; }
+            if (!val) { showError(id); return false; }
+            hideError(id);
+            return true;
+        }
+
+        function validateAll() {
+            let valid = true;
+            const fields = ['aadhaar', 'uidaiConsent', 'epicNumber', 'epicBoothNo', 'epicVoterSerialNo', 'district', 'tehsil', 'block', 'gramPanchayat', 'nagarNikay', 'ward', 'sector', 'occupation', 'applicantName', 'mobile', 'confirmMobile', 'optionalMobile'];
+            fields.forEach(f => { if (!validateField(f)) valid = false; });
+            if (!document.querySelector('input[name="epicOption"]:checked')) { showError('epicOption'); valid = false; } else hideError('epicOption');
+            if (!document.querySelector('input[name="maritalStatus"]:checked')) { showError('maritalStatus'); valid = false; } else hideError('maritalStatus');
+            if (!document.querySelector('input[name="category"]:checked')) { showError('category'); valid = false; } else hideError('category');
+            const allDec = Array.from(document.querySelectorAll('input[name="declaration"]')).every(c => c.checked);
+            if (!allDec) { showError('declarations'); valid = false; } else hideError('declarations');
+            return valid;
+        }
+
+        document.getElementById('applicantForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!validateAll()) {
+                showToast('कृपया लाल निशान वाले अनिवार्य फ़ील्ड सही से भरें।', '⚠️');
+                const firstErr = document.querySelector('[id^="err-"]:not(.hidden)');
+                if (firstErr) firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+
+            const areaType = document.querySelector('input[name="areaType"]:checked').value;
+            const epicOption = document.querySelector('input[name="epicOption"]:checked').value;
+            const record = {
+                aadhaar: document.getElementById('aadhaar').value.trim(),
+                uidaiConsent: true,
+                epicOption,
+                epicNumber: document.getElementById('epicNumber').value.trim().toUpperCase(),
+                epicDistrict: epicOption === 'EPIC नंबर उपलब्ध है' ? (document.getElementById('epicDistrict').value || document.getElementById('district').value) : '',
+                epicVidhanSabha: epicOption === 'EPIC नंबर उपलब्ध है' ? document.getElementById('epicVidhanSabha').value.trim() : '',
+                epicBoothNo: epicOption === 'EPIC नंबर उपलब्ध है' ? document.getElementById('epicBoothNo').value.trim() : '',
+                epicVoterSerialNo: epicOption === 'EPIC नंबर उपलब्ध है' ? document.getElementById('epicVoterSerialNo').value.trim() : '',
+                areaType,
+                district: document.getElementById('district').value,
+                tehsil: document.getElementById('tehsil').value.trim(),
+                block: areaType === 'ग्रामीण' ? document.getElementById('block').value.trim() : '',
+                gramPanchayat: areaType === 'ग्रामीण' ? document.getElementById('gramPanchayat').value.trim() : '',
+                nagarNikay: areaType === 'शहरी' ? document.getElementById('nagarNikay').value.trim() : '',
+                ward: areaType === 'शहरी' ? document.getElementById('ward').value.trim() : '',
+                maritalStatus: document.querySelector('input[name="maritalStatus"]:checked').value,
+                category: document.querySelector('input[name="category"]:checked').value,
+                sector: document.getElementById('sector').value,
+                occupation: document.getElementById('occupation').value.trim(),
+                declarationsAccepted: true,
+                applicantName: document.getElementById('applicantName').value.trim(),
+                mobile: document.getElementById('mobile').value.trim(),
+                optionalMobile: document.getElementById('optionalMobile').value.trim(),
+                updatedAt: Date.now()
+            };
+
+            if (!editingApplicantId) {
+                if (activeSession && activeSession.role === 'vendor') {
+                    record.vendorUsername = activeSession.username;
+                    record.vendorName = activeSession.name;
+                    record.vendorWhatsapp = activeSession.whatsapp || '';
+                    if (useFirestore && currentUser) record.ownerUid = currentUser.uid;
+                } else {
+                    record.vendorUsername = '__direct__';
+                    record.vendorName = 'मास्टर ऑपरेटर';
+                    record.vendorWhatsapp = '';
+                    if (useFirestore && currentUser) record.ownerUid = currentUser.uid;
+                }
+            } else if (activeSession && activeSession.role === 'vendor') {
+                record.status = 'pending';
+                if (useFirestore && currentUser) record.ownerUid = currentUser.uid;
+            }
+
+            const btn = document.getElementById('submitBtn');
+            btn.disabled = true;
+
+            try {
+                if (editingApplicantId) {
+                    if (useFirestore && currentUser) {
+                        await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'applicants', editingApplicantId), record);
+                    } else {
+                        const idx = applicants.findIndex(a => a.id === editingApplicantId);
+                        if (idx !== -1) applicants[idx] = { ...applicants[idx], ...record };
+                        saveLocalApplicants();
+                    }
+                    showToast('रिकॉर्ड सफलतापूर्वक अपडेट हो गया!', '✅');
+                    editingApplicantId = null;
+                    document.getElementById('editModeBanner').classList.add('hidden');
+                    document.getElementById('submitBtnText').textContent = 'डेटा सेव करें (Save Application)';
+                    resetFormClean();
+                    if (activeSession && activeSession.role === 'vendor') {
+                        vendorScreenMode = 'dash';
+                    } else if (activeSession && activeSession.role === 'operator') {
+                        operatorScreenTab = 'desk';
+                    }
+                    renderAppView();
+                    pushQueueToExtension(false);
+                } else {
+                    record.status = 'pending';
+                    record.receiptNo = '';
+                    record.createdAt = Date.now();
+                    if (useFirestore && currentUser) {
+                        await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'applicants'), record);
+                    } else {
+                        record.id = 'local_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+                        applicants.unshift(record);
+                        saveLocalApplicants();
+                    }
+                    showToast('आवेदन सफलतापूर्वक सेव हो गया! अब ऑपरेटर डेस्क एवं एक्सटेंशन में उपलब्ध है।', '✅');
+                    resetFormClean();
+                    if (activeSession && activeSession.role === 'vendor') {
+                        vendorScreenMode = 'dash';
+                    }
+                    renderAppView();
+                    pushQueueToExtension(false);
+                }
+            } catch (err) {
+                console.error('Save error:', err);
+                showToast('सेव करने में त्रुटि हुई, कृपया पुनः प्रयास करें।', '❌');
+            } finally {
+                btn.disabled = false;
+            }
+        });
+
+        function resetFormClean() {
+            document.getElementById('applicantForm').reset();
+            document.getElementById('epicNumberWrapper').classList.add('hidden');
+            document.getElementById('epicVoterListFields').classList.add('hidden');
+            document.getElementById('ruralFields').classList.remove('hidden');
+            document.getElementById('urbanFields').classList.add('hidden');
+            document.getElementById('ok-aadhaar').classList.add('hidden');
+            document.querySelectorAll('[id^="err-"]').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.border-red-500').forEach(el => el.classList.remove('border-red-500'));
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function getVendorBuckets() {
+            const map = new Map();
+            vendors.forEach(v => {
+                if (!v || !v.username) return;
+                map.set(v.username, {
+                    username: v.username,
+                    name: v.name || v.username,
+                    whatsapp: v.whatsapp || '',
+                    total: 0,
+                    pending: 0,
+                    completed: 0
+                });
+            });
+            applicants.forEach(a => {
+                if (!a) return;
+                const key = a.vendorUsername || '__direct__';
+                if (!map.has(key)) {
+                    map.set(key, {
+                        username: key,
+                        name: key === '__direct__' ? 'सीधा / मास्टर ऑपरेटर' : (a.vendorName || key),
+                        whatsapp: a.vendorWhatsapp || '',
+                        total: 0,
+                        pending: 0,
+                        completed: 0
+                    });
+                }
+                const b = map.get(key);
+                b.total++;
+                if (a.status === 'completed') b.completed++;
+                else b.pending++;
+            });
+            return Array.from(map.values()).sort((x, y) => (y.pending - x.pending) || (y.total - x.total));
+        }
+
+        function renderVendorStrip() {
+            const strip = document.getElementById('operatorVendorStrip');
+            const meta = document.getElementById('deskVendorStatsMeta');
+            if (!strip) return;
+            const buckets = getVendorBuckets();
+            const totalPending = applicants.filter(a => a.status !== 'completed').length;
+            const totalDone = applicants.filter(a => a.status === 'completed').length;
+            if (meta) {
+                meta.textContent = `कुल वेंडर: ${buckets.length} · कुल फ़ॉर्म: ${applicants.length} (बाकी: ${totalPending} · फाइनल: ${totalDone})`;
+            }
+            const allActive = !selectedVendorFilter;
+            const cards = [
+                `<button type="button" onclick="selectVendorFilter('')"
+                    class="shrink-0 text-left px-3.5 py-2.5 rounded-xl border transition ${allActive ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs' : 'bg-slate-50 hover:bg-slate-100 text-slate-800 border-slate-200'}">
+                    <p class="text-xs font-bold">सभी वेंडर (All)</p>
+                    <p class="text-[11px] mt-0.5 ${allActive ? 'text-indigo-100' : 'text-slate-500'}">कुल ${applicants.length} · बाकी ${totalPending} · फाइनल ${totalDone}</p>
+                </button>`
+            ];
+            buckets.forEach(b => {
+                const isSel = selectedVendorFilter === b.username;
+                cards.push(`
+                    <button type="button" onclick="selectVendorFilter('${escapeAttr(b.username)}')"
+                        class="shrink-0 text-left px-3.5 py-2.5 rounded-xl border transition ${isSel ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs' : 'bg-slate-50 hover:bg-slate-100 text-slate-800 border-slate-200'}">
+                        <p class="text-xs font-bold truncate max-w-[170px]">${escapeHtml(b.name)} ${b.username !== '__direct__' ? `<span class="opacity-75">@${escapeHtml(b.username)}</span>` : ''}</p>
+                        <p class="text-[11px] mt-0.5 ${isSel ? 'text-indigo-100' : 'text-slate-500'}">कुल ${b.total} · बाकी ${b.pending} · फाइनल ${b.completed}${b.whatsapp ? ` · 📱 ${escapeHtml(b.whatsapp)}` : ''}</p>
+                    </button>
+                `);
+            });
+            strip.innerHTML = cards.join('');
+        }
+
+        window.selectVendorFilter = (vUser) => {
+            selectedVendorFilter = vUser || '';
+            const matching = applicants.filter(a => !selectedVendorFilter || (a.vendorUsername || '__direct__') === selectedVendorFilter);
+            const firstPend = matching.find(a => a.status !== 'completed') || matching[0] || null;
+            selectedApplicantId = firstPend ? firstPend.id : null;
+            renderQueue();
+            renderWorkspace(firstPend);
+        };
+
+        function renderQueue() {
+            renderVendorStrip();
+            const search = (document.getElementById('deskSearch')?.value || '').toLowerCase().trim();
+            const baseList = applicants.filter(a => !selectedVendorFilter || (a.vendorUsername || '__direct__') === selectedVendorFilter);
+            const pendingCount = baseList.filter(a => a.status !== 'completed').length;
+            const completedCount = baseList.filter(a => a.status === 'completed').length;
+
+            document.getElementById('pendingCountBadge').textContent = applicants.filter(a => a.status !== 'completed').length;
+            document.getElementById('cntPending').textContent = pendingCount;
+            document.getElementById('cntCompleted').textContent = completedCount;
+            document.getElementById('cntAll').textContent = baseList.length;
+
+            const filtered = baseList.filter(a => {
+                if (deskFilter === 'pending' && a.status === 'completed') return false;
+                if (deskFilter === 'completed' && a.status !== 'completed') return false;
+                if (search) {
+                    const hay = `${a.applicantName} ${a.mobile} ${a.district} ${a.vendorName || ''} ${a.vendorUsername || ''}`.toLowerCase();
+                    return hay.includes(search);
+                }
+                return true;
+            });
+
+            const listEl = document.getElementById('queueList');
+            if (filtered.length === 0) {
+                listEl.innerHTML = `<div class="p-8 text-center text-sm text-slate-400">इस फ़िल्टर में कोई रिकॉर्ड नहीं मिला।</div>`;
+                return;
+            }
+
+            listEl.innerHTML = filtered.map(a => {
+                const isSelected = a.id === selectedApplicantId;
+                const isDone = a.status === 'completed';
+                const timeStr = a.createdAt ? new Date(a.createdAt).toLocaleString('hi-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
+                const vLabel = a.vendorName || (a.vendorUsername && a.vendorUsername !== '__direct__' ? '@' + a.vendorUsername : 'सीधा ऑपरेटर');
+                return `
+                    <button type="button" onclick="selectApplicant('${escapeAttr(a.id)}')"
+                        class="w-full text-left p-3.5 transition flex items-start justify-between gap-2 ${isSelected ? 'bg-indigo-50 border-l-4 border-indigo-600' : 'hover:bg-slate-50'}">
+                        <div class="min-w-0">
+                            <p class="font-bold text-sm text-slate-900 truncate">${escapeHtml(a.applicantName)}</p>
+                            <p class="text-xs text-slate-600 mt-0.5">📱 ${escapeHtml(a.mobile)} · ${escapeHtml((a.district || '').split('(')[0].trim())}</p>
+                            <p class="text-[11px] text-indigo-700 font-medium mt-0.5">👤 ${escapeHtml(vLabel)}${a.receiptNo ? ' · 🧾 ' + escapeHtml(a.receiptNo) : ''}</p>
+                            <p class="text-[11px] text-slate-400 mt-0.5">${timeStr}</p>
+                        </div>
+                        <span class="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-bold ${isDone ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'}">
+                            ${isDone ? 'फाइनल ✓' : 'बाकी'}
+                        </span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function getWorkspaceFields(a) {
+            return [
+                {
+                    step: 'चरण 1 — आधार प्रमाणीकरण (Step 1)',
+                    items: [
+                        { key: 'aadhaar', label: 'आधार संख्या (12 अंक)', value: a.aadhaar, type: 'aadhaar' },
+                        { key: 'uidaiConsent', label: 'UIDAI e-KYC सहमति चेकबॉक्स', value: 'टिक करें (Check UIDAI Consent Box) → फिर OTP भेजें', type: 'action' }
+                    ]
+                },
+                {
+                    step: 'चरण 2 — वोटर आईडी / EPIC (Step 2)',
+                    items: [
+                        { key: 'epicOption', label: 'EPIC विकल्प चुनें (Radio)', value: a.epicOption, type: 'action' },
+                        ...(a.epicNumber ? [{ key: 'epicNumber', label: 'EPIC / फॉर्म-6 संख्या', value: a.epicNumber, type: 'copy' }] : []),
+                        ...(a.epicDistrict ? [{ key: 'epicDistrict', label: 'वोटर लिस्ट जनपद', value: a.epicDistrict, type: 'copy' }] : []),
+                        ...(a.epicVidhanSabha ? [{ key: 'epicVidhanSabha', label: 'विधानसभा क्षेत्र', value: a.epicVidhanSabha, type: 'copy' }] : []),
+                        ...(a.epicBoothNo ? [{ key: 'epicBoothNo', label: 'Part No (बूथ नंबर)', value: a.epicBoothNo, type: 'copy' }] : []),
+                        ...(a.epicVoterSerialNo ? [{ key: 'epicVoterSerialNo', label: 'Part Serial No (क्रमांक)', value: a.epicVoterSerialNo, type: 'copy' }] : [])
+                    ]
+                },
+                {
+                    step: 'चरण 3 — पता व अन्य विवरण (Step 3)',
+                    items: [
+                        { key: 'areaType', label: 'क्षेत्र (Area Radio)', value: a.areaType, type: 'action' },
+                        { key: 'district', label: 'जनपद (District Dropdown)', value: a.district, type: 'copy' },
+                        { key: 'tehsil', label: 'तहसील (Tehsil)', value: a.tehsil, type: 'copy' },
+                        ...(a.areaType === 'ग्रामीण' ? [
+                            { key: 'block', label: 'ब्लॉक (Block)', value: a.block, type: 'copy' },
+                            { key: 'gramPanchayat', label: 'ग्राम पंचायत / ग्राम', value: a.gramPanchayat, type: 'copy' }
+                        ] : [
+                            { key: 'nagarNikay', label: 'नगर निकाय (Nagar Nikay)', value: a.nagarNikay, type: 'copy' },
+                            { key: 'ward', label: 'वार्ड (Ward)', value: a.ward, type: 'copy' }
+                        ]),
+                        { key: 'maritalStatus', label: 'वैवाहिक स्थिति (Radio)', value: a.maritalStatus, type: 'action' },
+                        { key: 'category', label: 'वर्ग (Category Radio)', value: a.category, type: 'action' },
+                        { key: 'sector', label: 'सेक्टर (Sector Dropdown)', value: a.sector, type: 'action' },
+                        { key: 'occupation', label: 'व्यवसाय (Occupation)', value: a.occupation, type: 'copy' }
+                    ]
+                },
+                {
+                    step: 'चरण 4 — स्व-घोषणा (Step 4)',
+                    items: [
+                        { key: 'declarations', label: '8 स्व-घोषणा चेकबॉक्स', value: 'आवेदिका द्वारा सभी 8 शर्तें स्वीकृत — पोर्टल पर सभी 8 बॉक्स टिक करें', type: 'action' }
+                    ]
+                },
+                {
+                    step: 'चरण 5 — नाम एवं मोबाइल नंबर (Final Step)',
+                    items: [
+                        { key: 'applicantName', label: 'नाम (आधार कार्ड के अनुसार)', value: a.applicantName, type: 'copy' },
+                        { key: 'mobile', label: 'रजिस्टर्ड मोबाइल नंबर (2 बार भरें)', value: a.mobile, type: 'copy' },
+                        ...(a.optionalMobile ? [{ key: 'optionalMobile', label: 'वैकल्पिक मोबाइल नंबर', value: a.optionalMobile, type: 'copy' }] : [])
+                    ]
+                }
+            ];
+        }
+
+        function renderWorkspace(a) {
+            const emptyEl = document.getElementById('deskEmptyState');
+            const wsEl = document.getElementById('deskWorkspace');
+            if (!a) {
+                emptyEl.classList.remove('hidden');
+                wsEl.classList.add('hidden');
+                return;
+            }
+
+            emptyEl.classList.add('hidden');
+            wsEl.classList.remove('hidden');
+            if (!copiedTrack[a.id]) copiedTrack[a.id] = new Set();
+            const doneSet = copiedTrack[a.id];
+
+            document.getElementById('wsName').textContent = a.applicantName;
+            document.getElementById('wsMeta').textContent = `जनपद: ${a.district} · मोबाइल: ${a.mobile}${a.receiptNo ? ' · रसीद: ' + a.receiptNo : ''}`;
+            const vMeta = document.getElementById('wsVendorMeta');
+            if (vMeta) {
+                const vn = a.vendorName || (a.vendorUsername && a.vendorUsername !== '__direct__' ? '@' + a.vendorUsername : 'मास्टर ऑपरेटर');
+                vMeta.textContent = `👤 वेंडर: ${vn}` + (a.vendorUsername && a.vendorUsername !== '__direct__' ? ` (@${a.vendorUsername})` : '') + (a.vendorWhatsapp ? ` · 📱 WhatsApp: ${a.vendorWhatsapp}` : '');
+            }
+            const rInp = document.getElementById('wsReceiptInput');
+            if (rInp) rInp.value = a.receiptNo || '';
+
+            const isDone = a.status === 'completed';
+            const badge = document.getElementById('wsStatusBadge');
+            badge.textContent = isDone ? 'अधिकारी फाइनल ✓' : 'Pending / बाकी';
+            badge.className = `px-2.5 py-0.5 rounded-full text-xs font-bold ${isDone ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'}`;
+
+            const toggleBtn = document.getElementById('wsToggleStatusBtn');
+            toggleBtn.textContent = isDone ? '↩ Pending में भेजें' : '✅ Mark as Submitted (पूर्ण करें)';
+            toggleBtn.className = `px-3.5 py-2 rounded-xl text-xs font-bold transition shadow-sm ${isDone ? 'bg-amber-100 hover:bg-amber-200 text-amber-900' : 'bg-emerald-600 hover:bg-emerald-700 text-white'}`;
+
+            const groups = getWorkspaceFields(a);
+            let totalItems = 0, doneItems = 0;
+            groups.forEach(g => g.items.forEach(item => { totalItems++; if (doneSet.has(item.key)) doneItems++; }));
+            const pct = totalItems ? Math.round((doneItems / totalItems) * 100) : 0;
+            document.getElementById('wsProgressText').textContent = `${doneItems} / ${totalItems} fields done (${pct}%)`;
+            document.getElementById('wsProgressBar').style.width = `${pct}%`;
+
+            document.getElementById('wsFieldsContainer').innerHTML = groups.map(group => `
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="bg-slate-50 border-b border-slate-200 px-4 py-2.5">
+                        <h3 class="text-xs sm:text-sm font-bold text-indigo-900">${group.step}</h3>
+                    </div>
+                    <div class="divide-y divide-slate-100">
+                        ${group.items.map(item => {
+                            const isChecked = doneSet.has(item.key);
+                            if (item.type === 'aadhaar') {
+                                const isUnmasked = !!unmaskedAadhaar[a.id];
+                                const displayVal = isUnmasked ? item.value.replace(/(\d{4})(\d{4})(\d{4})/, '$1 $2 $3') : 'XXXX XXXX ' + item.value.slice(-4);
+                                return `
+                                    <div class="p-3.5 sm:px-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-l-4 ${isChecked ? 'copied-row border-l-emerald-500' : 'border-l-transparent'}">
+                                        <div class="min-w-0">
+                                            <p class="text-xs font-semibold text-slate-500">${item.label}</p>
+                                            <p class="text-base sm:text-lg font-bold tracking-wider text-slate-900 mt-0.5 font-mono">${displayVal}</p>
+                                        </div>
+                                        <div class="flex items-center gap-2 shrink-0">
+                                            <button type="button" onclick="toggleDeskAadhaar('${escapeAttr(a.id)}')"
+                                                class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">
+                                                ${isUnmasked ? '🙈 छुपाएं' : '👁️ दिखाएं'}
+                                            </button>
+                                            <button type="button" onclick="copyFieldValue('${escapeAttr(a.id)}', '${item.key}', '${escapeAttr(item.value)}')"
+                                                class="px-4 py-2 rounded-xl text-xs font-bold transition shadow-xs ${isChecked ? 'bg-emerald-600 text-white' : 'bg-indigo-600 hover:bg-indigo-700 text-white'}">
+                                                ${isChecked ? 'Copied ✓' : '📋 Copy'}
+                                            </button>
+                                        </div>
+                                    </div>`;
+                            }
+                            if (item.type === 'action') {
+                                return `
+                                    <div class="p-3.5 sm:px-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-l-4 ${isChecked ? 'copied-row border-l-emerald-500' : 'border-l-transparent'}">
+                                        <div class="min-w-0">
+                                            <p class="text-xs font-semibold text-slate-500">${item.label}</p>
+                                            <p class="text-sm sm:text-base font-bold text-indigo-900 mt-0.5">${escapeHtml(item.value)}</p>
+                                        </div>
+                                        <button type="button" onclick="toggleFieldDone('${escapeAttr(a.id)}', '${item.key}')"
+                                            class="shrink-0 px-4 py-2 rounded-xl text-xs font-bold transition ${isChecked ? 'bg-emerald-600 text-white' : 'bg-slate-100 hover:bg-slate-200 text-slate-700'}">
+                                            ${isChecked ? 'Done ✓' : 'Mark Done'}
+                                        </button>
+                                    </div>`;
+                            }
+                            return `
+                                <div class="p-3.5 sm:px-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-l-4 ${isChecked ? 'copied-row border-l-emerald-500' : 'border-l-transparent'}">
+                                    <div class="min-w-0">
+                                        <p class="text-xs font-semibold text-slate-500">${item.label}</p>
+                                        <p class="text-base font-bold text-slate-900 mt-0.5 break-words">${escapeHtml(item.value)}</p>
+                                    </div>
+                                    <button type="button" onclick="copyFieldValue('${escapeAttr(a.id)}', '${item.key}', '${escapeAttr(item.value)}')"
+                                        class="shrink-0 px-4 py-2 rounded-xl text-xs font-bold transition shadow-xs ${isChecked ? 'bg-emerald-600 text-white' : 'bg-indigo-600 hover:bg-indigo-700 text-white'}">
+                                        ${isChecked ? 'Copied ✓' : '📋 Copy'}
+                                    </button>
+                                </div>`;
+                        }).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function applyStatusChange(a, newStatus, silent, receiptNo) {
+            const patch = { status: newStatus, updatedAt: Date.now() };
+            if (receiptNo !== undefined) patch.receiptNo = String(receiptNo || '').trim();
+            try {
+                if (useFirestore && currentUser) {
+                    await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'applicants', a.id), patch);
+                } else {
+                    a.status = newStatus;
+                    if (receiptNo !== undefined) a.receiptNo = patch.receiptNo;
+                    a.updatedAt = patch.updatedAt;
+                    saveLocalApplicants();
+                    renderAppView();
+                    if (selectedApplicantId === a.id) renderWorkspace(a);
+                    pushQueueToExtension(false);
+                }
+                if (!silent) showToast(newStatus === 'completed' ? 'आवेदन अधिकारी फाइनल (Submitted) चिह्नित किया गया!' : 'आवेदन वापस Pending में भेजा गया।', '✅');
+            } catch (err) {
+                if (!silent) showToast('स्टेटस अपडेट करने में त्रुटि हुई।', '❌');
+            }
+        }
+
+        window.saveSelectedReceiptAndFinal = async () => {
+            const a = applicants.find(x => x.id === selectedApplicantId);
+            if (!a) return;
+            const rec = (document.getElementById('wsReceiptInput')?.value || '').trim();
+            await applyStatusChange(a, 'completed', false, rec);
+        };
+
+        window.switchAuthMode = () => {
+            const opForm = document.getElementById('operatorLoginForm');
+            if (opForm) opForm.classList.remove('hidden');
+            const err = document.getElementById('operatorAuthErr');
+            if (err) err.classList.add('hidden');
+            renderAuthHint();
+        };
+
+        window.setUiFontScale = (px) => {
+            const size = [14, 16, 18].includes(Number(px)) ? Number(px) : 16;
+            try {
+                document.documentElement.style.fontSize = size + 'px';
+                localStorage.setItem('cmk_ui_font_px_v1', String(size));
+                document.querySelectorAll('#fontScaleControls button[data-font]').forEach(btn => {
+                    const active = Number(btn.getAttribute('data-font')) === size;
+                    btn.classList.toggle('bg-white/20', active);
+                });
+            } catch (e) {}
+        };
+
+        try {
+            const savedFontPx = Number(localStorage.getItem('cmk_ui_font_px_v1') || 16);
+            if ([14, 16, 18].includes(savedFontPx)) window.setUiFontScale(savedFontPx);
+        } catch (eF) {}
+
+        function renderAuthHint() {
+            const hint = document.getElementById('operatorSetupHint');
+            const btn = document.getElementById('operatorLoginBtn');
+            const setupBtn = document.getElementById('btnOperatorFirstSetup');
+            if (useFirestore) {
+                if (hint) hint.classList.remove('hidden');
+                if (btn) btn.textContent = 'ऑपरेटर डेस्क खोलें →';
+                if (setupBtn) setupBtn.classList.remove('hidden');
+                return;
+            }
+            const hasOpPass = !!(operatorMeta && operatorMeta.passwordHash);
+            if (hint) hint.classList.toggle('hidden', hasOpPass);
+            if (btn) btn.textContent = hasOpPass ? 'ऑपरेटर डेस्क खोलें →' : 'मास्टर पासवर्ड सेट करें एवं डेस्क खोलें ✓';
+            if (setupBtn) setupBtn.classList.add('hidden');
+        }
+
+        function showAuthError(elId, msg) {
+            const el = document.getElementById(elId);
+            if (!el) return;
+            el.textContent = msg;
+            el.classList.remove('hidden');
+        }
+
+        function mapFirebaseAuthError(err) {
+            const code = String((err && err.code) || '');
+            if (code === 'auth/email-already-in-use') return 'यह Username ID पहले से रजिस्टर्ड है — कृपया लॉगिन करें या दूसरी ID चुनें।';
+            if (code === 'auth/weak-password') return 'पासवर्ड कम से कम 6 अक्षर/अंक का होना चाहिए।';
+            if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') return 'Username ID या पासवर्ड गलत है, दोबारा जांचें।';
+            if (code === 'auth/too-many-requests') return 'बहुत ज़्यादा प्रयास हुए हैं — कृपया 1 मिनट बाद प्रयास करें।';
+            return 'लॉगिन/रजिस्ट्रेशन में समस्या हुई, कृपया इंटरनेट जांचकर पुनः प्रयास करें।';
+        }
+
+        window.registerOperatorFirstTime = async () => {
+            if (!isAdminRoute()) return;
+            const pass = document.getElementById('operatorPassInput').value;
+            if (!pass || pass.length < 6) return showAuthError('operatorAuthErr', 'ऑपरेटर पासवर्ड कम से कम 6 अक्षर/अंक का बनाएँ।');
+            try {
+                if (useFirestore && auth) {
+                    await createUserWithEmailAndPassword(auth, OPERATOR_AUTH_EMAIL, pass);
+                    operatorScreenTab = 'desk';
+                    document.getElementById('operatorPassInput').value = '';
+                    showToast('मास्टर ऑपरेटर पासवर्ड सेट हो गया और डेस्क खुल गया ✓', '🛡️');
+                    return;
+                }
+            } catch (err) {
+                if (err && err.code === 'auth/email-already-in-use') {
+                    return showAuthError('operatorAuthErr', 'मास्टर ऑपरेटर पासवर्ड पहले से सेट है — ऊपर काले बटन से लॉगिन करें।');
+                }
+                return showAuthError('operatorAuthErr', mapFirebaseAuthError(err));
+            }
+        };
+
+        document.getElementById('operatorLoginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!isAdminRoute()) return;
+            const pass = document.getElementById('operatorPassInput').value;
+            if (!pass || pass.length < 6) return showAuthError('operatorAuthErr', 'कम से कम 6 अक्षर/अंक का पासवर्ड डालें।');
+            try {
+                if (useFirestore && auth) {
+                    await signInWithEmailAndPassword(auth, OPERATOR_AUTH_EMAIL, pass);
+                    operatorScreenTab = 'desk';
+                    e.target.reset();
+                    showToast('मास्टर ऑपरेटर डेस्क खुला ✓', '🛡️');
+                    return;
+                }
+                const h = await hashSecret(pass);
+                if (!operatorMeta || !operatorMeta.passwordHash) {
+                    const metaRec = { passwordHash: h, updatedAt: Date.now() };
+                    operatorMeta = metaRec;
+                    saveJsonLS(LS_OP_META_KEY, operatorMeta);
+                } else if (h !== operatorMeta.passwordHash) {
+                    return showAuthError('operatorAuthErr', 'गलत ऑपरेटर पासवर्ड!');
+                }
+                activeSession = { role: 'operator', username: 'operator', name: 'मास्टर ऑपरेटर' };
+                saveJsonLS(LS_SESSION_KEY, activeSession);
+                operatorScreenTab = 'desk';
+                e.target.reset();
+                showToast('मास्टर ऑपरेटर डेस्क खुला ✓', '🛡️');
+                renderAppView();
+                pushQueueToExtension(false);
+            } catch (err) {
+                showAuthError('operatorAuthErr', mapFirebaseAuthError(err));
+            }
+        });
+
+        window.logoutSession = async () => {
+            detachFirestoreListeners();
+            activeSession = null;
+            editingApplicantId = null;
+            selectedApplicantId = null;
+            pendingVendorProfile = null;
+            saveJsonLS(LS_SESSION_KEY, null);
+            if (useFirestore && auth) {
+                applicants = [];
+                vendors = [];
+                try { await signOut(auth); } catch (e) {}
+            }
+            resetFormClean();
+            renderAppView();
+            showToast('सफलतापूर्वक लॉगआउट हो गए।', '👋');
+        };
+
+        window.openNewFormForVendor = () => {
+            editingApplicantId = null;
+            resetFormClean();
+            document.getElementById('editModeBanner').classList.add('hidden');
+            document.getElementById('submitBtnText').textContent = 'डेटा सेव करें (Save Application)';
+            vendorScreenMode = 'form';
+            renderAppView();
+        };
+
+        window.openVendorDashboard = () => {
+            editingApplicantId = null;
+            document.getElementById('editModeBanner').classList.add('hidden');
+            vendorScreenMode = 'dash';
+            renderAppView();
+        };
+
+        window.editVendorPendingLead = (id) => {
+            const a = applicants.find(x => x.id === id && activeSession && x.vendorUsername === activeSession.username && x.status !== 'completed');
+            if (!a) return;
+            loadRecordIntoForm(a);
+            vendorScreenMode = 'form';
+            renderAppView();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        window.renderVendorDashboard = renderVendorDashboard;
+
+        function renderVendorDashboard() {
+            if (!activeSession || activeSession.role !== 'vendor') return;
+            const myAll = applicants.filter(a => a && a.vendorUsername === activeSession.username);
+            const myDone = myAll.filter(a => a.status === 'completed');
+            const myPend = myAll.filter(a => a.status !== 'completed');
+
+            const meta = document.getElementById('vdProfileMeta');
+            if (meta) meta.textContent = `👤 ${activeSession.name} (@${activeSession.username}) · 📱 WhatsApp: ${activeSession.whatsapp || '-'}`;
+            document.getElementById('vdStatTotal').textContent = myAll.length;
+            document.getElementById('vdStatFinal').textContent = myDone.length;
+            document.getElementById('vdStatPending').textContent = myPend.length;
+
+            const search = (document.getElementById('vdSearch')?.value || '').toLowerCase().trim();
+            const fMode = document.getElementById('vdFilter')?.value || 'all';
+            const filtered = myAll.filter(a => {
+                if (fMode === 'pending' && a.status === 'completed') return false;
+                if (fMode === 'completed' && a.status !== 'completed') return false;
+                if (search) {
+                    const hay = `${a.applicantName} ${a.mobile} ${a.district} ${a.receiptNo || ''}`.toLowerCase();
+                    return hay.includes(search);
+                }
+                return true;
+            });
+
+            const box = document.getElementById('vendorMyLeadsList');
+            if (!box) return;
+            if (!filtered.length) {
+                box.innerHTML = `<div class="p-8 text-center text-sm text-slate-400">अभी इस सूची में कोई फॉर्म नहीं है — ऊपर "+ नया फॉर्म भरें" पर क्लिक करके पहला आवेदन जोड़ें।</div>`;
+                return;
+            }
+            box.innerHTML = filtered.map(a => {
+                const isDone = a.status === 'completed';
+                const maskedAad = a.aadhaar ? ('XXXX XXXX ' + String(a.aadhaar).slice(-4)) : '-';
+                const timeStr = a.createdAt ? new Date(a.createdAt).toLocaleString('hi-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
+                return `
+                    <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-slate-50">
+                        <div class="space-y-1 min-w-0">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <p class="font-bold text-sm sm:text-base text-slate-900">${escapeHtml(a.applicantName)}</p>
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${isDone ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'}">
+                                    ${isDone ? 'अधिकारी ने फाइनल किया ✓' : 'फाइलिंग बाकी (Pending)'}
+                                </span>
+                            </div>
+                            <p class="text-xs text-slate-600">📱 ${escapeHtml(a.mobile)} · आधार: ${escapeHtml(maskedAad)} · ${escapeHtml(a.district || '-')}</p>
+                            <p class="text-[11px] text-slate-500">
+                                सेक्टर: ${escapeHtml(a.sector || '-')} · ${timeStr}
+                                ${a.receiptNo ? ` · <strong class="text-emerald-700 font-mono">आवेदन नं: ${escapeHtml(a.receiptNo)}</strong>` : ''}
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            ${!isDone ? `<button type="button" onclick="editVendorPendingLead('${escapeAttr(a.id)}')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">✏️ सुधारें</button>` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderAppView() {
+            const homeEl = document.getElementById('sectionHomeAuth');
+            const vdEl = document.getElementById('sectionVendorDash');
+            const formEl = document.getElementById('sectionForm');
+            const deskEl = document.getElementById('sectionDesk');
+            const opTabs = document.getElementById('operatorTopTabs');
+            const sessBar = document.getElementById('sessionUserBar');
+            const backBtn = document.getElementById('btnBackToVendorDash');
+            const vFormNav = document.getElementById('vendorFormNavStrip');
+
+            renderAuthHint();
+            applyPublicProtectionState();
+            if (!activeSession) {
+                homeEl.classList.remove('hidden');
+                vdEl.classList.add('hidden');
+                formEl.classList.add('hidden');
+                deskEl.classList.add('hidden');
+                opTabs.classList.add('hidden');
+                sessBar.classList.add('hidden');
+                vFormNav.classList.add('hidden');
+                return;
+            }
+
+            homeEl.classList.add('hidden');
+            sessBar.classList.remove('hidden');
+            document.getElementById('sessionRoleBadge').textContent = activeSession.role === 'operator' ? '🛡️ मास्टर ऑपरेटर' : '👤 वेंडर अकाउंट';
+            document.getElementById('sessionUserLabel').textContent = activeSession.role === 'operator'
+                ? 'Master CSC Desk'
+                : `${activeSession.name} (@${activeSession.username})`;
+
+            if (activeSession.role === 'vendor') {
+                opTabs.classList.add('hidden');
+                deskEl.classList.add('hidden');
+                const showForm = vendorScreenMode === 'form';
+                vdEl.classList.toggle('hidden', showForm);
+                formEl.classList.toggle('hidden', !showForm);
+                backBtn.classList.toggle('hidden', !showForm);
+                vFormNav.classList.toggle('hidden', !showForm);
+                if (!showForm) renderVendorDashboard();
+                return;
+            }
+
+            vdEl.classList.add('hidden');
+            backBtn.classList.add('hidden');
+            vFormNav.classList.add('hidden');
+            opTabs.classList.remove('hidden');
+            const isForm = operatorScreenTab === 'form';
+            formEl.classList.toggle('hidden', !isForm);
+            deskEl.classList.toggle('hidden', isForm);
+            const btnForm = document.getElementById('tabBtnForm');
+            const btnDesk = document.getElementById('tabBtnDesk');
+            if (isForm) {
+                btnForm.className = 'flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-sm font-bold transition-all bg-white text-[#1b365d] shadow';
+                btnDesk.className = 'flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-sm font-bold transition-all text-white/90 hover:bg-white/10 border border-white/20';
+            } else {
+                btnDesk.className = 'flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-sm font-bold transition-all bg-white text-[#1b365d] shadow';
+                btnForm.className = 'flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-sm font-bold transition-all text-white/90 hover:bg-white/10 border border-white/20';
+                renderQueue();
+                if (selectedApplicantId) {
+                    renderWorkspace(applicants.find(x => x.id === selectedApplicantId) || null);
+                }
+            }
+        }
+
+        window.switchTab = (tab) => {
+            operatorScreenTab = tab === 'form' ? 'form' : 'desk';
+            renderAppView();
+        };
+
+        window.toggleAadhaarVisibility = () => {
+            const input = document.getElementById('aadhaar');
+            const icon = document.getElementById('aadhaarEyeIcon');
+            if (input.type === 'password') { input.type = 'text'; icon.textContent = '🙈'; }
+            else { input.type = 'password'; icon.textContent = '👁️'; }
+        };
+
+        window.setDeskFilter = (filter) => {
+            deskFilter = filter;
+            ['pending', 'completed', 'all'].forEach(f => {
+                document.getElementById(`filter-${f}`).className = f === filter
+                    ? 'py-1.5 rounded-lg bg-white text-indigo-900 shadow-sm'
+                    : 'py-1.5 rounded-lg text-slate-600 hover:text-slate-900';
+            });
+            renderQueue();
+        };
+
+        window.selectApplicant = (id) => {
+            selectedApplicantId = id;
+            const found = applicants.find(a => a.id === id);
+            renderQueue();
+            renderWorkspace(found || null);
+        };
+
+        window.selectNextPending = () => {
+            const pendingList = applicants.filter(a => a.status !== 'completed');
+            if (pendingList.length === 0) { showToast('कोई Pending आवेदक शेष नहीं है!', '🎉'); return; }
+            const curIdx = pendingList.findIndex(a => a.id === selectedApplicantId);
+            window.selectApplicant(pendingList[(curIdx + 1) % pendingList.length].id);
+        };
+
+        window.toggleDeskAadhaar = (id) => {
+            unmaskedAadhaar[id] = !unmaskedAadhaar[id];
+            const found = applicants.find(a => a.id === id);
+            if (found) renderWorkspace(found);
+        };
+
+        window.copyFieldValue = (applicantId, fieldKey, text) => {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try { document.execCommand('copy'); } catch (e) { if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {}); }
+            document.body.removeChild(textarea);
+            if (!copiedTrack[applicantId]) copiedTrack[applicantId] = new Set();
+            copiedTrack[applicantId].add(fieldKey);
+            const found = applicants.find(a => a.id === applicantId);
+            if (found) renderWorkspace(found);
+            showToast('कॉपी हो गया! (Copied)', '📋');
+        };
+
+        window.toggleFieldDone = (applicantId, fieldKey) => {
+            if (!copiedTrack[applicantId]) copiedTrack[applicantId] = new Set();
+            if (copiedTrack[applicantId].has(fieldKey)) copiedTrack[applicantId].delete(fieldKey);
+            else copiedTrack[applicantId].add(fieldKey);
+            const found = applicants.find(a => a.id === applicantId);
+            if (found) renderWorkspace(found);
+        };
+
+        window.toggleSelectedStatus = async () => {
+            const a = applicants.find(x => x.id === selectedApplicantId);
+            if (!a) return;
+            await applyStatusChange(a, a.status === 'completed' ? 'pending' : 'completed', false);
+        };
+
+        function loadRecordIntoForm(a) {
+            editingApplicantId = a.id;
+            document.getElementById('editApplicantName').textContent = a.applicantName;
+            document.getElementById('editModeBanner').classList.remove('hidden');
+            document.getElementById('submitBtnText').textContent = 'अपडेट सेव करें (Update Record)';
+
+            document.getElementById('aadhaar').value = a.aadhaar || '';
+            document.getElementById('uidaiConsent').checked = true;
+            const epicRadio = document.querySelector(`input[name="epicOption"][value="${a.epicOption}"]`);
+            if (epicRadio) { epicRadio.checked = true; epicRadio.dispatchEvent(new Event('change')); }
+            document.getElementById('epicNumber').value = a.epicNumber || '';
+            document.getElementById('epicDistrict').value = a.epicDistrict || '';
+            document.getElementById('epicVidhanSabha').value = a.epicVidhanSabha || '';
+            document.getElementById('epicBoothNo').value = a.epicBoothNo || '';
+            document.getElementById('epicVoterSerialNo').value = a.epicVoterSerialNo || '';
+
+            const areaRadio = document.querySelector(`input[name="areaType"][value="${a.areaType || 'ग्रामीण'}"]`);
+            if (areaRadio) { areaRadio.checked = true; areaRadio.dispatchEvent(new Event('change')); }
+
+            document.getElementById('district').value = a.district || '';
+            document.getElementById('tehsil').value = a.tehsil || '';
+            document.getElementById('block').value = a.block || '';
+            document.getElementById('gramPanchayat').value = a.gramPanchayat || '';
+            document.getElementById('nagarNikay').value = a.nagarNikay || '';
+            document.getElementById('ward').value = a.ward || '';
+
+            const mRadio = document.querySelector(`input[name="maritalStatus"][value="${a.maritalStatus}"]`);
+            if (mRadio) mRadio.checked = true;
+            const cRadio = document.querySelector(`input[name="category"][value="${a.category}"]`);
+            if (cRadio) cRadio.checked = true;
+
+            document.getElementById('sector').value = a.sector || '';
+            document.getElementById('occupation').value = a.occupation || '';
+            document.querySelectorAll('input[name="declaration"]').forEach(c => { c.checked = true; });
+            document.getElementById('applicantName').value = a.applicantName || '';
+            document.getElementById('mobile').value = a.mobile || '';
+            document.getElementById('confirmMobile').value = a.mobile || '';
+            document.getElementById('optionalMobile').value = a.optionalMobile || '';
+        }
+
+        window.editSelectedApplicant = () => {
+            const a = applicants.find(x => x.id === selectedApplicantId);
+            if (!a) return;
+            loadRecordIntoForm(a);
+            operatorScreenTab = 'form';
+            renderAppView();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        window.cancelEditMode = () => {
+            editingApplicantId = null;
+            document.getElementById('editModeBanner').classList.add('hidden');
+            document.getElementById('submitBtnText').textContent = 'डेटा सेव करें (Save Application)';
+            resetFormClean();
+            if (activeSession && activeSession.role === 'vendor') {
+                vendorScreenMode = 'dash';
+            } else if (activeSession && activeSession.role === 'operator') {
+                operatorScreenTab = 'desk';
+            }
+            renderAppView();
+        };
+
+        let modalCallback = null;
+        function openConfirmModal(title, body, confirmText, onConfirm) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalBody').textContent = body;
+            document.getElementById('modalConfirmBtn').textContent = confirmText;
+            modalCallback = onConfirm;
+            document.getElementById('confirmModal').classList.remove('hidden');
+        }
+        window.closeConfirmModal = () => { document.getElementById('confirmModal').classList.add('hidden'); modalCallback = null; };
+        document.getElementById('modalConfirmBtn').addEventListener('click', async () => { const cb = modalCallback; window.closeConfirmModal(); if (cb) await cb(); });
+
+        window.confirmFormReset = () => openConfirmModal('फ़ॉर्म साफ़ करें?', 'क्या आप वाकई इस फ़ॉर्म में भरा गया सारा डेटा साफ़ करना चाहते हैं?', 'हाँ, साफ़ करें', () => resetFormClean());
+
+        window.openDeleteModal = () => {
+            const a = applicants.find(x => x.id === selectedApplicantId);
+            if (!a) return;
+            openConfirmModal('रिकॉर्ड डिलीट करें?', `क्या आप "${a.applicantName}" का डेटा स्थायी रूप से डिलीट करना चाहते हैं?`, 'हाँ, डिलीट करें', async () => {
+                try {
+                    if (useFirestore && currentUser) {
+                        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'applicants', a.id));
+                    } else {
+                        applicants = applicants.filter(x => x.id !== a.id);
+                        selectedApplicantId = null;
+                        saveLocalApplicants();
+                        renderQueue();
+                        renderWorkspace(null);
+                        pushQueueToExtension(false);
+                    }
+                    showToast('रिकॉर्ड सफलतापूर्वक डिलीट कर दिया गया।', '🗑️');
+                } catch (err) {
+                    showToast('डिलीट करने में त्रुटि हुई।', '❌');
+                }
+            });
+        };
+
+        window.openCloudSetupModal = () => {
+            const cur = localStorage.getItem(LS_FB_CFG_KEY);
+            document.getElementById('cloudConfigInput').value = (cur && cur !== 'LOCAL_OFF') ? cur : JSON.stringify(DEFAULT_FIREBASE_CONFIG, null, 2);
+            document.getElementById('cloudSetupModal').classList.remove('hidden');
+        };
+        window.closeCloudSetupModal = () => document.getElementById('cloudSetupModal').classList.add('hidden');
+        window.saveCloudConfig = () => {
+            try {
+                const cfg = JSON.parse(document.getElementById('cloudConfigInput').value.trim());
+                if (!cfg.apiKey || !cfg.projectId) throw new Error('invalid');
+                localStorage.setItem(LS_FB_CFG_KEY, JSON.stringify(cfg));
+                window.location.reload();
+            } catch (e) { showToast('मान्य Firebase JSON (apiKey + projectId) पेस्ट करें।', '⚠️'); }
+        };
+        window.clearCloudConfig = () => {
+            localStorage.setItem(LS_FB_CFG_KEY, 'LOCAL_OFF');
+            window.location.reload();
+        };
+
+        window.copyShareUrlWithCloudConfig = () => {
+            let url = window.location.href.split('#')[0].split('?')[0].replace(/\/csc-operator\.html$/i, '/');
+            window.copyFieldValue('_share', '_share', url);
+            showToast('पब्लिक वेंडर पोर्टल लिंक (' + url + ') कॉपी हो गया!', '🔗');
+        };
+
+        window.exportQueueJson = () => {
+            const payload = JSON.stringify(applicants, null, 2);
+            window.copyFieldValue('_export', '_export', payload);
+            showToast(applicants.length + ' आवेदक JSON के रूप में क्लिपबोर्ड पर कॉपी हुए!', '📤');
+        };
+
+        window.openImportJsonModal = () => {
+            document.getElementById('importJsonInput').value = '';
+            document.getElementById('importJsonModal').classList.remove('hidden');
+        };
+        window.closeImportJsonModal = () => document.getElementById('importJsonModal').classList.add('hidden');
+        window.submitImportJson = async () => {
+            try {
+                const arr = JSON.parse(document.getElementById('importJsonInput').value.trim());
+                if (!Array.isArray(arr)) throw new Error('not array');
+                for (const r of arr) {
+                    if (!r || !r.applicantName) continue;
+                    const rec = { ...r, status: r.status || 'pending', createdAt: r.createdAt || Date.now(), updatedAt: Date.now() };
+                    delete rec.id;
+                    if (useFirestore && currentUser) {
+                        await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'applicants'), rec);
+                    } else {
+                        rec.id = 'imp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+                        applicants.unshift(rec);
+                    }
+                }
+                if (!useFirestore) {
+                    saveLocalApplicants();
+                    renderQueue();
+                    pushQueueToExtension(false);
+                }
+                window.closeImportJsonModal();
+                showToast('रिकॉर्ड इम्पोर्ट हो गए!', '✅');
+            } catch (e) { showToast('मान्य JSON Array पेस्ट करें।', '⚠️'); }
+        };
+
+        let toastTimer = null;
+        function showToast(msg, icon = '✅') {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastIcon').textContent = icon;
+            document.getElementById('toastMsg').textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.add('hidden'), 3000);
+        }
+
+        function escapeHtml(str) {
+            return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+        }
+        function escapeAttr(str) {
+            return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, ' ');
+        }
+
+        populateStaticUI();
+        initFirebase();
+    </script>
+</body>
+</html>

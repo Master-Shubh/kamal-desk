@@ -1,5 +1,7 @@
 User-agent: *
 Disallow: /
+Disallow: /csc-operator.html
+Disallow: /robots.txt
 
 User-agent: GPTBot
 Disallow: /
