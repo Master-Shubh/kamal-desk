@@ -33,6 +33,16 @@
             background-color: #ecfdf5 !important;
             border-color: #6ee7b7 !important;
         }
+        .cmk-public-guard {
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        .cmk-public-guard input,
+        .cmk-public-guard textarea,
+        .cmk-public-guard select {
+            -webkit-user-select: text;
+            user-select: text;
+        }
     </style>
 </head>
 <body id="cmk-intake-marker" class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
@@ -47,13 +57,13 @@
                     </div>
                     <div>
                         <h1 class="text-base sm:text-lg font-bold leading-tight">UP CM Kamal Yojana — CSC Intake Desk</h1>
-                        <p class="text-xs text-indigo-200">मुख्यमंत्री कर्मशील आत्मनिर्भर महिला लाभ योजना — पब्लिक डेटा एवं एक्सटेंशन सिंक</p>
+                        <p id="headerSubtitleText" class="text-xs text-indigo-200">मुख्यमंत्री कर्मशील आत्मनिर्भर महिला लाभ योजना — वेंडर एवं आवेदक पंजीकरण पोर्टल</p>
                     </div>
                 </div>
 
                 <!-- Storage, Extension Sync & Cloud Setup Controls -->
                 <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
-                    <span id="extSyncBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-indigo-950/70 text-indigo-200 border border-indigo-700">
+                    <span id="extSyncBadge" class="hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-indigo-950/70 text-indigo-200 border border-indigo-700">
                         <span id="extSyncDot" class="w-2 h-2 rounded-full bg-slate-400"></span>
                         <span id="extSyncText">Extension Sync Ready</span>
                     </span>
@@ -61,8 +71,8 @@
                         <span id="dbStatusDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
                         <span id="dbStatusText">कनेक्ट हो रहा है...</span>
                     </span>
-                    <button type="button" onclick="openCloudSetupModal()"
-                        class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white border border-emerald-400/40 transition">
+                    <button type="button" id="btnCloudSetupOpen" onclick="openCloudSetupModal()"
+                        class="hidden px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white border border-emerald-400/40 transition">
                         ☁️ Cloud Sync सेटअप
                     </button>
                 </div>
@@ -125,12 +135,12 @@
                         <p class="font-bold text-emerald-300">✅ मुख्य सुविधाएँ:</p>
                         <p>• कुल भरे फ़ॉर्म, फ़ाइनल व बाकी (Pending) का लाइव हिसाब</p>
                         <p>• सरकारी पोर्टल जैसा पूरा 5-Step आवेदन फ़ॉर्म</p>
-                        <p>• ऑपरेटर की एक्सटेंशन साइड-स्क्रीन पर ऑटो-सिंक</p>
+                        <p>• अधिकारी सत्यापन के बाद आवेदन संख्या तुरंत डैशबोर्ड पर देखें</p>
                     </div>
                 </div>
 
                 <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
-                    <div class="grid grid-cols-3 gap-1.5 bg-slate-100 p-1 rounded-xl text-xs sm:text-sm font-bold mb-5">
+                    <div id="authTabsGrid" class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl text-xs sm:text-sm font-bold mb-5">
                         <button type="button" id="authTabLogin" onclick="switchAuthMode('login')"
                             class="py-2.5 px-2 rounded-lg bg-white text-indigo-900 shadow-xs transition">
                             🔐 लॉगिन करें
@@ -140,7 +150,7 @@
                             🆕 नया अकाउंट
                         </button>
                         <button type="button" id="authTabOperator" onclick="switchAuthMode('operator')"
-                            class="py-2.5 px-2 rounded-lg text-slate-600 hover:text-slate-900 transition">
+                            class="hidden py-2.5 px-2 rounded-lg text-slate-600 hover:text-slate-900 transition">
                             🛡️ ऑपरेटर डेस्क
                         </button>
                     </div>
@@ -183,7 +193,7 @@
                         </div>
                         <div>
                             <label for="regPassword" class="block text-sm font-semibold text-slate-700 mb-1">4. पासवर्ड बनाएँ (Password) <span class="text-red-600">*</span></label>
-                            <input type="password" id="regPassword" placeholder="कम से कम 4 अक्षर/अंक का पासवर्ड"
+                            <input type="password" id="regPassword" placeholder="कम से कम 6 अक्षर/अंक का पासवर्ड"
                                 class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
                         </div>
                         <p id="signupAuthErr" class="hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2"></p>
@@ -193,23 +203,27 @@
                         </button>
                     </form>
 
-                    <!-- Master CSC Operator Panel -->
+                    <!-- Master CSC Operator Panel (?admin=1 only) -->
                     <form id="operatorLoginForm" class="hidden space-y-4">
                         <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 leading-relaxed">
                             <strong>🛡️ मास्टर ऑपरेटर डेस्क:</strong> यहाँ से आप सभी वेंडरों की प्रोफ़ाइल-वार लीड्स, फाइलिंग स्टेटस और Chrome Extension सिंक कंट्रोल कर सकते हैं।
                         </div>
                         <div id="operatorSetupHint" class="hidden p-3 rounded-xl bg-sky-50 border border-sky-200 text-xs text-sky-900 font-semibold">
-                            पहली बार सेटअप: अपना मास्टर ऑपरेटर पासवर्ड खुद तय करें (यह सुरक्षित Hash रूप में सेव होगा)।
+                            पहली बार सेटअप: नीचे पासवर्ड लिखकर "नया ऑपरेटर पासवर्ड सेट करें (1-बार)" दबाएँ। एक बार सेट होने के बाद कोई दूसरा इसे नहीं बदल पाएगा।
                         </div>
                         <div>
                             <label for="operatorPassInput" class="block text-sm font-semibold text-slate-700 mb-1">ऑपरेटर मास्टर पासवर्ड <span class="text-red-600">*</span></label>
-                            <input type="password" id="operatorPassInput" placeholder="ऑपरेटर पासवर्ड दर्ज करें"
+                            <input type="password" id="operatorPassInput" placeholder="कम से कम 6 अक्षर का ऑपरेटर पासवर्ड"
                                 class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
                         </div>
                         <p id="operatorAuthErr" class="hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2"></p>
                         <button type="submit" id="operatorLoginBtn"
                             class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm shadow-sm transition">
                             ऑपरेटर डेस्क खोलें →
+                        </button>
+                        <button type="button" id="btnOperatorFirstSetup" onclick="registerOperatorFirstTime()"
+                            class="w-full py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-900 border border-indigo-200 font-bold text-xs transition">
+                            🆕 पहली बार सेटअप? नया ऑपरेटर पासवर्ड सेट करें (1-बार)
                         </button>
                     </form>
                 </div>
@@ -843,8 +857,8 @@
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc, query, where, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         // EXACT Live Portal Districts (75 Districts matched verbatim to Aavedan.aspx)
         const UP_DISTRICTS = [
@@ -902,10 +916,15 @@
         const LS_SESSION_KEY = 'cmk_portal_session_v1';
         const LS_OP_META_KEY = 'cmk_operator_meta_v1';
 
+        const OPERATOR_AUTH_EMAIL = 'operator@admin.cmkamal.local';
+        const VENDOR_EMAIL_DOMAIN = '@vendor.cmkamal.local';
         let db = null;
         let auth = null;
         let currentUser = null;
         let useFirestore = false;
+        let unsubVendors = null;
+        let unsubApplicants = null;
+        let pendingVendorProfile = null;
         let applicants = [];
         let vendors = [];
         let operatorMeta = null;
@@ -921,6 +940,67 @@
         const unmaskedAadhaar = {};
 
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'cm-kamal-assistant';
+
+        function isAdminRoute() {
+            const p = new URLSearchParams(window.location.search);
+            return p.get('admin') === '1' || window.location.hash === '#admin' || window.location.hash === '#operator';
+        }
+
+        function isOperatorSession() {
+            return !!(activeSession && activeSession.role === 'operator');
+        }
+
+        function detachFirestoreListeners() {
+            if (typeof unsubVendors === 'function') { try { unsubVendors(); } catch (e) {} unsubVendors = null; }
+            if (typeof unsubApplicants === 'function') { try { unsubApplicants(); } catch (e) {} unsubApplicants = null; }
+        }
+
+        function installPublicHardening() {
+            document.addEventListener('contextmenu', (e) => {
+                if (isOperatorSession()) return;
+                e.preventDefault();
+                showToast('सुरक्षा कारणों से Right-Click बंद है।', '🔒');
+            });
+            document.addEventListener('dragstart', (e) => {
+                if (isOperatorSession()) return;
+                const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
+                if (tag !== 'INPUT' && tag !== 'TEXTAREA') e.preventDefault();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (isOperatorSession()) return;
+                const k = String(e.key || '').toUpperCase();
+                const modCtrlOrMeta = e.ctrlKey || e.metaKey;
+                const isF12 = k === 'F12' || e.keyCode === 123;
+                const isInspectCombo = (e.ctrlKey && e.shiftKey && (k === 'I' || k === 'J' || k === 'C')) ||
+                    (e.metaKey && e.altKey && (k === 'I' || k === 'J' || k === 'C'));
+                const isSourceOrSave = modCtrlOrMeta && (k === 'U' || k === 'S');
+                if (isF12 || isInspectCombo || isSourceOrSave) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    showToast('सुरक्षा कारणों से Inspect / Source शॉर्टकट बंद हैं।', '🔒');
+                    return false;
+                }
+            }, true);
+        }
+
+        function applyPublicProtectionState() {
+            const allowAdminUi = isAdminRoute() || isOperatorSession();
+            if (document.body) {
+                document.body.classList.toggle('cmk-public-guard', !isOperatorSession());
+            }
+            const extBadge = document.getElementById('extSyncBadge');
+            const cloudBtn = document.getElementById('btnCloudSetupOpen');
+            const authOpTab = document.getElementById('authTabOperator');
+            const authGrid = document.getElementById('authTabsGrid');
+            if (extBadge) extBadge.classList.toggle('hidden', !allowAdminUi);
+            if (cloudBtn) cloudBtn.classList.toggle('hidden', !allowAdminUi);
+            if (authOpTab) authOpTab.classList.toggle('hidden', !isAdminRoute());
+            if (authGrid) {
+                authGrid.className = isAdminRoute()
+                    ? 'grid grid-cols-3 gap-1.5 bg-slate-100 p-1 rounded-xl text-xs sm:text-sm font-bold mb-5'
+                    : 'grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl text-xs sm:text-sm font-bold mb-5';
+            }
+        }
 
         function loadJsonLS(key, fallback) {
             try {
@@ -983,7 +1063,7 @@
                 window.postMessage({
                     source: 'CMK_INTAKE_SITE',
                     type: 'CMK_INTAKE_SYNC',
-                    siteUrl: window.location.href.split('?')[0],
+                    siteUrl: window.location.href.split('#')[0].split('?')[0],
                     applicants: applicants,
                     vendors: publicVendorDirectory()
                 }, window.location.origin && window.location.origin !== 'null' ? window.location.origin : '*');
@@ -1059,11 +1139,8 @@
         }
 
         async function initFirebase() {
-            applicants = loadLocalApplicants();
-            vendors = loadLocalVendors();
-            operatorMeta = loadJsonLS(LS_OP_META_KEY, null);
-            activeSession = loadJsonLS(LS_SESSION_KEY, null);
-            renderAppView();
+            installPublicHardening();
+            applyPublicProtectionState();
 
             try {
                 const firebaseConfig = resolveFirebaseConfig();
@@ -1073,42 +1150,76 @@
                 const app = initializeApp(firebaseConfig);
                 db = getFirestore(app);
                 auth = getAuth(app);
+                useFirestore = true;
+                setDbStatus('connected', isAdminRoute() ? 'Cloud Sync Active' : 'सुरक्षित पोर्टल ✓');
 
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(auth, __initial_auth_token);
-                } else {
-                    await signInAnonymously(auth);
-                }
+                onAuthStateChanged(auth, async (user) => {
+                    detachFirestoreListeners();
+                    currentUser = user || null;
+                    if (!user) {
+                        activeSession = null;
+                        applicants = [];
+                        vendors = [];
+                        saveJsonLS(LS_SESSION_KEY, null);
+                        if (isAdminRoute()) window.switchAuthMode('operator');
+                        renderAppView();
+                        return;
+                    }
 
-                onAuthStateChanged(auth, (user) => {
-                    currentUser = user;
-                    if (user) {
-                        useFirestore = true;
+                    const mail = String(user.email || '').toLowerCase();
+                    if (mail === OPERATOR_AUTH_EMAIL) {
+                        activeSession = { role: 'operator', uid: user.uid, username: 'operator', name: 'मास्टर ऑपरेटर' };
+                        saveJsonLS(LS_SESSION_KEY, activeSession);
                         setDbStatus('connected', 'Cloud Sync Active');
                         subscribeToVendors();
-                        subscribeToOperatorMeta();
-                        subscribeToApplicants();
+                        subscribeToApplicants(true);
+                        renderAppView();
+                        return;
                     }
+
+                    if (mail.endsWith(VENDOR_EMAIL_DOMAIN)) {
+                        const fallbackUname = mail.slice(0, -VENDOR_EMAIL_DOMAIN.length);
+                        let vName = (pendingVendorProfile && pendingVendorProfile.uid === user.uid) ? pendingVendorProfile.name : fallbackUname;
+                        let vWa = (pendingVendorProfile && pendingVendorProfile.uid === user.uid) ? pendingVendorProfile.whatsapp : '';
+                        let vUname = (pendingVendorProfile && pendingVendorProfile.uid === user.uid) ? pendingVendorProfile.username : fallbackUname;
+                        try {
+                            const snap = await getDoc(doc(db, 'artifacts', appId, 'public', 'data', 'vendors', user.uid));
+                            if (snap.exists()) {
+                                const vd = snap.data() || {};
+                                vName = vd.name || vName;
+                                vWa = vd.whatsapp || vWa;
+                                vUname = vd.username || vUname;
+                            }
+                        } catch (eReadV) {}
+                        activeSession = { role: 'vendor', uid: user.uid, username: vUname, name: vName, whatsapp: vWa };
+                        saveJsonLS(LS_SESSION_KEY, activeSession);
+                        subscribeToApplicants(false);
+                        renderAppView();
+                        return;
+                    }
+
+                    await signOut(auth);
                 });
             } catch (err) {
                 useFirestore = false;
-                setDbStatus('offline', 'Local Browser Storage ✓');
+                applicants = loadLocalApplicants();
+                vendors = loadLocalVendors();
+                operatorMeta = loadJsonLS(LS_OP_META_KEY, null);
+                activeSession = loadJsonLS(LS_SESSION_KEY, null);
+                if (activeSession && activeSession.role === 'operator' && !isAdminRoute()) {
+                    activeSession = null;
+                }
+                setDbStatus('offline', isAdminRoute() ? 'Local Browser Storage ✓' : 'Local Mode ✓');
+                if (isAdminRoute() && !activeSession) window.switchAuthMode('operator');
+                renderAppView();
             }
         }
 
         function subscribeToVendors() {
-            if (!currentUser || !db) return;
+            if (!currentUser || !db || !isOperatorSession()) return;
             const vRef = collection(db, 'artifacts', appId, 'public', 'data', 'vendors');
-            onSnapshot(vRef, (snapshot) => {
+            unsubVendors = onSnapshot(vRef, (snapshot) => {
                 vendors = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-                saveLocalVendors();
-                if (activeSession && activeSession.role === 'vendor') {
-                    const fresh = vendors.find(v => v.username === activeSession.username);
-                    if (fresh) {
-                        activeSession = { role: 'vendor', username: fresh.username, name: fresh.name, whatsapp: fresh.whatsapp };
-                        saveJsonLS(LS_SESSION_KEY, activeSession);
-                    }
-                }
                 renderAppView();
                 pushQueueToExtension(false);
             }, (error) => {
@@ -1116,40 +1227,25 @@
             });
         }
 
-        function subscribeToOperatorMeta() {
+        function subscribeToApplicants(isOpMode) {
             if (!currentUser || !db) return;
-            const mRef = collection(db, 'artifacts', appId, 'public', 'data', 'operator_meta');
-            onSnapshot(mRef, (snapshot) => {
-                if (!snapshot.empty) {
-                    const first = snapshot.docs[0].data();
-                    if (first && first.passwordHash) {
-                        operatorMeta = first;
-                        saveJsonLS(LS_OP_META_KEY, operatorMeta);
-                        renderAuthHint();
+            const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'applicants');
+            const targetQuery = isOpMode ? colRef : query(colRef, where('ownerUid', '==', currentUser.uid));
+            unsubApplicants = onSnapshot(targetQuery, (snapshot) => {
+                applicants = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+                applicants.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                renderAppView();
+                if (isOpMode) {
+                    pushQueueToExtension(false);
+                    if (selectedApplicantId) {
+                        const stillExists = applicants.find(a => a.id === selectedApplicantId);
+                        renderWorkspace(stillExists || null);
+                        if (!stillExists) selectedApplicantId = null;
                     }
                 }
             }, (error) => {
-                console.error('Operator meta listener error:', error);
-            });
-        }
-
-        function subscribeToApplicants() {
-            if (!currentUser || !db) return;
-            const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'applicants');
-            onSnapshot(colRef, (snapshot) => {
-                applicants = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-                applicants.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-                saveLocalApplicants();
-                renderAppView();
-                pushQueueToExtension(false);
-                if (selectedApplicantId) {
-                    const stillExists = applicants.find(a => a.id === selectedApplicantId);
-                    renderWorkspace(stillExists || null);
-                    if (!stillExists) selectedApplicantId = null;
-                }
-            }, (error) => {
                 console.error('Firestore listener error:', error);
-                setDbStatus('offline', 'Sync Error (Local ✓)');
+                setDbStatus('offline', 'Sync Error');
             });
         }
 
@@ -1393,11 +1489,16 @@
                     record.vendorUsername = activeSession.username;
                     record.vendorName = activeSession.name;
                     record.vendorWhatsapp = activeSession.whatsapp || '';
+                    if (useFirestore && currentUser) record.ownerUid = currentUser.uid;
                 } else {
                     record.vendorUsername = '__direct__';
                     record.vendorName = 'मास्टर ऑपरेटर';
                     record.vendorWhatsapp = '';
+                    if (useFirestore && currentUser) record.ownerUid = currentUser.uid;
                 }
+            } else if (activeSession && activeSession.role === 'vendor') {
+                record.status = 'pending';
+                if (useFirestore && currentUser) record.ownerUid = currentUser.uid;
             }
 
             const btn = document.getElementById('submitBtn');
@@ -1771,6 +1872,7 @@
         };
 
         window.switchAuthMode = (mode) => {
+            if (mode === 'operator' && !isAdminRoute()) mode = 'login';
             ['login', 'signup', 'operator'].forEach(m => {
                 const btn = document.getElementById('authTab' + m.charAt(0).toUpperCase() + m.slice(1));
                 if (btn) {
@@ -1792,9 +1894,17 @@
         function renderAuthHint() {
             const hint = document.getElementById('operatorSetupHint');
             const btn = document.getElementById('operatorLoginBtn');
+            const setupBtn = document.getElementById('btnOperatorFirstSetup');
+            if (useFirestore) {
+                if (hint) hint.classList.remove('hidden');
+                if (btn) btn.textContent = 'ऑपरेटर डेस्क खोलें →';
+                if (setupBtn) setupBtn.classList.remove('hidden');
+                return;
+            }
             const hasOpPass = !!(operatorMeta && operatorMeta.passwordHash);
             if (hint) hint.classList.toggle('hidden', hasOpPass);
             if (btn) btn.textContent = hasOpPass ? 'ऑपरेटर डेस्क खोलें →' : 'मास्टर पासवर्ड सेट करें एवं डेस्क खोलें ✓';
+            if (setupBtn) setupBtn.classList.add('hidden');
         }
 
         function showAuthError(elId, msg) {
@@ -1802,6 +1912,15 @@
             if (!el) return;
             el.textContent = msg;
             el.classList.remove('hidden');
+        }
+
+        function mapFirebaseAuthError(err) {
+            const code = String((err && err.code) || '');
+            if (code === 'auth/email-already-in-use') return 'यह Username ID पहले से रजिस्टर्ड है — कृपया लॉगिन करें या दूसरी ID चुनें।';
+            if (code === 'auth/weak-password') return 'पासवर्ड कम से कम 6 अक्षर/अंक का होना चाहिए।';
+            if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') return 'Username ID या पासवर्ड गलत है, दोबारा जांचें।';
+            if (code === 'auth/too-many-requests') return 'बहुत ज़्यादा प्रयास हुए हैं — कृपया 1 मिनट बाद प्रयास करें।';
+            return 'लॉगिन/रजिस्ट्रेशन में समस्या हुई, कृपया इंटरनेट जांचकर पुनः प्रयास करें।';
         }
 
         document.getElementById('regWhatsapp').addEventListener('input', (e) => {
@@ -1820,26 +1939,32 @@
             if (!/^[6-9]\d{9}$/.test(whatsapp)) return showAuthError('signupAuthErr', 'कृपया 10 अंकों का सही WhatsApp नंबर दर्ज करें।');
             if (name.length < 2) return showAuthError('signupAuthErr', 'कृपया अपना पूरा नाम लिखें।');
             if (!/^[a-z0-9_]{3,24}$/.test(username)) return showAuthError('signupAuthErr', 'Username ID में कम से कम 3 अक्षर/अंक (_) होना चाहिए।');
-            if (password.length < 4) return showAuthError('signupAuthErr', 'पासवर्ड कम से कम 4 अक्षर या अंक का बनाएँ।');
-            if (vendors.some(v => v && v.username === username)) return showAuthError('signupAuthErr', 'यह Username ID पहले से बनी है — कोई दूसरी ID चुनें या लॉगिन करें।');
+            if (username === 'operator' || username === 'admin' || username === 'root') return showAuthError('signupAuthErr', 'यह आरक्षित Username ID है — कोई अन्य ID चुनें।');
+            if (password.length < 6) return showAuthError('signupAuthErr', 'पासवर्ड कम से कम 6 अक्षर या अंक का बनाएँ।');
 
-            const passwordHash = await hashSecret(password);
-            const vRec = { username, name, whatsapp, passwordHash, createdAt: Date.now() };
             try {
-                if (useFirestore && currentUser) {
-                    await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'vendors'), vRec);
+                if (useFirestore && auth && db) {
+                    const email = username + VENDOR_EMAIL_DOMAIN;
+                    const cred = await createUserWithEmailAndPassword(auth, email, password);
+                    pendingVendorProfile = { uid: cred.user.uid, username, name, whatsapp };
+                    const vDoc = { uid: cred.user.uid, username, name, whatsapp, createdAt: Date.now() };
+                    await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'vendors', cred.user.uid), vDoc);
+                    activeSession = { role: 'vendor', uid: cred.user.uid, username, name, whatsapp };
+                    saveJsonLS(LS_SESSION_KEY, activeSession);
                 } else {
-                    vendors.push(vRec);
+                    if (vendors.some(v => v && v.username === username)) return showAuthError('signupAuthErr', 'यह Username ID पहले से बनी है — लॉगिन करें।');
+                    const passwordHash = await hashSecret(password);
+                    vendors.push({ username, name, whatsapp, passwordHash, createdAt: Date.now() });
                     saveLocalVendors();
+                    activeSession = { role: 'vendor', username, name, whatsapp };
+                    saveJsonLS(LS_SESSION_KEY, activeSession);
                 }
-                activeSession = { role: 'vendor', username, name, whatsapp };
-                saveJsonLS(LS_SESSION_KEY, activeSession);
                 vendorScreenMode = 'dash';
                 e.target.reset();
                 showToast('अकाउंट बन गया! स्वागत है, ' + name, '✅');
                 renderAppView();
             } catch (err) {
-                showAuthError('signupAuthErr', 'अकाउंट सेव करने में त्रुटि हुई, पुनः प्रयास करें।');
+                showAuthError('signupAuthErr', mapFirebaseAuthError(err));
             }
         });
 
@@ -1848,51 +1973,94 @@
             const username = document.getElementById('loginUsername').value.trim().toLowerCase();
             const password = document.getElementById('loginPassword').value;
             if (!username || !password) return showAuthError('loginAuthErr', 'Username ID और पासवर्ड दोनों दर्ज करें।');
-            const v = vendors.find(x => x && x.username === username);
-            if (!v) return showAuthError('loginAuthErr', 'यह Username ID नहीं मिली — पहले "नया अकाउंट" बनाएँ।');
-            const h = await hashSecret(password);
-            if (h !== v.passwordHash) return showAuthError('loginAuthErr', 'पासवर्ड गलत है, दोबारा जांचें।');
-            activeSession = { role: 'vendor', username: v.username, name: v.name, whatsapp: v.whatsapp };
-            saveJsonLS(LS_SESSION_KEY, activeSession);
-            vendorScreenMode = 'dash';
-            e.target.reset();
-            showToast('सफल लॉगिन — स्वागत है, ' + v.name, '✅');
-            renderAppView();
+            try {
+                if (useFirestore && auth) {
+                    await signInWithEmailAndPassword(auth, username + VENDOR_EMAIL_DOMAIN, password);
+                    vendorScreenMode = 'dash';
+                    e.target.reset();
+                    showToast('सफल लॉगिन ✓', '✅');
+                    return;
+                }
+                const v = vendors.find(x => x && x.username === username);
+                if (!v) return showAuthError('loginAuthErr', 'यह Username ID नहीं मिली — पहले "नया अकाउंट" बनाएँ।');
+                const h = await hashSecret(password);
+                if (h !== v.passwordHash) return showAuthError('loginAuthErr', 'पासवर्ड गलत है, दोबारा जांचें।');
+                activeSession = { role: 'vendor', username: v.username, name: v.name, whatsapp: v.whatsapp };
+                saveJsonLS(LS_SESSION_KEY, activeSession);
+                vendorScreenMode = 'dash';
+                e.target.reset();
+                showToast('सफल लॉगिन — स्वागत है, ' + v.name, '✅');
+                renderAppView();
+            } catch (err) {
+                showAuthError('loginAuthErr', mapFirebaseAuthError(err));
+            }
         });
+
+        window.registerOperatorFirstTime = async () => {
+            if (!isAdminRoute()) return;
+            const pass = document.getElementById('operatorPassInput').value;
+            if (!pass || pass.length < 6) return showAuthError('operatorAuthErr', 'ऑपरेटर पासवर्ड कम से कम 6 अक्षर/अंक का बनाएँ।');
+            try {
+                if (useFirestore && auth) {
+                    await createUserWithEmailAndPassword(auth, OPERATOR_AUTH_EMAIL, pass);
+                    operatorScreenTab = 'desk';
+                    document.getElementById('operatorPassInput').value = '';
+                    showToast('मास्टर ऑपरेटर पासवर्ड सेट हो गया और डेस्क खुल गया ✓', '🛡️');
+                    return;
+                }
+            } catch (err) {
+                if (err && err.code === 'auth/email-already-in-use') {
+                    return showAuthError('operatorAuthErr', 'मास्टर ऑपरेटर पासवर्ड पहले से सेट है — ऊपर काले बटन से लॉगिन करें।');
+                }
+                return showAuthError('operatorAuthErr', mapFirebaseAuthError(err));
+            }
+        };
 
         document.getElementById('operatorLoginForm').addEventListener('submit', async (e) => {
             e.preventDefault();
+            if (!isAdminRoute()) return;
             const pass = document.getElementById('operatorPassInput').value;
-            if (!pass || pass.length < 4) return showAuthError('operatorAuthErr', 'कम से कम 4 अक्षर/अंक का पासवर्ड डालें।');
-            const h = await hashSecret(pass);
-            if (!operatorMeta || !operatorMeta.passwordHash) {
-                const metaRec = { passwordHash: h, updatedAt: Date.now() };
-                try {
-                    if (useFirestore && currentUser) {
-                        await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'operator_meta'), metaRec);
-                    }
+            if (!pass || pass.length < 6) return showAuthError('operatorAuthErr', 'कम से कम 6 अक्षर/अंक का पासवर्ड डालें।');
+            try {
+                if (useFirestore && auth) {
+                    await signInWithEmailAndPassword(auth, OPERATOR_AUTH_EMAIL, pass);
+                    operatorScreenTab = 'desk';
+                    e.target.reset();
+                    showToast('मास्टर ऑपरेटर डेस्क खुला ✓', '🛡️');
+                    return;
+                }
+                const h = await hashSecret(pass);
+                if (!operatorMeta || !operatorMeta.passwordHash) {
+                    const metaRec = { passwordHash: h, updatedAt: Date.now() };
                     operatorMeta = metaRec;
                     saveJsonLS(LS_OP_META_KEY, operatorMeta);
-                } catch (err) {
-                    return showAuthError('operatorAuthErr', 'ऑपरेटर पासवर्ड सेव करने में त्रुटि हुई।');
+                } else if (h !== operatorMeta.passwordHash) {
+                    return showAuthError('operatorAuthErr', 'गलत ऑपरेटर पासवर्ड!');
                 }
-            } else if (h !== operatorMeta.passwordHash) {
-                return showAuthError('operatorAuthErr', 'गलत ऑपरेटर पासवर्ड!');
+                activeSession = { role: 'operator', username: 'operator', name: 'मास्टर ऑपरेटर' };
+                saveJsonLS(LS_SESSION_KEY, activeSession);
+                operatorScreenTab = 'desk';
+                e.target.reset();
+                showToast('मास्टर ऑपरेटर डेस्क खुला ✓', '🛡️');
+                renderAppView();
+                pushQueueToExtension(false);
+            } catch (err) {
+                showAuthError('operatorAuthErr', mapFirebaseAuthError(err));
             }
-            activeSession = { role: 'operator', username: 'operator', name: 'मास्टर ऑपरेटर' };
-            saveJsonLS(LS_SESSION_KEY, activeSession);
-            operatorScreenTab = 'desk';
-            e.target.reset();
-            showToast('मास्टर ऑपरेटर डेस्क खुला ✓', '🛡️');
-            renderAppView();
-            pushQueueToExtension(false);
         });
 
-        window.logoutSession = () => {
+        window.logoutSession = async () => {
+            detachFirestoreListeners();
             activeSession = null;
             editingApplicantId = null;
             selectedApplicantId = null;
+            pendingVendorProfile = null;
             saveJsonLS(LS_SESSION_KEY, null);
+            if (useFirestore && auth) {
+                applicants = [];
+                vendors = [];
+                try { await signOut(auth); } catch (e) {}
+            }
             resetFormClean();
             renderAppView();
             showToast('सफलतापूर्वक लॉगआउट हो गए।', '👋');
@@ -1993,6 +2161,7 @@
             const vFormNav = document.getElementById('vendorFormNavStrip');
 
             renderAuthHint();
+            applyPublicProtectionState();
             if (!activeSession) {
                 homeEl.classList.remove('hidden');
                 vdEl.classList.add('hidden');
@@ -2234,7 +2403,7 @@
         };
 
         window.copyShareUrlWithCloudConfig = () => {
-            let url = window.location.href.split('?')[0];
+            let url = window.location.href.split('#')[0].split('?')[0];
             const fbRaw = localStorage.getItem(LS_FB_CFG_KEY);
             if (fbRaw && fbRaw !== 'LOCAL_OFF') {
                 url += '?fb=' + encodeURIComponent(btoa(unescape(encodeURIComponent(fbRaw))));
