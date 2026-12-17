@@ -1023,6 +1023,15 @@
             );
         }
 
+        const DEFAULT_FIREBASE_CONFIG = {
+            apiKey: "AIzaSyBn_QiHCUxA-m3IHbbvCBpCgAazlNoiF3Y",
+            authDomain: "cm-kamal-desk.firebaseapp.com",
+            projectId: "cm-kamal-desk",
+            storageBucket: "cm-kamal-desk.firebasestorage.app",
+            messagingSenderId: "1048003431065",
+            appId: "1:1048003431065:web:13b5c84785a5d045560608"
+        };
+
         function resolveFirebaseConfig() {
             if (typeof __firebase_config !== 'undefined' && __firebase_config) {
                 return JSON.parse(__firebase_config);
@@ -1040,12 +1049,13 @@
             }
             try {
                 const saved = localStorage.getItem(LS_FB_CFG_KEY);
+                if (saved === 'LOCAL_OFF') return null;
                 if (saved) {
                     const parsed = JSON.parse(saved);
                     if (parsed && parsed.apiKey && parsed.projectId) return parsed;
                 }
             } catch (e) {}
-            return null;
+            return DEFAULT_FIREBASE_CONFIG;
         }
 
         async function initFirebase() {
@@ -2205,7 +2215,8 @@
         };
 
         window.openCloudSetupModal = () => {
-            document.getElementById('cloudConfigInput').value = localStorage.getItem(LS_FB_CFG_KEY) || '';
+            const cur = localStorage.getItem(LS_FB_CFG_KEY);
+            document.getElementById('cloudConfigInput').value = (cur && cur !== 'LOCAL_OFF') ? cur : JSON.stringify(DEFAULT_FIREBASE_CONFIG, null, 2);
             document.getElementById('cloudSetupModal').classList.remove('hidden');
         };
         window.closeCloudSetupModal = () => document.getElementById('cloudSetupModal').classList.add('hidden');
@@ -2218,18 +2229,18 @@
             } catch (e) { showToast('मान्य Firebase JSON (apiKey + projectId) पेस्ट करें।', '⚠️'); }
         };
         window.clearCloudConfig = () => {
-            localStorage.removeItem(LS_FB_CFG_KEY);
+            localStorage.setItem(LS_FB_CFG_KEY, 'LOCAL_OFF');
             window.location.reload();
         };
 
         window.copyShareUrlWithCloudConfig = () => {
             let url = window.location.href.split('?')[0];
             const fbRaw = localStorage.getItem(LS_FB_CFG_KEY);
-            if (fbRaw) {
+            if (fbRaw && fbRaw !== 'LOCAL_OFF') {
                 url += '?fb=' + encodeURIComponent(btoa(unescape(encodeURIComponent(fbRaw))));
             }
             window.copyFieldValue('_share', '_share', url);
-            showToast(fbRaw ? 'Cloud Sync वाला Citizen Form लिंक कॉपी हो गया!' : 'Form लिंक कॉपी हो गया!', '🔗');
+            showToast('वेंडर पोर्टल लिंक कॉपी हो गया! सभी वेंडर इस सीधे लिंक से जुड़ सकते हैं।', '🔗');
         };
 
         window.exportQueueJson = () => {
