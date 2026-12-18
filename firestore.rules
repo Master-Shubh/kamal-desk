@@ -1,0 +1,85 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOperator() {
+      return isSignedIn() && request.auth.token.email == 'operator@admin.cmkamal.local';
+    }
+
+    function signupEnabled(appId) {
+      return !exists(/databases/$(database)/documents/artifacts/$(appId)/public/data/settings/portalConfig)
+        || get(/databases/$(database)/documents/artifacts/$(appId)/public/data/settings/portalConfig).data.allowVendorSignup == true;
+    }
+
+    function vendorNotDisabled(appId, uid) {
+      return !exists(/databases/$(database)/documents/artifacts/$(appId)/public/data/vendors/$(uid))
+        || get(/databases/$(database)/documents/artifacts/$(appId)/public/data/vendors/$(uid)).data.get('disabled', false) != true;
+    }
+
+    function isValidVendorDoc(uid, data) {
+      return data.keys().hasAll(['uid', 'username', 'name', 'whatsapp', 'createdAt'])
+        && data.uid == uid
+        && data.username is string
+        && data.username.matches('^[a-z0-9._-]{3,24}$')
+        && !(data.username in ['operator', 'admin', 'root'])
+        && data.name is string
+        && data.name.size() >= 2 && data.name.size() <= 100
+        && data.whatsapp is string
+        && data.whatsapp.matches('^[6-9][0-9]{9}$')
+        && data.createdAt is number;
+    }
+
+    function isValidApplicantData(data) {
+      return data.applicantName is string && data.applicantName.size() >= 2 && data.applicantName.size() <= 120
+        && data.mobile is string && data.mobile.matches('^[6-9][0-9]{9}$')
+        && data.aadhaar is string && data.aadhaar.matches('^[2-9][0-9]{11}$')
+        && data.status in ['pending', 'completed']
+        && data.ownerUid is string
+        && data.vendorUsername is string;
+    }
+
+    match /artifacts/{appId}/public/data/settings/{docId} {
+      allow get: if docId == 'portalConfig';
+      allow list: if isOperator();
+      allow create, update, delete: if isOperator() && docId == 'portalConfig';
+    }
+
+    match /artifacts/{appId}/public/data/vendors/{uid} {
+      allow read: if isOperator() || (isSignedIn() && request.auth.uid == uid);
+      allow create: if isOperator()
+        || (isSignedIn()
+            && request.auth.uid == uid
+            && signupEnabled(appId)
+            && isValidVendorDoc(uid, request.resource.data)
+            && request.auth.token.email == (request.resource.data.username + '@vendor.cmkamal.local')
+            && request.resource.data.get('disabled', false) == false);
+      allow update, delete: if isOperator();
+    }
+
+    match /artifacts/{appId}/public/data/applicants/{docId} {
+      allow read: if isOperator() || (isSignedIn() && resource.data.ownerUid == request.auth.uid);
+      allow create: if isOperator()
+        || (isSignedIn()
+            && vendorNotDisabled(appId, request.auth.uid)
+            && isValidApplicantData(request.resource.data)
+            && request.resource.data.ownerUid == request.auth.uid
+            && request.resource.data.status == 'pending'
+            && request.resource.data.get('receiptNo', '') == ''
+            && request.auth.token.email == (request.resource.data.vendorUsername + '@vendor.cmkamal.local'));
+      allow update: if isOperator()
+        || (isSignedIn()
+            && vendorNotDisabled(appId, request.auth.uid)
+            && resource.data.ownerUid == request.auth.uid
+            && resource.data.status != 'completed'
+            && request.resource.data.ownerUid == request.auth.uid
+            && request.resource.data.status == 'pending'
+            && request.resource.data.get('receiptNo', '') == resource.data.get('receiptNo', '')
+            && request.resource.data.vendorUsername == resource.data.vendorUsername
+            && isValidApplicantData(request.resource.data));
+      allow delete: if isOperator();
+    }
+  }
+}
